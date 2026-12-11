@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRUSTVAULT | Evidence Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+        }
+
+        header {
+            background: #17243a;
+            padding: 22px 40px;
+            border-bottom: 2px solid #263c59;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #42c8e8;
+            letter-spacing: 3px;
+        }
+
+        header p {
+            color: #a9b8ca;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            font-size: 30px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #1c2b42;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #344a65;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            color: #42c8e8;
+        }
+
+        input, button {
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 6px;
+        }
+
+        input {
+            max-width: 100%;
+        }
+
+        button {
+            background: #168db5;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #20afd6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #8fa3ba;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>TRUSTVAULT</h1>
+    <p>Digital Evidence Integrity & Verification System</p>
+</header>
+
+<main>
+
+    <section class="card">
+        <h2>Registered Evidence</h2>
+        <p>View uploaded videos and verify their integrity.</p>
+
+        <a href="/evidence">
+        <button type="button">View Evidence Records</button>
+        </a>
+    </section>
+
+    <section class="welcome">
+        <h2>Evidence Management Dashboard</h2>
+        <p>Securely register, verify and monitor digital video evidence.</p>
+    </section>
+
+    <section class="grid">
+
+        <div class="card">
+            <h3>Evidence Security</h3>
+            <p>SHA-256 based evidence integrity verification.</p>
+        </div>
+
+        <div class="card">
+            <h3>Digital Signatures</h3>
+            <p>ED25519 digital signature verification.</p>
+        </div>
+
+        <div class="card">
+            <h3>Tampering Detection</h3>
+            <p>Detect modifications in registered evidence.</p>
+        </div>
+
+        <div class="card">
+            <h3>Audit Trail</h3>
+            <p>Maintain records of evidence-related activities.</p>
+        </div>
+
+    </section>
+
+    <section class="card">
+        <h2>Upload Video Evidence</h2>
+
+        <form action="/upload" method="POST"
+              enctype="multipart/form-data">
+
+            <input type="file" name="video"
+                   accept="video/*" required>
+
+            <br>
+
+            <button type="submit">
+                Upload Evidence
+            </button>
+
+        </form>
+    </section>
+
+
+    <section class="card">
+        <h2>Registered Evidence Records</h2>
+
+        {% if records %}
+        <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse;">
+                <tr style="color:#42c8e8;">
+                    <th>ID</th>
+                    <th>Filename</th>
+                    <th>Registered At</th>
+                    <th>Action</th>
+                </tr>
+
+                {% for record in records %}
+                <tr style="border-top:1px solid #344a65;">
+                    <td>{{ record[0] }}</td>
+                    <td>{{ record[1] }}</td>
+                    <td>{{ record[3] }}</td>
+                    <td>
+                        <a href="{{ url_for('verify_video',
+                            evidence_id=record[0]) }}"
+                           style="color:#42c8e8;">
+                            Verify
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        {% else %}
+            <p>No evidence has been registered yet.</p>
+        {% endif %}
+    </section>
+
+    
+    <section class="card">
+        <h2>Verify Video Evidence</h2>
+
+        <p>
+            Verify whether a submitted video matches
+            its originally registered version.
+        </p>
+
+        <form action="/verify" method="POST"
+              enctype="multipart/form-data">
+
+            <label>Evidence ID:</label>
+            <br>
+
+            <input type="number"
+                   name="evidence_id"
+                   placeholder="Enter Evidence ID"
+                   min="1"
+                   required>
+
+            <br><br>
+
+            <label>Select Video:</label>
+            <br>
+
+            <input type="file"
+                   name="video"
+                   accept="video/mp4,video/avi,video/quicktime,video/x-matroska,video/webm"
+                   required>
+
+            <br>
+
+            <button type="submit">
+                Verify Evidence
+            </button>
+
+        </form>
+    </section>
+
+
+    <section class="card">
+        <h2>Verify Video Evidence</h2>
+        <p>Check whether a submitted video matches its registered original.</p>
+
+        <form action="/verify" method="POST"
+              enctype="multipart/form-data">
+
+            <label>Evidence ID:</label>
+            <input type="number" name="evidence_id"
+                   placeholder="Enter Evidence ID" required>
+
+            <br>
+
+            <label>Select Video:</label>
+            <input type="file" name="video"
+                   accept="video/*" required>
+
+            <br>
+
+            <button type="submit">Verify Evidence</button>
+        </form>
+    </section>
+
+
+</main>
+
+<footer>
+    TRUSTVAULT | Digital Evidence Verification System
+</footer>
+
+</body>
+</html>

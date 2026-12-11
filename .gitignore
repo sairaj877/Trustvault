@@ -1,0 +1,18 @@
+
+# Private signing key - never upload
+keys/private_key.pem
+
+# Python virtual environment
+venv/
+__pycache__/
+*.pyc
+
+# Local database and audit records
+trustvault.db
+database/audit_log.json
+database/audit_checkpoint.json
+
+# Temporary uploaded videos
+uploads/
+video_A.mp4
+video_B.mp4
