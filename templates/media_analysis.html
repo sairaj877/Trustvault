@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TRUSTVAULT | Media Screening</title>
+    <style>
+        body { background:#101827; color:#fff; font-family:Arial,sans-serif; padding:24px; }
+        main { max-width:850px; margin:30px auto; }
+        .card { background:#1c2b42; border:1px solid #344a65; border-radius:12px; padding:24px; margin:18px 0; }
+        h1,h2,h3 { color:#42c8e8; }
+        input,button { padding:12px; margin-top:12px; border-radius:6px; }
+        button { background:#168db5; border:0; color:white; cursor:pointer; font-weight:bold; }
+        .notice { color:#ffd27d; }
+        .error { color:#ff9090; }
+        .result { overflow-wrap:anywhere; }
+        a { color:#42c8e8; }
+        dt { font-weight:bold; margin-top:12px; }
+        dd { margin:5px 0 0 0; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>AI and Face Manipulation Screening</h1>
+    <p>This screening looks for signals associated with AI-generated imagery and manipulated faces. A detector result is not proof of authenticity.</p>
+    <p>Screening uploads are temporary and are removed after the analysis. This does not register evidence or change the evidence integrity record.</p>
+
+    <section class="card">
+        <form action="{{ url_for('analyze_media') }}" method="POST" enctype="multipart/form-data">
+            <label for="media">Choose an image or video (JPG, JPEG, PNG, MP4, AVI, MOV)</label><br>
+            <input id="media" type="file" name="media" accept=".jpg,.jpeg,.png,.mp4,.avi,.mov" required>
+            <br><button type="submit">Run Screening</button>
+        </form>
+    </section>
+
+    {% if error %}
+    <section class="card error" role="alert"><strong>Screening unavailable:</strong> {{ error }}</section>
+    {% endif %}
+
+    {% if report %}
+    <section class="card result">
+        <h2>Screening Result</h2>
+        <p><strong>File:</strong> {{ report.submitted_filename }}</p>
+        <p><strong>Media type:</strong> {{ report.media_type }}</p>
+        {% set status_labels = {
+            'review_recommended': 'Signals found — human review recommended',
+            'inconclusive': 'Inconclusive — human review needed',
+            'no_signals_detected': 'No signals detected by these checks',
+            'unavailable': 'Screening unavailable — no detector completed'
+        } %}
+        <h3>{{ status_labels.get(report.summary.status, 'Screening result') }}</h3>
+        <p><strong>SHA-256 of analyzed upload:</strong><br><code>{{ report.sha256 }}</code></p>
+        <p>This hash identifies the analyzed file. It does not establish who created it or whether its contents are authentic.</p>
+        <p class="notice">{{ report.summary.caveat }}</p>
+        {% if report.summary.findings %}
+        <ul>
+            {% for finding in report.summary.findings %}<li>{{ finding }}</li>{% endfor %}
+        </ul>
+        {% else %}
+        <p>No detector findings were returned.</p>
+        {% endif %}
+
+        {% for key, title in [('ai_generated', 'AI generation'), ('deepfake', 'Face manipulation')] %}
+            {% set result = report.get(key) %}
+            {% if result %}
+            <h3>{{ title }}</h3>
+            <dl>
+                <dt>Classification</dt><dd>{{ result.classification|replace('_', ' ')|title }}</dd>
+                {% if result.detector_score is defined %}<dt>Model output score (not a probability)</dt><dd>{{ result.detector_score }}</dd>{% endif %}
+                {% if result.mean_detector_score is defined %}<dt>Average sampled-frame model score (not a probability)</dt><dd>{{ result.mean_detector_score }}</dd>{% endif %}
+                {% if result.max_detector_score is defined %}<dt>Highest sampled-frame model score</dt><dd>{{ result.max_detector_score }}</dd>{% endif %}
+                {% if result.frames_sampled is defined %}<dt>Video frames sampled</dt><dd>{{ result.frames_sampled }}</dd>{% endif %}
+                {% if result.frames_judged is defined %}<dt>Frames usable by this detector</dt><dd>{{ result.frames_judged }}</dd>{% endif %}
+                {% if result.reason %}<dt>Note</dt><dd>{{ result.reason }}</dd>{% endif %}
+                {% if result.score_note %}<dt>Score meaning</dt><dd>{{ result.score_note }}</dd>{% endif %}
+                {% if result.screening_thresholds %}<dt>Decision cutoffs</dt><dd>{{ result.screening_thresholds.lower }} / {{ result.screening_thresholds.upper }} ({{ result.screening_thresholds.status }})</dd>{% endif %}
+            </dl>
+            {% if result.suspicious_segments %}
+                <p>Approximate flagged video sections:</p>
+                <ul>{% for segment in result.suspicious_segments %}<li>{{ segment.start }}–{{ segment.end }} (approximate)</li>{% endfor %}</ul>
+            {% endif %}
+            {% endif %}
+        {% endfor %}
+        {% if report.ai_generated.classification == 'unavailable' or report.deepfake.classification == 'unavailable' %}
+        <p class="notice"><strong>Setup help:</strong> From the project folder, install the main requirements with <code>python -m pip install -r requirements.txt</code>, then restart Flask. Use the same Python environment for installation and for starting the app. The first successful run may also need internet access to download detector model files.</p>
+        {% endif %}
+        <p class="notice">This is an automated screening result. “No signals detected” does not establish that media is real. Have a person review important or disputed media.</p>
+    </section>
+    {% endif %}
+
+    <p><a href="{{ url_for('dashboard') }}">Back to dashboard</a></p>
+</main>
+</body>
+</html>

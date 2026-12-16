@@ -1,20 +1,25 @@
 
 import os
+import sys
 import uuid
-from security.audit_checkpoint import verify_audit_checkpoint
+from functools import lru_cache
+from pathlib import Path
 
 from flask import (
     Flask,
     render_template,
     request,
-    render_template_string
+    render_template_string,
+    send_from_directory
 )
 
 from werkzeug.utils import secure_filename
 
+from security.audit_checkpoint import verify_audit_checkpoint
+
 from integrity.verification import (
     register_evidence,
-    verify_evidence
+    verify_evidence_detailed
 )
 
 from integrity.hashing import calculate_sha256
@@ -30,6 +35,8 @@ from database.audit import (
     verify_audit_chain
 )
 
+from reports.report_generator import generate_verification_report
+
 
 # =====================================
 # FLASK CONFIGURATION
@@ -40,8 +47,10 @@ app = Flask(__name__)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 UPLOAD_FOLDER = os.path.join(BASE_DIR, "uploads")
+REPORT_FOLDER = os.path.join(BASE_DIR, "reports")
 
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+os.makedirs(REPORT_FOLDER, exist_ok=True)
 
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 app.config["MAX_CONTENT_LENGTH"] = 500 * 1024 * 1024
@@ -49,6 +58,10 @@ app.config["MAX_CONTENT_LENGTH"] = 500 * 1024 * 1024
 ALLOWED_EXTENSIONS = {
     "mp4", "avi", "mov", "mkv", "webm"
 }
+
+# Keep these in sync with trustvault_media/common.py. The detector currently
+# supports these image and video formats only.
+MEDIA_ANALYSIS_EXTENSIONS = {"jpg", "jpeg", "png", "mp4", "avi", "mov"}
 
 
 # =====================================
@@ -121,6 +134,21 @@ RESULT_TEMPLATE = """
         a { color: #42c8e8; }
 
         code { overflow-wrap: anywhere; }
+
+        .report-link {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 12px 18px;
+            background: #1685c5;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .report-link:hover {
+            background: #106a9e;
+        }
     </style>
 </head>
 
@@ -148,6 +176,23 @@ RESULT_TEMPLATE = """
         <p>SHA-256: <code>{{ file_hash }}</code></p>
     {% endif %}
 
+    {% if signature_status %}
+        <p>Digital Signature: {{ signature_status }}</p>
+    {% endif %}
+
+    {% if integrity_status %}
+        <p>Video Integrity: {{ integrity_status }}</p>
+    {% endif %}
+
+    {% if report_filename %}
+        <a class="report-link"
+           href="{{ url_for('download_report', filename=report_filename) }}">
+            DOWNLOAD VERIFICATION REPORT
+        </a>
+    {% endif %}
+
+    <br>
+
     <a href="/">Back to Dashboard</a>
 
 </div>
@@ -163,7 +208,10 @@ def show_result(
     success=False,
     evidence_id=None,
     filename=None,
-    file_hash=None
+    file_hash=None,
+    signature_status=None,
+    integrity_status=None,
+    report_filename=None
 ):
 
     return render_template_string(
@@ -173,8 +221,55 @@ def show_result(
         success=success,
         evidence_id=evidence_id,
         filename=filename,
-        file_hash=file_hash
+        file_hash=file_hash,
+        signature_status=signature_status,
+        integrity_status=integrity_status,
+        report_filename=report_filename
     )
+
+
+# =====================================
+# AUDIT SECURITY STATUS
+# =====================================
+
+def get_audit_security_status():
+
+    audit_chain_status = "ERROR"
+    checkpoint_status = "ERROR"
+
+    try:
+
+        audit_chain_valid = verify_audit_chain()
+
+        audit_chain_status = (
+            "VERIFIED"
+            if audit_chain_valid
+            else "FAILED"
+        )
+
+    except Exception:
+
+        app.logger.exception(
+            "Audit chain verification error"
+        )
+
+    try:
+
+        checkpoint_valid = verify_audit_checkpoint()
+
+        checkpoint_status = (
+            "VERIFIED"
+            if checkpoint_valid
+            else "FAILED"
+        )
+
+    except Exception:
+
+        app.logger.exception(
+            "Audit checkpoint verification error"
+        )
+
+    return audit_chain_status, checkpoint_status
 
 
 # =====================================
@@ -190,6 +285,61 @@ def dashboard():
         "index.html",
         records=records
     )
+
+
+# =====================================
+# AI / FACE MANIPULATION SCREENING
+# =====================================
+
+@lru_cache(maxsize=1)
+def get_media_analyzer():
+    # The package is nested under trustvault_media/trustvault_media.
+    package_root = os.path.join(BASE_DIR, "trustvault_media", "trustvault_media")
+    if package_root not in sys.path:
+        sys.path.insert(0, package_root)
+    from trustvault_media.pipeline import MediaAnalyzer
+    return MediaAnalyzer()
+
+
+@app.route("/analyze-media", methods=["GET", "POST"])
+def analyze_media():
+    if request.method == "GET":
+        return render_template("media_analysis.html")
+
+    media = request.files.get("media")
+    if not media or not media.filename:
+        return render_template(
+            "media_analysis.html",
+            error="Choose an image or video to analyze."
+        ), 400
+
+    filename = secure_filename(media.filename)
+    extension = Path(filename).suffix.lower().lstrip(".")
+    if extension not in MEDIA_ANALYSIS_EXTENSIONS:
+        return render_template(
+            "media_analysis.html",
+            error="Supported formats: JPG, JPEG, PNG, MP4, AVI, and MOV."
+        ), 400
+
+    temp_name = "analysis_" + uuid.uuid4().hex + "_" + filename
+    file_path = os.path.join(UPLOAD_FOLDER, temp_name)
+    media.save(file_path)
+
+    try:
+        report = get_media_analyzer().analyse(file_path)
+        report["submitted_filename"] = filename
+        report["sha256"] = calculate_sha256(file_path)
+        return render_template("media_analysis.html", report=report)
+    except Exception:
+        app.logger.exception("Media screening failed")
+        return render_template(
+            "media_analysis.html",
+            error=("Screening could not run. A required model or dependency may "
+                   "be unavailable; check the Flask terminal for details.")
+        ), 503
+    finally:
+        if os.path.exists(file_path):
+            os.remove(file_path)
 
 
 # =====================================
@@ -249,8 +399,6 @@ def upload_video():
             )
 
         file_hash = calculate_sha256(file_path)
-
-        # AUDIT LOG: REGISTRATION
 
         log_activity(
             "EVIDENCE REGISTERED",
@@ -380,12 +528,21 @@ def verify_video(evidence_id):
 
         video.save(file_path)
 
-        result = verify_evidence(
+        # STEP 1: GET DETAILED VERIFICATION RESULT
+
+        report_data = verify_evidence_detailed(
             evidence_id,
             file_path
         )
 
-        # AUDIT LOG: VERIFICATION
+        report_data["submitted_filename"] = filename
+
+        result = (
+            report_data["verification_status"]
+            == "INTEGRITY VERIFIED"
+        )
+
+        # STEP 2: RECORD VERIFICATION EVENT
 
         log_activity(
             "INTEGRITY VERIFIED" if result
@@ -394,6 +551,32 @@ def verify_video(evidence_id):
             filename
         )
 
+        # STEP 3: VERIFY AUDIT CHAIN AND CHECKPOINT
+
+        audit_chain_status, checkpoint_status = (
+            get_audit_security_status()
+        )
+
+        # STEP 4: ADD AUDIT RESULTS TO PDF DATA
+
+        report_data["audit_chain_status"] = (
+            audit_chain_status
+        )
+
+        report_data["checkpoint_status"] = (
+            checkpoint_status
+        )
+
+        # STEP 5: GENERATE PDF REPORT
+
+        report_path = generate_verification_report(
+            report_data
+        )
+
+        report_filename = os.path.basename(report_path)
+
+        # STEP 6: DISPLAY SUCCESS RESULT
+
         if result:
 
             return show_result(
@@ -401,14 +584,22 @@ def verify_video(evidence_id):
                 "Submitted video matches registered evidence.",
                 success=True,
                 evidence_id=evidence_id,
-                filename=filename
+                filename=filename,
+                signature_status=report_data["signature_status"],
+                integrity_status=report_data["integrity_status"],
+                report_filename=report_filename
             )
 
+        # STEP 7: DISPLAY FAILURE RESULT
+
         return show_result(
-            "INTEGRITY MISMATCH",
-            "Submitted video differs from registered evidence.",
+            report_data["verification_status"],
+            "Verification was unsuccessful. Check the PDF report for details.",
             evidence_id=evidence_id,
-            filename=filename
+            filename=filename,
+            signature_status=report_data["signature_status"],
+            integrity_status=report_data["integrity_status"],
+            report_filename=report_filename
         )
 
     except Exception:
@@ -424,6 +615,20 @@ def verify_video(evidence_id):
 
         if os.path.exists(file_path):
             os.remove(file_path)
+
+
+# =====================================
+# DOWNLOAD VERIFICATION REPORT
+# =====================================
+
+@app.route("/reports/<path:filename>")
+def download_report(filename):
+
+    return send_from_directory(
+        REPORT_FOLDER,
+        filename,
+        as_attachment=True
+    )
 
 
 # =====================================
@@ -494,7 +699,6 @@ def evidence_list():
     """, records=records)
 
 
-
 # =====================================
 # AUDIT TRAIL + INTEGRITY VERIFICATION
 # =====================================
@@ -505,18 +709,16 @@ def audit_trail():
     integrity_result = None
     checkpoint_result = None
 
-    # Verify both systems when button is clicked
     if request.method == "POST":
 
-        # Verify SHA-256 hash chain
         integrity_result = verify_audit_chain()
 
-        # Verify digitally signed checkpoint
         checkpoint_result = verify_audit_checkpoint()
 
     try:
         logs = get_audit_logs()
     except (OSError, ValueError):
+        app.logger.exception("Could not load audit logs")
         logs = []
 
     return render_template_string("""
@@ -648,8 +850,6 @@ def audit_trail():
 
             </form>
 
-            <!-- SHA-256 HASH CHAIN RESULT -->
-
             {% if integrity_result is not none %}
 
                 {% if integrity_result %}
@@ -677,9 +877,6 @@ def audit_trail():
                 {% endif %}
 
             {% endif %}
-
-
-            <!-- DIGITAL CHECKPOINT RESULT -->
 
             {% if checkpoint_result is not none %}
 
@@ -789,9 +986,8 @@ def audit_trail():
         integrity_result=integrity_result,
         checkpoint_result=checkpoint_result
     )
-    
-    
-    
+
+
 # =====================================
 # ERROR HANDLING
 # =====================================

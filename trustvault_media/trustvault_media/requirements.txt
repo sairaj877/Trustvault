@@ -1,0 +1,6 @@
+transformers==4.56.2
+opencv-python>=4.10
+numpy
+pillow
+onnxruntime
+huggingface_hub

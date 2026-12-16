@@ -16,3 +16,26 @@ database/audit_checkpoint.json
 uploads/
 video_A.mp4
 video_B.mp4
+
+# Local caches, databases, generated reports, and test media
+.cache/
+*.db
+/*.mp4
+/*.avi
+/*.mov
+/*.webm
+/*.pdf
+video_analysis/*.jpg
+video_analysis/*.png
+video_analysis_review.zip
+database/*_before_*.json
+keys/recovery_*/
+reports/*.pdf
+
+# Bundled analyzer sample data and nested upstream Git metadata
+trustvault_media/trustvault_media/fake*
+trustvault_media/trustvault_media/real*
+trustvault_media/trustvault_media/report.json
+trustvault_media/trustvault_media/third_party/GenD/.git/
+trustvault_media/trustvault_media/third_party/GenD/datasets/
+trustvault_media/trustvault_media/third_party/GenD/media/
