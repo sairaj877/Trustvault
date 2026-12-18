@@ -1,0 +1,78 @@
+TRUSTVAULT CROSS-CAMERA COMPARISON
+=======================================================
+
+IMPORTANT: Correlation is a statistical pattern indicator. It does not prove that two cameras recorded the same physical event or establish video authenticity.
+
+Tracking reliability describes measurement support only. It is not an authenticity score.
+
+Reliability weighting used: HIGH = 1.0, MODERATE = 0.5, LOW = 0.0.
+These weights are heuristic quality weights, not probabilities.
+
+
+-------------------------------------------------------
+PAIR: ABC_1_vs_ABC_2
+-------------------------------------------------------
+
+Metric: Reliability Weighted Elevated Observations
+Best positive correlation: 0.9068
+Offset: 20 seconds
+Overlapping intervals: 8
+Interpretation: Candidate pattern only; requires independent validation.
+
+Metric: Average Absolute Brightness Difference
+Best positive correlation: 0.936
+Offset: -20 seconds
+Overlapping intervals: 7
+Interpretation: Candidate pattern only; requires independent validation.
+
+Metric: Average Signed Brightness Difference
+Best positive correlation: 0.7096
+Offset: 20 seconds
+Overlapping intervals: 8
+Interpretation: Candidate pattern only; requires independent validation.
+
+Metric: Average Residual Pixels
+Best positive correlation: 0.8077
+Offset: 24 seconds
+Overlapping intervals: 6
+Interpretation: Candidate pattern only; requires independent validation.
+
+Metric: Average RANSAC Inlier Ratio
+Best positive correlation: 0.7015
+Offset: -8 seconds
+Overlapping intervals: 13
+Interpretation: Candidate pattern only; requires independent validation.
+
+-------------------------------------------------------
+PAIR: XYZ_1_vs_XYZ_2
+-------------------------------------------------------
+
+Metric: Reliability Weighted Elevated Observations
+Best positive correlation: 0.9735
+Offset: 12 seconds
+Overlapping intervals: 9
+Interpretation: Candidate pattern only; requires independent validation.
+
+Metric: Average Absolute Brightness Difference
+Best positive correlation: 0.9206
+Offset: 0 seconds
+Overlapping intervals: 14
+Interpretation: Candidate pattern only; requires independent validation.
+
+Metric: Average Signed Brightness Difference
+Best positive correlation: 0.7965
+Offset: 8 seconds
+Overlapping intervals: 11
+Interpretation: Candidate pattern only; requires independent validation.
+
+Metric: Average Residual Pixels
+Best positive correlation: 0.8931
+Offset: 14 seconds
+Overlapping intervals: 8
+Interpretation: Candidate pattern only; requires independent validation.
+
+Metric: Average RANSAC Inlier Ratio
+Best positive correlation: 0.9065
+Offset: 12 seconds
+Overlapping intervals: 9
+Interpretation: Candidate pattern only; requires independent validation.

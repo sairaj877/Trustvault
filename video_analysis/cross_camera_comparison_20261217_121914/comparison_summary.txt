@@ -1,0 +1,141 @@
+TRUSTVAULT CROSS-CAMERA COMPARISON
+============================================================
+
+CAMERA PAIRS ARE ANALYSED INDEPENDENTLY.
+ABC_1 is compared only with ABC_2.
+XYZ_1 is compared only with XYZ_2.
+
+OFFSET CONVENTION:
+Camera B time = Camera A time + offset.
+A positive offset means Camera B is compared at a later timestamp than Camera A.
+
+Minimum overlapping intervals: 10
+Stable correlation threshold: 0.7
+Neighbour correlation threshold: 0.5
+Group offset tolerance: 4 seconds
+
+Reliability weighting: HIGH = 1.0, MODERATE = 0.5, LOW = 0.0.
+These are heuristic quality weights, not probabilities.
+
+GROUP EVALUATION RULES:
+- One usable metric is a single-metric candidate.
+- Multiple metrics must agree within the group offset tolerance.
+- A consistent group requires at least two stable metrics.
+- Overall convergence requires at least two consistent groups.
+
+IMPORTANT LIMITATIONS:
+- Correlation does not prove a shared physical event.
+- Correlation does not establish video authenticity.
+- Different indicators may be statistically related.
+- Regional measurements are averaged equally among qualified regions.
+- Camera viewpoint, lighting, scene content and tracking quality can affect measurements.
+- Pearson correlation on short, sequential time series is exploratory and may be affected by temporal autocorrelation.
+
+
+============================================================
+PAIR: ABC_1_vs_ABC_2
+============================================================
+
+Overall indicator assessment: INCONCLUSIVE - INSUFFICIENT MULTI-METRIC GROUPS
+
+Metric: Reliability Weighted Elevated Observations
+Selected offset: -8 seconds
+Correlation: 0.796
+Overlapping intervals: 13
+Classification: ISOLATED STRONG PEAK
+
+Metric: Average Absolute Brightness Difference
+Selected offset: 0 seconds
+Correlation: 0.8902
+Overlapping intervals: 16
+Classification: ISOLATED STRONG PEAK
+
+Metric: Average Signed Brightness Difference
+Result: No usable positive candidate.
+
+Metric: Average Residual Pixels
+Selected offset: -6 seconds
+Correlation: 0.6168
+Overlapping intervals: 14
+Classification: ISOLATED CANDIDATE
+
+Metric: Average RANSAC Inlier Ratio
+Selected offset: -8 seconds
+Correlation: 0.7015
+Overlapping intervals: 13
+Classification: ISOLATED STRONG PEAK
+
+INDICATOR GROUPS
+
+Activity: SINGLE-METRIC CANDIDATE
+Group candidate offset: -8 seconds
+  - Reliability Weighted Elevated Observations: offset -8 sec, correlation 0.796, overlap 13, classification ISOLATED STRONG PEAK
+
+Lighting: SINGLE-METRIC CANDIDATE
+Group candidate offset: 0 seconds
+  - Average Absolute Brightness Difference: offset 0 sec, correlation 0.8902, overlap 16, classification ISOLATED STRONG PEAK
+
+Tracking: MULTI-METRIC OFFSET AGREEMENT - NOT STABLE
+Group candidate offset: -7.0 seconds
+  - Average Residual Pixels: offset -6 sec, correlation 0.6168, overlap 14, classification ISOLATED CANDIDATE
+  - Average RANSAC Inlier Ratio: offset -8 sec, correlation 0.7015, overlap 13, classification ISOLATED STRONG PEAK
+
+GROUP CONVERGENCE
+No pair of multi-metric consistent groups converged within the selected tolerance.
+
+Interpretation: These are temporal statistical indicators only. Independent validation is required.
+
+============================================================
+PAIR: XYZ_1_vs_XYZ_2
+============================================================
+
+Overall indicator assessment: INCONCLUSIVE - INSUFFICIENT MULTI-METRIC GROUPS
+
+Metric: Reliability Weighted Elevated Observations
+Selected offset: 10 seconds
+Correlation: 0.9662
+Overlapping intervals: 10
+Classification: STRONG STABLE PATTERN
+
+Metric: Average Absolute Brightness Difference
+Selected offset: 0 seconds
+Correlation: 0.9206
+Overlapping intervals: 14
+Classification: STRONG STABLE PATTERN
+
+Metric: Average Signed Brightness Difference
+Selected offset: 8 seconds
+Correlation: 0.7965
+Overlapping intervals: 11
+Classification: ISOLATED STRONG PEAK
+
+Metric: Average Residual Pixels
+Selected offset: -10 seconds
+Correlation: 0.7014
+Overlapping intervals: 13
+Classification: ISOLATED STRONG PEAK
+
+Metric: Average RANSAC Inlier Ratio
+Selected offset: 8 seconds
+Correlation: 0.8183
+Overlapping intervals: 11
+Classification: STRONG STABLE PATTERN
+
+INDICATOR GROUPS
+
+Activity: SINGLE-METRIC CANDIDATE
+Group candidate offset: 10 seconds
+  - Reliability Weighted Elevated Observations: offset 10 sec, correlation 0.9662, overlap 10, classification STRONG STABLE PATTERN
+
+Lighting: MIXED INDICATORS
+  - Average Absolute Brightness Difference: offset 0 sec, correlation 0.9206, overlap 14, classification STRONG STABLE PATTERN
+  - Average Signed Brightness Difference: offset 8 sec, correlation 0.7965, overlap 11, classification ISOLATED STRONG PEAK
+
+Tracking: MIXED INDICATORS
+  - Average Residual Pixels: offset -10 sec, correlation 0.7014, overlap 13, classification ISOLATED STRONG PEAK
+  - Average RANSAC Inlier Ratio: offset 8 sec, correlation 0.8183, overlap 11, classification STRONG STABLE PATTERN
+
+GROUP CONVERGENCE
+No pair of multi-metric consistent groups converged within the selected tolerance.
+
+Interpretation: These are temporal statistical indicators only. Independent validation is required.

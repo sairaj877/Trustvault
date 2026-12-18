@@ -1,0 +1,487 @@
+﻿camera_a,camera_b,camera_a_region,camera_b_region,metric,group,best_offset_seconds,best_correlation,overlapping_intervals,neighbour_support,classification
+XYZ_1,XYZ_2,Centre,Centre,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Centre,Centre,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Centre,Centre,Absolute Brightness Difference,LIGHTING,0,0.6138,15,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Centre,Centre,Signed Brightness Difference,LIGHTING,-12,0.5788,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Centre,Centre,Average Residual Pixels,TRACKING,10,0.748,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Centre,Centre,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Centre,Lower Centre,Elevated Residual Observations,ACTIVITY,6,0.7647,16,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Centre,Lower Centre,Repeated Elevated Tracks,ACTIVITY,-6,0.7977,17,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Centre,Lower Centre,Absolute Brightness Difference,LIGHTING,0,0.6871,19,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Centre,Lower Centre,Signed Brightness Difference,LIGHTING,-8,0.6843,16,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Centre,Lower Centre,Average Residual Pixels,TRACKING,12,0.7592,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Centre,Lower Centre,RANSAC Inlier Ratio,TRACKING,12,0.7017,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Centre,Lower Left,Elevated Residual Observations,ACTIVITY,-8,0.7296,16,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Centre,Lower Left,Repeated Elevated Tracks,ACTIVITY,12,0.6882,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Centre,Lower Left,Absolute Brightness Difference,LIGHTING,10,0.6862,14,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Centre,Lower Left,Signed Brightness Difference,LIGHTING,14,0.3651,12,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Centre,Lower Left,Average Residual Pixels,TRACKING,-10,0.8785,15,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Centre,Lower Left,RANSAC Inlier Ratio,TRACKING,-8,0.6719,16,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Centre,Lower Right,Elevated Residual Observations,ACTIVITY,14,1.0,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Centre,Lower Right,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Centre,Lower Right,Absolute Brightness Difference,LIGHTING,12,0.7288,11,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Centre,Lower Right,Signed Brightness Difference,LIGHTING,-12,0.4725,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Centre,Lower Right,Average Residual Pixels,TRACKING,-16,0.8026,12,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Centre,Lower Right,RANSAC Inlier Ratio,TRACKING,8,0.7947,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Centre,Middle Left,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Centre,Middle Left,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Centre,Middle Left,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Centre,Middle Left,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Centre,Middle Left,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Centre,Middle Left,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Centre,Middle Right,Elevated Residual Observations,ACTIVITY,2,0.8302,17,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Centre,Middle Right,Repeated Elevated Tracks,ACTIVITY,4,0.6831,16,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Centre,Middle Right,Absolute Brightness Difference,LIGHTING,2,0.4819,17,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Centre,Middle Right,Signed Brightness Difference,LIGHTING,0,0.501,18,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Centre,Middle Right,Average Residual Pixels,TRACKING,4,0.9119,16,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Centre,Middle Right,RANSAC Inlier Ratio,TRACKING,4,0.9587,16,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Centre,Upper Centre,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Centre,Upper Centre,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Centre,Upper Centre,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Centre,Upper Centre,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Centre,Upper Centre,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Centre,Upper Centre,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Centre,Upper Left,Elevated Residual Observations,ACTIVITY,4,0.9417,16,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Centre,Upper Left,Repeated Elevated Tracks,ACTIVITY,6,0.9435,15,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Centre,Upper Left,Absolute Brightness Difference,LIGHTING,12,0.5923,12,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Centre,Upper Left,Signed Brightness Difference,LIGHTING,10,0.6661,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Centre,Upper Left,Average Residual Pixels,TRACKING,4,0.9853,16,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Centre,Upper Left,RANSAC Inlier Ratio,TRACKING,4,0.9747,16,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Centre,Upper Right,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Centre,Upper Right,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Centre,Upper Right,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Centre,Upper Right,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Centre,Upper Right,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Centre,Upper Right,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Centre,Centre,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Centre,Centre,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Centre,Centre,Absolute Brightness Difference,LIGHTING,8,0.5291,11,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Centre,Centre,Signed Brightness Difference,LIGHTING,-20,0.6404,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Centre,Centre,Average Residual Pixels,TRACKING,-10,0.6328,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Centre,Centre,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Centre,Lower Centre,Elevated Residual Observations,ACTIVITY,10,0.7437,14,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Centre,Lower Centre,Repeated Elevated Tracks,ACTIVITY,-2,0.5669,19,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Lower Centre,Lower Centre,Absolute Brightness Difference,LIGHTING,-2,0.6529,19,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Lower Centre,Lower Centre,Signed Brightness Difference,LIGHTING,6,0.5714,16,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Lower Centre,Lower Centre,Average Residual Pixels,TRACKING,-10,0.8299,15,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Lower Centre,Lower Centre,RANSAC Inlier Ratio,TRACKING,12,0.613,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Centre,Lower Left,Elevated Residual Observations,ACTIVITY,8,0.6583,15,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Lower Centre,Lower Left,Repeated Elevated Tracks,ACTIVITY,16,0.5861,11,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Centre,Lower Left,Absolute Brightness Difference,LIGHTING,0,0.6688,19,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Lower Centre,Lower Left,Signed Brightness Difference,LIGHTING,6,0.3351,16,False,WEAK CORRELATION
+XYZ_1,XYZ_2,Lower Centre,Lower Left,Average Residual Pixels,TRACKING,-20,0.9023,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Centre,Lower Left,RANSAC Inlier Ratio,TRACKING,14,0.5988,12,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Centre,Lower Right,Elevated Residual Observations,ACTIVITY,14,0.9014,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Centre,Lower Right,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Centre,Lower Right,Absolute Brightness Difference,LIGHTING,12,0.6186,11,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Centre,Lower Right,Signed Brightness Difference,LIGHTING,12,0.4698,11,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Centre,Lower Right,Average Residual Pixels,TRACKING,-2,0.6859,17,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Lower Centre,Lower Right,RANSAC Inlier Ratio,TRACKING,14,0.6884,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Centre,Middle Left,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Centre,Middle Left,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Centre,Middle Left,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Centre,Middle Left,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Centre,Middle Left,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Centre,Middle Left,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Centre,Middle Right,Elevated Residual Observations,ACTIVITY,10,0.694,14,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Centre,Middle Right,Repeated Elevated Tracks,ACTIVITY,10,0.6999,14,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Centre,Middle Right,Absolute Brightness Difference,LIGHTING,-8,0.5911,15,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Lower Centre,Middle Right,Signed Brightness Difference,LIGHTING,-18,0.6362,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Centre,Middle Right,Average Residual Pixels,TRACKING,10,0.9708,14,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Centre,Middle Right,RANSAC Inlier Ratio,TRACKING,10,0.8874,14,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Centre,Upper Centre,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Centre,Upper Centre,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Centre,Upper Centre,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Centre,Upper Centre,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Centre,Upper Centre,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Centre,Upper Centre,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Centre,Upper Left,Elevated Residual Observations,ACTIVITY,10,0.66,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Centre,Upper Left,Repeated Elevated Tracks,ACTIVITY,12,0.6376,12,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Centre,Upper Left,Absolute Brightness Difference,LIGHTING,-6,0.4148,16,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Lower Centre,Upper Left,Signed Brightness Difference,LIGHTING,2,0.5839,17,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Lower Centre,Upper Left,Average Residual Pixels,TRACKING,10,0.9814,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Centre,Upper Left,RANSAC Inlier Ratio,TRACKING,12,0.828,12,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Centre,Upper Right,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Centre,Upper Right,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Centre,Upper Right,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Centre,Upper Right,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Centre,Upper Right,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Centre,Upper Right,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Left,Centre,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Left,Centre,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Left,Centre,Absolute Brightness Difference,LIGHTING,10,0.7081,11,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Left,Centre,Signed Brightness Difference,LIGHTING,-18,0.6841,11,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Left,Centre,Average Residual Pixels,TRACKING,-14,0.529,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Left,Centre,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Left,Lower Centre,Elevated Residual Observations,ACTIVITY,12,0.7406,14,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Left,Lower Centre,Repeated Elevated Tracks,ACTIVITY,0,0.5264,20,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Lower Left,Lower Centre,Absolute Brightness Difference,LIGHTING,8,0.7185,16,True,STRONG STABLE PATTERN
+XYZ_1,XYZ_2,Lower Left,Lower Centre,Signed Brightness Difference,LIGHTING,8,0.6746,16,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Lower Left,Lower Centre,Average Residual Pixels,TRACKING,14,0.7301,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Left,Lower Centre,RANSAC Inlier Ratio,TRACKING,14,0.8766,13,True,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Left,Lower Left,Elevated Residual Observations,ACTIVITY,10,0.7516,15,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Lower Left,Lower Left,Repeated Elevated Tracks,ACTIVITY,20,1.0,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Left,Lower Left,Absolute Brightness Difference,LIGHTING,20,0.7516,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Left,Lower Left,Signed Brightness Difference,LIGHTING,4,0.6261,18,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Lower Left,Lower Left,Average Residual Pixels,TRACKING,6,0.4385,17,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Lower Left,Lower Left,RANSAC Inlier Ratio,TRACKING,14,0.5312,13,True,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Left,Lower Right,Elevated Residual Observations,ACTIVITY,16,0.8319,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Left,Lower Right,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Left,Lower Right,Absolute Brightness Difference,LIGHTING,0,0.5392,18,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Lower Left,Lower Right,Signed Brightness Difference,LIGHTING,2,0.6741,17,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Lower Left,Lower Right,Average Residual Pixels,TRACKING,12,0.6853,12,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Left,Lower Right,RANSAC Inlier Ratio,TRACKING,16,0.6529,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Left,Middle Left,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Left,Middle Left,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Left,Middle Left,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Left,Middle Left,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Left,Middle Left,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Left,Middle Left,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Left,Middle Right,Elevated Residual Observations,ACTIVITY,10,0.8594,14,True,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Left,Middle Right,Repeated Elevated Tracks,ACTIVITY,12,0.7982,14,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Left,Middle Right,Absolute Brightness Difference,LIGHTING,0,0.5259,19,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Lower Left,Middle Right,Signed Brightness Difference,LIGHTING,20,0.5384,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Left,Middle Right,Average Residual Pixels,TRACKING,12,0.5866,14,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Left,Middle Right,RANSAC Inlier Ratio,TRACKING,12,0.7057,14,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Left,Upper Centre,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Left,Upper Centre,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Left,Upper Centre,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Left,Upper Centre,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Left,Upper Centre,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Left,Upper Centre,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Left,Upper Left,Elevated Residual Observations,ACTIVITY,12,0.9602,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Left,Upper Left,Repeated Elevated Tracks,ACTIVITY,10,0.9925,14,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Left,Upper Left,Absolute Brightness Difference,LIGHTING,6,0.721,16,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Lower Left,Upper Left,Signed Brightness Difference,LIGHTING,18,0.4644,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Left,Upper Left,Average Residual Pixels,TRACKING,8,0.5739,15,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Lower Left,Upper Left,RANSAC Inlier Ratio,TRACKING,12,0.7947,13,True,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Left,Upper Right,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Left,Upper Right,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Left,Upper Right,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Left,Upper Right,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Left,Upper Right,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Left,Upper Right,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Right,Centre,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Right,Centre,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Right,Centre,Absolute Brightness Difference,LIGHTING,8,0.6534,12,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Right,Centre,Signed Brightness Difference,LIGHTING,-2,0.4829,15,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Lower Right,Centre,Average Residual Pixels,TRACKING,-8,0.4432,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Right,Centre,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Right,Lower Centre,Elevated Residual Observations,ACTIVITY,14,0.7206,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Right,Lower Centre,Repeated Elevated Tracks,ACTIVITY,0,0.5563,18,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Lower Right,Lower Centre,Absolute Brightness Difference,LIGHTING,0,0.5933,18,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Lower Right,Lower Centre,Signed Brightness Difference,LIGHTING,-16,0.4247,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Right,Lower Centre,Average Residual Pixels,TRACKING,20,0.7589,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Right,Lower Centre,RANSAC Inlier Ratio,TRACKING,20,0.6739,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Right,Lower Left,Elevated Residual Observations,ACTIVITY,4,0.6078,18,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Lower Right,Lower Left,Repeated Elevated Tracks,ACTIVITY,12,0.6882,14,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Right,Lower Left,Absolute Brightness Difference,LIGHTING,0,0.9383,18,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Lower Right,Lower Left,Signed Brightness Difference,LIGHTING,0,0.7074,18,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Lower Right,Lower Left,Average Residual Pixels,TRACKING,-2,0.5925,17,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Lower Right,Lower Left,RANSAC Inlier Ratio,TRACKING,16,0.576,12,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Right,Lower Right,Elevated Residual Observations,ACTIVITY,10,0.889,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Right,Lower Right,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Right,Lower Right,Absolute Brightness Difference,LIGHTING,12,0.7654,12,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Right,Lower Right,Signed Brightness Difference,LIGHTING,2,0.63,16,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Lower Right,Lower Right,Average Residual Pixels,TRACKING,-8,0.655,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Right,Lower Right,RANSAC Inlier Ratio,TRACKING,10,0.7044,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Right,Middle Left,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Right,Middle Left,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Right,Middle Left,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Right,Middle Left,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Right,Middle Left,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Right,Middle Left,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Right,Middle Right,Elevated Residual Observations,ACTIVITY,4,0.3791,17,False,WEAK CORRELATION
+XYZ_1,XYZ_2,Lower Right,Middle Right,Repeated Elevated Tracks,ACTIVITY,12,1.0,14,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Right,Middle Right,Absolute Brightness Difference,LIGHTING,-8,0.6844,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Right,Middle Right,Signed Brightness Difference,LIGHTING,0,0.5219,17,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Lower Right,Middle Right,Average Residual Pixels,TRACKING,12,0.9372,14,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Right,Middle Right,RANSAC Inlier Ratio,TRACKING,12,0.7642,14,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Right,Upper Centre,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Right,Upper Centre,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Right,Upper Centre,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Right,Upper Centre,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Right,Upper Centre,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Right,Upper Centre,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Right,Upper Left,Elevated Residual Observations,ACTIVITY,14,0.9432,12,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Right,Upper Left,Repeated Elevated Tracks,ACTIVITY,12,0.8898,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Right,Upper Left,Absolute Brightness Difference,LIGHTING,14,0.5808,12,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Right,Upper Left,Signed Brightness Difference,LIGHTING,-16,0.6251,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Right,Upper Left,Average Residual Pixels,TRACKING,12,0.9201,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Right,Upper Left,RANSAC Inlier Ratio,TRACKING,14,0.9431,12,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Lower Right,Upper Right,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Right,Upper Right,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Right,Upper Right,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Right,Upper Right,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Right,Upper Right,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Lower Right,Upper Right,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Left,Centre,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Left,Centre,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Left,Centre,Absolute Brightness Difference,LIGHTING,-18,0.6567,11,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Middle Left,Centre,Signed Brightness Difference,LIGHTING,-18,0.7151,11,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Middle Left,Centre,Average Residual Pixels,TRACKING,-20,0.2456,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Middle Left,Centre,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Left,Lower Centre,Elevated Residual Observations,ACTIVITY,14,0.7693,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Middle Left,Lower Centre,Repeated Elevated Tracks,ACTIVITY,0,0.4372,20,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Middle Left,Lower Centre,Absolute Brightness Difference,LIGHTING,10,0.4735,15,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Middle Left,Lower Centre,Signed Brightness Difference,LIGHTING,8,0.4944,16,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Middle Left,Lower Centre,Average Residual Pixels,TRACKING,16,0.5693,12,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Middle Left,Lower Centre,RANSAC Inlier Ratio,TRACKING,14,0.829,13,True,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Middle Left,Lower Left,Elevated Residual Observations,ACTIVITY,10,0.7226,15,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Middle Left,Lower Left,Repeated Elevated Tracks,ACTIVITY,18,0.8513,11,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Middle Left,Lower Left,Absolute Brightness Difference,LIGHTING,8,0.7595,16,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Middle Left,Lower Left,Signed Brightness Difference,LIGHTING,20,0.512,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Middle Left,Lower Left,Average Residual Pixels,TRACKING,6,0.6958,17,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Middle Left,Lower Left,RANSAC Inlier Ratio,TRACKING,12,0.6334,14,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Middle Left,Lower Right,Elevated Residual Observations,ACTIVITY,16,0.7752,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Middle Left,Lower Right,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Left,Lower Right,Absolute Brightness Difference,LIGHTING,0,0.7047,18,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Middle Left,Lower Right,Signed Brightness Difference,LIGHTING,-10,0.4661,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Middle Left,Lower Right,Average Residual Pixels,TRACKING,16,0.7715,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Middle Left,Lower Right,RANSAC Inlier Ratio,TRACKING,16,0.6997,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Middle Left,Middle Left,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Left,Middle Left,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Left,Middle Left,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Left,Middle Left,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Left,Middle Left,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Left,Middle Left,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Left,Middle Right,Elevated Residual Observations,ACTIVITY,8,0.7954,15,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Middle Left,Middle Right,Repeated Elevated Tracks,ACTIVITY,12,0.513,14,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Middle Left,Middle Right,Absolute Brightness Difference,LIGHTING,0,0.6537,19,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Middle Left,Middle Right,Signed Brightness Difference,LIGHTING,20,0.6506,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Middle Left,Middle Right,Average Residual Pixels,TRACKING,20,0.8065,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Middle Left,Middle Right,RANSAC Inlier Ratio,TRACKING,10,0.7304,14,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Middle Left,Upper Centre,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Left,Upper Centre,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Left,Upper Centre,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Left,Upper Centre,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Left,Upper Centre,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Left,Upper Centre,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Left,Upper Left,Elevated Residual Observations,ACTIVITY,12,0.6273,13,True,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Middle Left,Upper Left,Repeated Elevated Tracks,ACTIVITY,10,0.9311,14,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Middle Left,Upper Left,Absolute Brightness Difference,LIGHTING,6,0.6907,16,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Middle Left,Upper Left,Signed Brightness Difference,LIGHTING,4,0.4721,17,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Middle Left,Upper Left,Average Residual Pixels,TRACKING,-2,0.4473,18,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Middle Left,Upper Left,RANSAC Inlier Ratio,TRACKING,10,0.7621,14,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Middle Left,Upper Right,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Left,Upper Right,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Left,Upper Right,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Left,Upper Right,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Left,Upper Right,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Left,Upper Right,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Centre,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Centre,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Centre,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Centre,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Centre,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Centre,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Lower Centre,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Lower Centre,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Lower Centre,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Lower Centre,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Lower Centre,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Lower Centre,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Lower Left,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Lower Left,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Lower Left,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Lower Left,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Lower Left,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Lower Left,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Lower Right,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Lower Right,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Lower Right,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Lower Right,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Lower Right,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Lower Right,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Middle Left,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Middle Left,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Middle Left,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Middle Left,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Middle Left,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Middle Left,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Middle Right,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Middle Right,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Middle Right,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Middle Right,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Middle Right,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Middle Right,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Upper Centre,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Upper Centre,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Upper Centre,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Upper Centre,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Upper Centre,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Upper Centre,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Upper Left,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Upper Left,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Upper Left,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Upper Left,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Upper Left,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Upper Left,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Upper Right,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Upper Right,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Upper Right,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Upper Right,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Upper Right,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Middle Right,Upper Right,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Centre,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Centre,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Centre,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Centre,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Centre,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Centre,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Lower Centre,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Lower Centre,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Lower Centre,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Lower Centre,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Lower Centre,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Lower Centre,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Lower Left,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Lower Left,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Lower Left,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Lower Left,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Lower Left,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Lower Left,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Lower Right,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Lower Right,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Lower Right,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Lower Right,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Lower Right,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Lower Right,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Middle Left,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Middle Left,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Middle Left,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Middle Left,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Middle Left,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Middle Left,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Middle Right,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Middle Right,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Middle Right,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Middle Right,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Middle Right,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Middle Right,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Upper Centre,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Upper Centre,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Upper Centre,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Upper Centre,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Upper Centre,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Upper Centre,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Upper Left,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Upper Left,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Upper Left,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Upper Left,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Upper Left,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Upper Left,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Upper Right,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Upper Right,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Upper Right,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Upper Right,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Upper Right,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Centre,Upper Right,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Centre,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Centre,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Centre,Absolute Brightness Difference,LIGHTING,10,0.7395,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Left,Centre,Signed Brightness Difference,LIGHTING,10,0.742,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Left,Centre,Average Residual Pixels,TRACKING,0,0.4589,15,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Upper Left,Centre,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Lower Centre,Elevated Residual Observations,ACTIVITY,-18,0.8179,11,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Left,Lower Centre,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Lower Centre,Absolute Brightness Difference,LIGHTING,18,0.7647,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Left,Lower Centre,Signed Brightness Difference,LIGHTING,-10,0.7932,15,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Upper Left,Lower Centre,Average Residual Pixels,TRACKING,-10,0.9373,15,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Upper Left,Lower Centre,RANSAC Inlier Ratio,TRACKING,-10,1.0,15,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Upper Left,Lower Left,Elevated Residual Observations,ACTIVITY,-20,0.9039,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Left,Lower Left,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Lower Left,Absolute Brightness Difference,LIGHTING,18,0.4024,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Left,Lower Left,Signed Brightness Difference,LIGHTING,6,0.4793,16,False,MODERATE - NOT STRONG
+XYZ_1,XYZ_2,Upper Left,Lower Left,Average Residual Pixels,TRACKING,-20,0.936,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Left,Lower Left,RANSAC Inlier Ratio,TRACKING,-20,1.0,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Left,Lower Right,Elevated Residual Observations,ACTIVITY,12,1.0,11,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Left,Lower Right,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Lower Right,Absolute Brightness Difference,LIGHTING,-16,0.8527,12,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Left,Lower Right,Signed Brightness Difference,LIGHTING,-8,0.7489,14,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Left,Lower Right,Average Residual Pixels,TRACKING,10,0.8723,12,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Left,Lower Right,RANSAC Inlier Ratio,TRACKING,-2,1.0,17,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Upper Left,Middle Left,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Middle Left,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Middle Left,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Middle Left,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Middle Left,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Middle Left,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Middle Right,Elevated Residual Observations,ACTIVITY,-10,0.9035,14,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Left,Middle Right,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Middle Right,Absolute Brightness Difference,LIGHTING,-16,0.514,11,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Left,Middle Right,Signed Brightness Difference,LIGHTING,-16,0.5371,11,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Left,Middle Right,Average Residual Pixels,TRACKING,-8,0.9357,15,True,STRONG STABLE PATTERN
+XYZ_1,XYZ_2,Upper Left,Middle Right,RANSAC Inlier Ratio,TRACKING,-8,1.0,15,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Upper Left,Upper Centre,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Upper Centre,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Upper Centre,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Upper Centre,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Upper Centre,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Upper Centre,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Upper Left,Elevated Residual Observations,ACTIVITY,-6,0.9467,16,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Upper Left,Upper Left,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Upper Left,Absolute Brightness Difference,LIGHTING,6,0.9007,15,True,STRONG STABLE PATTERN
+XYZ_1,XYZ_2,Upper Left,Upper Left,Signed Brightness Difference,LIGHTING,6,0.811,15,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Upper Left,Upper Left,Average Residual Pixels,TRACKING,6,0.961,15,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Upper Left,Upper Left,RANSAC Inlier Ratio,TRACKING,-6,1.0,16,False,ISOLATED STRONG PEAK
+XYZ_1,XYZ_2,Upper Left,Upper Right,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Upper Right,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Upper Right,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Upper Right,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Upper Right,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Left,Upper Right,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Centre,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Centre,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Centre,Absolute Brightness Difference,LIGHTING,8,0.9671,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Centre,Signed Brightness Difference,LIGHTING,8,0.9487,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Centre,Average Residual Pixels,TRACKING,10,0.8328,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Centre,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Lower Centre,Elevated Residual Observations,ACTIVITY,-4,0.9801,11,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Lower Centre,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Lower Centre,Absolute Brightness Difference,LIGHTING,8,0.7589,12,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Lower Centre,Signed Brightness Difference,LIGHTING,-2,0.5428,12,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Lower Centre,Average Residual Pixels,TRACKING,-4,0.9961,11,True,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Lower Centre,RANSAC Inlier Ratio,TRACKING,0,1.0,13,True,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Lower Left,Elevated Residual Observations,ACTIVITY,-6,1.0,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Lower Left,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Lower Left,Absolute Brightness Difference,LIGHTING,0,0.7974,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Lower Left,Signed Brightness Difference,LIGHTING,2,0.6102,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Lower Left,Average Residual Pixels,TRACKING,-6,0.9934,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Lower Left,RANSAC Inlier Ratio,TRACKING,-6,1.0,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Lower Right,Elevated Residual Observations,ACTIVITY,0,1.0,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Lower Right,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Lower Right,Absolute Brightness Difference,LIGHTING,-6,0.5498,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Lower Right,Signed Brightness Difference,LIGHTING,-4,0.562,11,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Lower Right,Average Residual Pixels,TRACKING,0,0.8115,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Lower Right,RANSAC Inlier Ratio,TRACKING,0,1.0,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Middle Left,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Middle Left,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Middle Left,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Middle Left,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Middle Left,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Middle Left,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Middle Right,Elevated Residual Observations,ACTIVITY,-4,1.0,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Middle Right,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Middle Right,Absolute Brightness Difference,LIGHTING,10,0.553,11,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Middle Right,Signed Brightness Difference,LIGHTING,20,0.4558,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Middle Right,Average Residual Pixels,TRACKING,-4,0.9965,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Middle Right,RANSAC Inlier Ratio,TRACKING,-4,1.0,10,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Upper Centre,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Upper Centre,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Upper Centre,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Upper Centre,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Upper Centre,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Upper Centre,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Upper Left,Elevated Residual Observations,ACTIVITY,-4,1.0,11,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Upper Left,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Upper Left,Absolute Brightness Difference,LIGHTING,0,0.7629,13,True,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Upper Left,Signed Brightness Difference,LIGHTING,0,0.8307,13,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Upper Left,Average Residual Pixels,TRACKING,-4,0.9972,11,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Upper Left,RANSAC Inlier Ratio,TRACKING,-2,1.0,12,False,INCONCLUSIVE - INSUFFICIENT OVERLAP
+XYZ_1,XYZ_2,Upper Right,Upper Right,Elevated Residual Observations,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Upper Right,Repeated Elevated Tracks,ACTIVITY,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Upper Right,Absolute Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Upper Right,Signed Brightness Difference,LIGHTING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Upper Right,Average Residual Pixels,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA
+XYZ_1,XYZ_2,Upper Right,Upper Right,RANSAC Inlier Ratio,TRACKING,,,0,False,INCONCLUSIVE - NO USABLE DATA

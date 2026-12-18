@@ -1,0 +1,156 @@
+Metric,Offset Seconds,Overlapping Intervals,Pearson Correlation,Status
+Reliability Weighted Elevated Observations,-30,3,,INSUFFICIENT DATA OR VARIATION
+Reliability Weighted Elevated Observations,-28,4,,INSUFFICIENT DATA OR VARIATION
+Reliability Weighted Elevated Observations,-26,5,,INSUFFICIENT DATA OR VARIATION
+Reliability Weighted Elevated Observations,-24,6,0.2754,NO STRONG LINEAR CORRELATION
+Reliability Weighted Elevated Observations,-22,6,-0.4935,NO STRONG LINEAR CORRELATION
+Reliability Weighted Elevated Observations,-20,7,-0.5052,NO STRONG LINEAR CORRELATION
+Reliability Weighted Elevated Observations,-18,8,0.3733,NO STRONG LINEAR CORRELATION
+Reliability Weighted Elevated Observations,-16,9,-0.2967,NO STRONG LINEAR CORRELATION
+Reliability Weighted Elevated Observations,-14,10,-0.019,NO STRONG LINEAR CORRELATION
+Reliability Weighted Elevated Observations,-12,11,0.2098,NO STRONG LINEAR CORRELATION
+Reliability Weighted Elevated Observations,-10,12,-0.1382,NO STRONG LINEAR CORRELATION
+Reliability Weighted Elevated Observations,-8,13,0.796,POSITIVE CORRELATION CANDIDATE
+Reliability Weighted Elevated Observations,-6,14,-0.0177,NO STRONG LINEAR CORRELATION
+Reliability Weighted Elevated Observations,-4,15,0.1943,NO STRONG LINEAR CORRELATION
+Reliability Weighted Elevated Observations,-2,16,-0.0537,NO STRONG LINEAR CORRELATION
+Reliability Weighted Elevated Observations,0,16,0.1622,NO STRONG LINEAR CORRELATION
+Reliability Weighted Elevated Observations,2,15,-0.2054,NO STRONG LINEAR CORRELATION
+Reliability Weighted Elevated Observations,4,15,0.1423,NO STRONG LINEAR CORRELATION
+Reliability Weighted Elevated Observations,6,14,0.0695,NO STRONG LINEAR CORRELATION
+Reliability Weighted Elevated Observations,8,13,-0.1587,NO STRONG LINEAR CORRELATION
+Reliability Weighted Elevated Observations,10,12,-0.0955,NO STRONG LINEAR CORRELATION
+Reliability Weighted Elevated Observations,12,12,-0.3043,NO STRONG LINEAR CORRELATION
+Reliability Weighted Elevated Observations,14,11,-0.2883,NO STRONG LINEAR CORRELATION
+Reliability Weighted Elevated Observations,16,9,-0.2716,NO STRONG LINEAR CORRELATION
+Reliability Weighted Elevated Observations,18,9,-0.1563,NO STRONG LINEAR CORRELATION
+Reliability Weighted Elevated Observations,20,8,0.9068,POSITIVE CORRELATION CANDIDATE
+Reliability Weighted Elevated Observations,22,7,-0.0289,NO STRONG LINEAR CORRELATION
+Reliability Weighted Elevated Observations,24,6,0.7582,POSITIVE CORRELATION CANDIDATE
+Reliability Weighted Elevated Observations,26,5,,INSUFFICIENT DATA OR VARIATION
+Reliability Weighted Elevated Observations,28,4,,INSUFFICIENT DATA OR VARIATION
+Reliability Weighted Elevated Observations,30,3,,INSUFFICIENT DATA OR VARIATION
+Average Absolute Brightness Difference,-30,3,,INSUFFICIENT DATA OR VARIATION
+Average Absolute Brightness Difference,-28,4,,INSUFFICIENT DATA OR VARIATION
+Average Absolute Brightness Difference,-26,5,,INSUFFICIENT DATA OR VARIATION
+Average Absolute Brightness Difference,-24,6,-0.4363,NO STRONG LINEAR CORRELATION
+Average Absolute Brightness Difference,-22,6,0.5882,NO STRONG LINEAR CORRELATION
+Average Absolute Brightness Difference,-20,7,0.936,POSITIVE CORRELATION CANDIDATE
+Average Absolute Brightness Difference,-18,8,0.059,NO STRONG LINEAR CORRELATION
+Average Absolute Brightness Difference,-16,9,-0.5762,NO STRONG LINEAR CORRELATION
+Average Absolute Brightness Difference,-14,10,-0.3222,NO STRONG LINEAR CORRELATION
+Average Absolute Brightness Difference,-12,11,0.4248,NO STRONG LINEAR CORRELATION
+Average Absolute Brightness Difference,-10,12,0.5295,NO STRONG LINEAR CORRELATION
+Average Absolute Brightness Difference,-8,13,-0.1997,NO STRONG LINEAR CORRELATION
+Average Absolute Brightness Difference,-6,14,-0.4593,NO STRONG LINEAR CORRELATION
+Average Absolute Brightness Difference,-4,15,-0.3164,NO STRONG LINEAR CORRELATION
+Average Absolute Brightness Difference,-2,16,0.238,NO STRONG LINEAR CORRELATION
+Average Absolute Brightness Difference,0,16,0.8902,POSITIVE CORRELATION CANDIDATE
+Average Absolute Brightness Difference,2,15,0.253,NO STRONG LINEAR CORRELATION
+Average Absolute Brightness Difference,4,15,-0.065,NO STRONG LINEAR CORRELATION
+Average Absolute Brightness Difference,6,14,-0.4242,NO STRONG LINEAR CORRELATION
+Average Absolute Brightness Difference,8,13,-0.1303,NO STRONG LINEAR CORRELATION
+Average Absolute Brightness Difference,10,12,0.1657,NO STRONG LINEAR CORRELATION
+Average Absolute Brightness Difference,12,12,-0.1027,NO STRONG LINEAR CORRELATION
+Average Absolute Brightness Difference,14,11,-0.3814,NO STRONG LINEAR CORRELATION
+Average Absolute Brightness Difference,16,9,-0.6121,NEGATIVE CORRELATION CANDIDATE
+Average Absolute Brightness Difference,18,9,0.2076,NO STRONG LINEAR CORRELATION
+Average Absolute Brightness Difference,20,8,0.8656,POSITIVE CORRELATION CANDIDATE
+Average Absolute Brightness Difference,22,7,0.7166,POSITIVE CORRELATION CANDIDATE
+Average Absolute Brightness Difference,24,6,0.2554,NO STRONG LINEAR CORRELATION
+Average Absolute Brightness Difference,26,5,,INSUFFICIENT DATA OR VARIATION
+Average Absolute Brightness Difference,28,4,,INSUFFICIENT DATA OR VARIATION
+Average Absolute Brightness Difference,30,3,,INSUFFICIENT DATA OR VARIATION
+Average Signed Brightness Difference,-30,3,,INSUFFICIENT DATA OR VARIATION
+Average Signed Brightness Difference,-28,4,,INSUFFICIENT DATA OR VARIATION
+Average Signed Brightness Difference,-26,5,,INSUFFICIENT DATA OR VARIATION
+Average Signed Brightness Difference,-24,6,0.4292,NO STRONG LINEAR CORRELATION
+Average Signed Brightness Difference,-22,6,-0.5317,NO STRONG LINEAR CORRELATION
+Average Signed Brightness Difference,-20,7,-0.6742,NEGATIVE CORRELATION CANDIDATE
+Average Signed Brightness Difference,-18,8,-0.2776,NO STRONG LINEAR CORRELATION
+Average Signed Brightness Difference,-16,9,0.3835,NO STRONG LINEAR CORRELATION
+Average Signed Brightness Difference,-14,10,-0.062,NO STRONG LINEAR CORRELATION
+Average Signed Brightness Difference,-12,11,0.388,NO STRONG LINEAR CORRELATION
+Average Signed Brightness Difference,-10,12,-0.2719,NO STRONG LINEAR CORRELATION
+Average Signed Brightness Difference,-8,13,-0.3628,NO STRONG LINEAR CORRELATION
+Average Signed Brightness Difference,-6,14,0.1796,NO STRONG LINEAR CORRELATION
+Average Signed Brightness Difference,-4,15,-0.0718,NO STRONG LINEAR CORRELATION
+Average Signed Brightness Difference,-2,16,0.3969,NO STRONG LINEAR CORRELATION
+Average Signed Brightness Difference,0,16,-0.3246,NO STRONG LINEAR CORRELATION
+Average Signed Brightness Difference,2,15,-0.0086,NO STRONG LINEAR CORRELATION
+Average Signed Brightness Difference,4,15,0.0039,NO STRONG LINEAR CORRELATION
+Average Signed Brightness Difference,6,14,-0.1204,NO STRONG LINEAR CORRELATION
+Average Signed Brightness Difference,8,13,-0.3422,NO STRONG LINEAR CORRELATION
+Average Signed Brightness Difference,10,12,0.1136,NO STRONG LINEAR CORRELATION
+Average Signed Brightness Difference,12,12,0.512,NO STRONG LINEAR CORRELATION
+Average Signed Brightness Difference,14,11,-0.0996,NO STRONG LINEAR CORRELATION
+Average Signed Brightness Difference,16,9,0.1363,NO STRONG LINEAR CORRELATION
+Average Signed Brightness Difference,18,9,-0.5411,NO STRONG LINEAR CORRELATION
+Average Signed Brightness Difference,20,8,0.7096,POSITIVE CORRELATION CANDIDATE
+Average Signed Brightness Difference,22,7,0.1587,NO STRONG LINEAR CORRELATION
+Average Signed Brightness Difference,24,6,-0.6452,NEGATIVE CORRELATION CANDIDATE
+Average Signed Brightness Difference,26,5,,INSUFFICIENT DATA OR VARIATION
+Average Signed Brightness Difference,28,4,,INSUFFICIENT DATA OR VARIATION
+Average Signed Brightness Difference,30,3,,INSUFFICIENT DATA OR VARIATION
+Average Residual Pixels,-30,3,,INSUFFICIENT DATA OR VARIATION
+Average Residual Pixels,-28,4,,INSUFFICIENT DATA OR VARIATION
+Average Residual Pixels,-26,5,,INSUFFICIENT DATA OR VARIATION
+Average Residual Pixels,-24,6,0.7423,POSITIVE CORRELATION CANDIDATE
+Average Residual Pixels,-22,6,-0.4053,NO STRONG LINEAR CORRELATION
+Average Residual Pixels,-20,7,-0.3551,NO STRONG LINEAR CORRELATION
+Average Residual Pixels,-18,8,0.1765,NO STRONG LINEAR CORRELATION
+Average Residual Pixels,-16,9,0.0313,NO STRONG LINEAR CORRELATION
+Average Residual Pixels,-14,10,0.1384,NO STRONG LINEAR CORRELATION
+Average Residual Pixels,-12,11,0.3971,NO STRONG LINEAR CORRELATION
+Average Residual Pixels,-10,12,0.3755,NO STRONG LINEAR CORRELATION
+Average Residual Pixels,-8,13,0.579,NO STRONG LINEAR CORRELATION
+Average Residual Pixels,-6,14,0.6168,POSITIVE CORRELATION CANDIDATE
+Average Residual Pixels,-4,15,0.5385,NO STRONG LINEAR CORRELATION
+Average Residual Pixels,-2,16,0.3557,NO STRONG LINEAR CORRELATION
+Average Residual Pixels,0,16,0.2535,NO STRONG LINEAR CORRELATION
+Average Residual Pixels,2,15,-0.1078,NO STRONG LINEAR CORRELATION
+Average Residual Pixels,4,15,0.0362,NO STRONG LINEAR CORRELATION
+Average Residual Pixels,6,14,-0.1122,NO STRONG LINEAR CORRELATION
+Average Residual Pixels,8,13,-0.0805,NO STRONG LINEAR CORRELATION
+Average Residual Pixels,10,12,0.0929,NO STRONG LINEAR CORRELATION
+Average Residual Pixels,12,12,0.0672,NO STRONG LINEAR CORRELATION
+Average Residual Pixels,14,11,0.1153,NO STRONG LINEAR CORRELATION
+Average Residual Pixels,16,9,-0.1905,NO STRONG LINEAR CORRELATION
+Average Residual Pixels,18,9,0.0837,NO STRONG LINEAR CORRELATION
+Average Residual Pixels,20,8,0.5988,NO STRONG LINEAR CORRELATION
+Average Residual Pixels,22,7,0.3626,NO STRONG LINEAR CORRELATION
+Average Residual Pixels,24,6,0.8077,POSITIVE CORRELATION CANDIDATE
+Average Residual Pixels,26,5,,INSUFFICIENT DATA OR VARIATION
+Average Residual Pixels,28,4,,INSUFFICIENT DATA OR VARIATION
+Average Residual Pixels,30,3,,INSUFFICIENT DATA OR VARIATION
+Average RANSAC Inlier Ratio,-30,3,,INSUFFICIENT DATA OR VARIATION
+Average RANSAC Inlier Ratio,-28,4,,INSUFFICIENT DATA OR VARIATION
+Average RANSAC Inlier Ratio,-26,5,,INSUFFICIENT DATA OR VARIATION
+Average RANSAC Inlier Ratio,-24,6,0.0286,NO STRONG LINEAR CORRELATION
+Average RANSAC Inlier Ratio,-22,6,-0.4667,NO STRONG LINEAR CORRELATION
+Average RANSAC Inlier Ratio,-20,7,0.1478,NO STRONG LINEAR CORRELATION
+Average RANSAC Inlier Ratio,-18,8,0.1077,NO STRONG LINEAR CORRELATION
+Average RANSAC Inlier Ratio,-16,9,-0.3731,NO STRONG LINEAR CORRELATION
+Average RANSAC Inlier Ratio,-14,10,0.3567,NO STRONG LINEAR CORRELATION
+Average RANSAC Inlier Ratio,-12,11,0.3953,NO STRONG LINEAR CORRELATION
+Average RANSAC Inlier Ratio,-10,12,0.0742,NO STRONG LINEAR CORRELATION
+Average RANSAC Inlier Ratio,-8,13,0.7015,POSITIVE CORRELATION CANDIDATE
+Average RANSAC Inlier Ratio,-6,14,0.3319,NO STRONG LINEAR CORRELATION
+Average RANSAC Inlier Ratio,-4,15,0.2318,NO STRONG LINEAR CORRELATION
+Average RANSAC Inlier Ratio,-2,16,-0.0144,NO STRONG LINEAR CORRELATION
+Average RANSAC Inlier Ratio,0,16,-0.0293,NO STRONG LINEAR CORRELATION
+Average RANSAC Inlier Ratio,2,15,-0.1812,NO STRONG LINEAR CORRELATION
+Average RANSAC Inlier Ratio,4,15,0.1628,NO STRONG LINEAR CORRELATION
+Average RANSAC Inlier Ratio,6,14,0.1717,NO STRONG LINEAR CORRELATION
+Average RANSAC Inlier Ratio,8,13,0.1843,NO STRONG LINEAR CORRELATION
+Average RANSAC Inlier Ratio,10,12,0.6302,POSITIVE CORRELATION CANDIDATE
+Average RANSAC Inlier Ratio,12,12,0.3058,NO STRONG LINEAR CORRELATION
+Average RANSAC Inlier Ratio,14,11,0.2969,NO STRONG LINEAR CORRELATION
+Average RANSAC Inlier Ratio,16,9,-0.0145,NO STRONG LINEAR CORRELATION
+Average RANSAC Inlier Ratio,18,9,0.376,NO STRONG LINEAR CORRELATION
+Average RANSAC Inlier Ratio,20,8,0.4426,NO STRONG LINEAR CORRELATION
+Average RANSAC Inlier Ratio,22,7,0.2226,NO STRONG LINEAR CORRELATION
+Average RANSAC Inlier Ratio,24,6,0.4791,NO STRONG LINEAR CORRELATION
+Average RANSAC Inlier Ratio,26,5,,INSUFFICIENT DATA OR VARIATION
+Average RANSAC Inlier Ratio,28,4,,INSUFFICIENT DATA OR VARIATION
+Average RANSAC Inlier Ratio,30,3,,INSUFFICIENT DATA OR VARIATION

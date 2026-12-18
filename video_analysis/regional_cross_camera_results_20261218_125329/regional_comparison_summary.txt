@@ -1,0 +1,175 @@
+TRUSTVAULT - REGIONAL CROSS-CAMERA COMPARISON
+=================================================================
+
+CAMERA PAIRS
+- ABC_1 vs ABC_2
+- XYZ_1 vs XYZ_2
+
+COMPARISON SETTINGS
+- Regions per camera: 9
+- Region pairs per camera pair: 81
+- Offset range: -30 to 30 seconds
+- Offset step: 2 seconds
+- Minimum overlap: 10
+- Strong correlation threshold: 0.7
+- Neighbour support threshold: 0.5
+
+RELIABILITY WEIGHTS
+- HIGH: 1.0
+- MODERATE: 0.5
+- LOW: 0.0
+
+LOW reliability observations are excluded. MODERATE observations receive half weight.
+
+
+=================================================================
+ABC_1 vs ABC_2
+=================================================================
+
+Elevated Residual Observations
+- Stable region pairs: 0
+- Isolated strong peaks: 15
+- Moderate region pairs: 10
+- Top five region-pair results:
+  Lower Right vs Upper Centre | offset=0 | correlation=1.0 | overlap=16 | ISOLATED STRONG PEAK
+  Upper Right vs Centre | offset=4 | correlation=1.0 | overlap=16 | ISOLATED STRONG PEAK
+  Upper Right vs Lower Left | offset=-10 | correlation=1.0 | overlap=13 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Upper Right vs Upper Centre | offset=0 | correlation=1.0 | overlap=16 | ISOLATED STRONG PEAK
+  Middle Left vs Lower Left | offset=14 | correlation=0.9469 | overlap=11 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+
+Repeated Elevated Tracks
+- Stable region pairs: 0
+- Isolated strong peaks: 3
+- Moderate region pairs: 3
+- Top five region-pair results:
+  Middle Left vs Lower Centre | offset=-4 | correlation=0.9696 | overlap=18 | ISOLATED STRONG PEAK
+  Middle Left vs Middle Left | offset=-4 | correlation=0.9695 | overlap=17 | ISOLATED STRONG PEAK
+  Middle Left vs Lower Right | offset=-12 | correlation=0.9694 | overlap=14 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Lower Centre vs Lower Centre | offset=8 | correlation=0.7593 | overlap=14 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Lower Centre vs Middle Left | offset=8 | correlation=0.7469 | overlap=12 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+
+Absolute Brightness Difference
+- Stable region pairs: 0
+- Isolated strong peaks: 12
+- Moderate region pairs: 15
+- Top five region-pair results:
+  Lower Right vs Upper Left | offset=0 | correlation=0.9987 | overlap=12 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Lower Right vs Lower Left | offset=0 | correlation=0.9911 | overlap=16 | ISOLATED STRONG PEAK
+  Lower Right vs Middle Left | offset=0 | correlation=0.9861 | overlap=16 | ISOLATED STRONG PEAK
+  Upper Right vs Lower Centre | offset=0 | correlation=0.9312 | overlap=17 | ISOLATED STRONG PEAK
+  Lower Right vs Centre | offset=0 | correlation=0.9255 | overlap=17 | ISOLATED STRONG PEAK
+
+Signed Brightness Difference
+- Stable region pairs: 0
+- Isolated strong peaks: 3
+- Moderate region pairs: 11
+- Top five region-pair results:
+  Lower Right vs Middle Left | offset=0 | correlation=0.9749 | overlap=16 | ISOLATED STRONG PEAK
+  Lower Right vs Lower Left | offset=0 | correlation=0.9607 | overlap=16 | ISOLATED STRONG PEAK
+  Lower Centre vs Upper Centre | offset=-2 | correlation=0.8736 | overlap=16 | ISOLATED STRONG PEAK
+  Lower Centre vs Upper Left | offset=-2 | correlation=0.7897 | overlap=11 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Lower Centre vs Lower Right | offset=12 | correlation=0.7506 | overlap=12 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+
+Average Residual Pixels
+- Stable region pairs: 0
+- Isolated strong peaks: 16
+- Moderate region pairs: 12
+- Top five region-pair results:
+  Centre vs Lower Centre | offset=18 | correlation=0.981 | overlap=10 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Lower Right vs Lower Centre | offset=18 | correlation=0.9671 | overlap=10 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Upper Right vs Lower Centre | offset=18 | correlation=0.9609 | overlap=10 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Centre vs Middle Right | offset=-16 | correlation=0.9605 | overlap=11 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Middle Left vs Lower Centre | offset=14 | correlation=0.9539 | overlap=12 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+
+RANSAC Inlier Ratio
+- Stable region pairs: 0
+- Isolated strong peaks: 4
+- Moderate region pairs: 8
+- Top five region-pair results:
+  Centre vs Lower Centre | offset=18 | correlation=1.0 | overlap=10 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Lower Right vs Lower Centre | offset=18 | correlation=1.0 | overlap=10 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Upper Right vs Centre | offset=4 | correlation=1.0 | overlap=16 | ISOLATED STRONG PEAK
+  Upper Right vs Lower Centre | offset=18 | correlation=1.0 | overlap=10 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Middle Left vs Lower Left | offset=10 | correlation=0.9974 | overlap=13 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+
+=================================================================
+XYZ_1 vs XYZ_2
+=================================================================
+
+Elevated Residual Observations
+- Stable region pairs: 0
+- Isolated strong peaks: 8
+- Moderate region pairs: 2
+- Top five region-pair results:
+  Centre vs Lower Right | offset=14 | correlation=1.0 | overlap=10 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Upper Left vs Lower Right | offset=12 | correlation=1.0 | overlap=11 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Upper Right vs Lower Left | offset=-6 | correlation=1.0 | overlap=10 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Upper Right vs Lower Right | offset=0 | correlation=1.0 | overlap=13 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Upper Right vs Middle Right | offset=-4 | correlation=1.0 | overlap=10 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+
+Repeated Elevated Tracks
+- Stable region pairs: 0
+- Isolated strong peaks: 2
+- Moderate region pairs: 5
+- Top five region-pair results:
+  Lower Left vs Lower Left | offset=20 | correlation=1.0 | overlap=10 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Lower Right vs Middle Right | offset=12 | correlation=1.0 | overlap=14 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Lower Left vs Upper Left | offset=10 | correlation=0.9925 | overlap=14 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Centre vs Upper Left | offset=6 | correlation=0.9435 | overlap=15 | ISOLATED STRONG PEAK
+  Middle Left vs Upper Left | offset=10 | correlation=0.9311 | overlap=14 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+
+Absolute Brightness Difference
+- Stable region pairs: 2
+- Isolated strong peaks: 4
+- Moderate region pairs: 13
+- Top five region-pair results:
+  Upper Right vs Centre | offset=8 | correlation=0.9671 | overlap=10 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Lower Right vs Lower Left | offset=0 | correlation=0.9383 | overlap=18 | ISOLATED STRONG PEAK
+  Upper Left vs Upper Left | offset=6 | correlation=0.9007 | overlap=15 | STRONG STABLE PATTERN
+  Upper Left vs Lower Right | offset=-16 | correlation=0.8527 | overlap=12 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Upper Right vs Lower Left | offset=0 | correlation=0.7974 | overlap=13 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+
+Signed Brightness Difference
+- Stable region pairs: 0
+- Isolated strong peaks: 3
+- Moderate region pairs: 13
+- Top five region-pair results:
+  Upper Right vs Centre | offset=8 | correlation=0.9487 | overlap=10 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Upper Right vs Upper Left | offset=0 | correlation=0.8307 | overlap=13 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Upper Left vs Upper Left | offset=6 | correlation=0.811 | overlap=15 | ISOLATED STRONG PEAK
+  Upper Left vs Lower Centre | offset=-10 | correlation=0.7932 | overlap=15 | ISOLATED STRONG PEAK
+  Upper Left vs Lower Right | offset=-8 | correlation=0.7489 | overlap=14 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+
+Average Residual Pixels
+- Stable region pairs: 1
+- Isolated strong peaks: 6
+- Moderate region pairs: 7
+- Top five region-pair results:
+  Upper Right vs Upper Left | offset=-4 | correlation=0.9972 | overlap=11 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Upper Right vs Middle Right | offset=-4 | correlation=0.9965 | overlap=10 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Upper Right vs Lower Centre | offset=-4 | correlation=0.9961 | overlap=11 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Upper Right vs Lower Left | offset=-6 | correlation=0.9934 | overlap=10 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Centre vs Upper Left | offset=4 | correlation=0.9853 | overlap=16 | ISOLATED STRONG PEAK
+
+RANSAC Inlier Ratio
+- Stable region pairs: 0
+- Isolated strong peaks: 6
+- Moderate region pairs: 1
+- Top five region-pair results:
+  Upper Left vs Lower Centre | offset=-10 | correlation=1.0 | overlap=15 | ISOLATED STRONG PEAK
+  Upper Left vs Lower Left | offset=-20 | correlation=1.0 | overlap=10 | INCONCLUSIVE - INSUFFICIENT OVERLAP
+  Upper Left vs Lower Right | offset=-2 | correlation=1.0 | overlap=17 | ISOLATED STRONG PEAK
+  Upper Left vs Middle Right | offset=-8 | correlation=1.0 | overlap=15 | ISOLATED STRONG PEAK
+  Upper Left vs Upper Left | offset=-6 | correlation=1.0 | overlap=16 | ISOLATED STRONG PEAK
+
+
+IMPORTANT LIMITATIONS
+-----------------------------------------------------------------
+1. Region labels are image-grid positions, not physical locations shared between cameras.
+2. All-to-all region comparison avoids assuming that the same grid position represents the same physical area.
+3. A high correlation does not prove that the cameras recorded the same physical event.
+4. Testing many region pairs can produce accidental high correlations. Results must be treated as exploratory.
+5. Camera viewpoint, scene content, lighting, feature availability, and tracking quality affect the measurements.
+6. Activity, lighting, and tracking indicators are different measurements and must not be treated as equivalent.
+7. Spatial registration or verified landmarks would be needed to establish correspondence between physical regions.
+8. Visual comparison does not replace cryptographic integrity verification.

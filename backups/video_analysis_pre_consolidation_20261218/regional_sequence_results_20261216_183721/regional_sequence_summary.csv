@@ -1,0 +1,10 @@
+Region,Track Observations,Unique Tracks,Repeated Elevated Tracks,Elevated Residual Observations,RANSAC Inlier Ratio,Average Residual Pixels,Average Absolute Brightness Difference,Average Signed Brightness Difference,Transitions Observed,Reliability
+Upper Left,464,39,0,5,0.9935,0.3653,2.821,0.4038,20,HIGH
+Upper Centre,131,10,2,7,0.9618,1.8845,2.7937,0.5939,20,HIGH
+Upper Right,380,69,0,8,0.9868,0.7197,9.8658,-2.0124,20,HIGH
+Middle Left,1093,301,14,64,0.9469,2.2689,8.5162,-0.4535,20,HIGH
+Centre,566,136,2,19,0.9788,2.1466,13.7698,0.9187,20,HIGH
+Middle Right,49,14,0,2,0.9592,8.521,13.7289,-0.5424,14,HIGH
+Lower Left,848,254,36,139,0.8691,2.4937,14.6775,-0.4727,20,HIGH
+Lower Centre,1163,256,4,22,0.9862,0.9056,22.4856,-0.6508,20,HIGH
+Lower Right,962,289,1,4,0.9958,0.4537,21.4539,-0.0562,18,HIGH
