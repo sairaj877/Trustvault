@@ -4,23 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>TRUSTVAULT | Media Screening</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        body { background:#101827; color:#fff; font-family:Arial,sans-serif; padding:24px; }
-        main { max-width:850px; margin:30px auto; }
-        .card { background:#1c2b42; border:1px solid #344a65; border-radius:12px; padding:24px; margin:18px 0; }
-        h1,h2,h3 { color:#42c8e8; }
-        input,button { padding:12px; margin-top:12px; border-radius:6px; }
-        button { background:#168db5; border:0; color:white; cursor:pointer; font-weight:bold; }
-        .notice { color:#ffd27d; }
-        .error { color:#ff9090; }
-        .result { overflow-wrap:anywhere; }
-        a { color:#42c8e8; }
-        dt { font-weight:bold; margin-top:12px; }
-        dd { margin:5px 0 0 0; }
+        :root{color-scheme:dark;--night:#0e1a24;--deep:#0a141c;--paper:#eaf1f6;--mist:#93a9ba;--blue:#3bb1e6;--rule:#22384a}
+        *{box-sizing:border-box}body{margin:0;background:var(--night);color:var(--paper);font:400 16px/1.6 Archivo,system-ui,sans-serif;padding:0;-webkit-font-smoothing:antialiased}
+        a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}main{max-width:900px;margin:0 auto;padding:48px 24px 72px}
+        .topbar{background:rgba(14,26,36,.94);border-bottom:1px solid var(--rule)}.topbar-inner{max-width:1200px;height:68px;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:700;letter-spacing:.13em;color:var(--paper)}.brand span{color:var(--blue)}
+        .eyebrow{font:500 12px "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.035em;margin:12px 0}h2,h3{color:var(--paper)}main>p{color:#c3d2dd;max-width:70ch}
+        .card{background:linear-gradient(155deg,#152a3d,#102130);border:1px solid #234158;border-radius:12px;padding:24px;margin:18px 0}.card h2{font-size:23px}.card h3{color:var(--blue)}
+        input,button{font:inherit}input[type=file]{display:block;width:100%;padding:12px;margin-top:10px;border:1px solid #30495d;background:#0b1822;color:var(--paper);border-radius:6px}button{padding:11px 18px;margin-top:14px;border-radius:6px;background:var(--blue);border:1px solid var(--blue);color:#062130;cursor:pointer;font-weight:700}button:hover{background:#64c7f0}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+        .notice{color:#ffd27d}.error{color:#ff9090}.result{overflow-wrap:anywhere}.result code{font:13px "Geist Mono",monospace;color:#b8e8fa}dt{font-weight:600;margin-top:12px;color:#c8d6e1}dd{margin:5px 0 0;color:var(--mist)}
+        @media(max-width:560px){main{padding:32px 16px 52px}.topbar-inner{padding:0 16px}.card{padding:19px}}
     </style>
 </head>
 <body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="{{ url_for('dashboard') }}"><span>T</span>RUSTVAULT</a><a href="{{ url_for('dashboard') }}">Back to dashboard →</a></div></header>
 <main>
+    <div class="eyebrow">Automated media checks</div>
     <h1>AI and Face Manipulation Screening</h1>
     <p>This screening looks for signals associated with AI-generated imagery and manipulated faces. A detector result is not proof of authenticity.</p>
     <p>Screening uploads are temporary and are removed after the analysis. This does not register evidence or change the evidence integrity record.</p>
@@ -88,7 +90,6 @@
     </section>
     {% endif %}
 
-    <p><a href="{{ url_for('dashboard') }}">Back to dashboard</a></p>
 </main>
 </body>
 </html>

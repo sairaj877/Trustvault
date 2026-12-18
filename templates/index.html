@@ -1,278 +1,106 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0e1a24">
     <title>TRUSTVAULT | Evidence Management</title>
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #101827;
-            color: white;
-        }
-
-        header {
-            background: #17243a;
-            padding: 22px 40px;
-            border-bottom: 2px solid #263c59;
-        }
-
-        header h1 {
-            margin: 0;
-            color: #42c8e8;
-            letter-spacing: 3px;
-        }
-
-        header p {
-            color: #a9b8ca;
-        }
-
-        main {
-            max-width: 1100px;
-            margin: 40px auto;
-            padding: 20px;
-        }
-
-        .welcome {
-            margin-bottom: 30px;
-        }
-
-        .welcome h2 {
-            font-size: 30px;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 20px;
-        }
-
-        .card {
-            background: #1c2b42;
-            padding: 25px;
-            border-radius: 12px;
-            border: 1px solid #344a65;
-            margin-bottom: 20px;
-        }
-
-        .card h3 {
-            color: #42c8e8;
-        }
-
-        input, button {
-            padding: 12px;
-            margin-top: 15px;
-            border-radius: 6px;
-        }
-
-        input {
-            max-width: 100%;
-        }
-
-        button {
-            background: #168db5;
-            border: none;
-            color: white;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        button:hover {
-            background: #20afd6;
-        }
-
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #8fa3ba;
-        }
+        :root{color-scheme:dark;--night:#0e1a24;--deep:#0a141c;--slate:#15283a;--rule:#22384a;--paper:#eaf1f6;--mist:#93a9ba;--blue:#3bb1e6;--sans:Archivo,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--max:1240px}
+        *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:var(--paper);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input{font:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+        .topbar{position:sticky;top:0;z-index:5;background:rgba(14,26,36,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule)}.nav{height:72px;display:flex;align-items:center;gap:28px}.brand{font-size:20px;font-weight:700;letter-spacing:.14em;color:var(--paper)}.brand-mark{color:var(--blue)}.nav-note{font:12px var(--mono);color:var(--mist);margin-right:auto}.nav-links{display:flex;align-items:center;gap:24px;color:#c8d6e1;font-size:14px}.nav-links a:hover{color:var(--blue)}.nav-cta{border:1px solid #355268;border-radius:5px;padding:8px 12px}
+        .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--rule);background:radial-gradient(ellipse at 76% 35%,rgba(59,177,230,.14),transparent 35%),linear-gradient(115deg,var(--deep),var(--night) 65%)}.hero:before{content:"";position:absolute;inset:0 0 0 auto;width:min(76%,960px);background:url("{{ url_for('static', filename='evidence-monitor.svg') }}") center right/contain no-repeat;opacity:.66;pointer-events:none}.hero:after{content:"";position:absolute;right:8%;top:14%;width:340px;height:340px;border:1px solid rgba(59,177,230,.12);border-radius:50%;box-shadow:0 0 0 46px rgba(59,177,230,.02),0 0 0 92px rgba(59,177,230,.015);pointer-events:none}.hero-inner{position:relative;z-index:1;padding:88px 0 82px}.eyebrow{font:500 12px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--blue)}h1,h2,h3,p{margin-top:0}h1{max-width:700px;margin:18px 0;font-size:clamp(42px,6vw,72px);line-height:.99;letter-spacing:-.045em}h1 span{color:var(--blue)}.hero p{max-width:560px;color:#c3d2dd;font-size:19px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:1px solid #3a5568;border-radius:6px;color:var(--paper);font-weight:600;transition:.16s}.btn:hover{border-color:var(--blue);background:rgba(59,177,230,.09)}.btn.primary{background:var(--blue);border-color:var(--blue);color:#062130}.btn.primary:hover{background:#64c7f0}
+        main{padding:56px 0 80px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:24px}.section-head h2{font-size:clamp(25px,3vw,34px);letter-spacing:-.025em;margin:0}.section-head p{color:var(--mist);margin:6px 0 0}.features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 54px}.feature,.panel{background:linear-gradient(160deg,#152a3d,#102130);border:1px solid #234158;border-radius:12px}.feature{padding:22px}.feature .number{font:500 12px var(--mono);color:var(--blue)}.feature h3{margin:15px 0 6px;font-size:17px}.feature p{font-size:14px;color:var(--mist);margin:0}
+        .proof{background:var(--deep);border-bottom:1px solid var(--rule)}.proof-row{display:grid;grid-template-columns:repeat(3,1fr)}.proof-item{padding:22px 26px;border-right:1px solid var(--rule)}.proof-item:first-child{padding-left:0}.proof-item:last-child{border:0}.proof-item strong{display:block;font-size:16px}.proof-item span{display:block;color:var(--mist);font-size:13px;margin-top:3px}
+        .workflow{margin:0 0 58px;padding:38px;border:1px solid var(--rule);border-radius:14px;background:linear-gradient(125deg,#0b1822,#112438)}.workflow-heading{text-align:center;margin:0 auto 28px}.workflow-heading h2{font-size:clamp(25px,3vw,34px);margin:10px 0}.workflow-heading p{color:var(--mist);margin:0 auto}.steps{display:grid;grid-template-columns:1fr 54px 1fr 54px 1fr;align-items:start}.step{min-width:0}.step-visual{height:116px;border:1px solid #27455a;border-radius:9px;background:#07131d;display:grid;place-items:center;color:var(--blue);overflow:hidden}.step-visual svg{width:74px;height:74px}.step-number{font:12px var(--mono);color:var(--blue);margin:16px 0 5px}.step h3{margin:0 0 5px;font-size:17px}.step p{color:var(--mist);font-size:13px;margin:0}.step-arrow{height:116px;display:grid;place-items:center;color:#4987a1;font:20px var(--mono)}
+        .work-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}.panel{padding:26px;margin-bottom:18px}.panel h2{font-size:21px;margin:0 0 6px}.panel>p{color:var(--mist);font-size:14px;margin-bottom:20px}.panel-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}.panel-header p{color:var(--mist);font-size:14px;margin:5px 0 0}.badge{font:11px var(--mono);color:#cfe0ee;border:1px solid #33556d;border-radius:5px;padding:5px 8px;white-space:nowrap}
+        .upload{border:1px dashed #3a6178;border-radius:9px;padding:20px;background:rgba(5,17,26,.35)}.upload label,.field label{display:block;font-size:13px;color:#c8d6e1;font-weight:600;margin-bottom:8px}input[type=file],input[type=number]{width:100%;padding:11px;border:1px solid #30495d;background:#0b1822;color:var(--paper);border-radius:6px}input[type=file]{font-size:13px}.field{margin:14px 0}.submit{margin-top:14px;background:transparent;cursor:pointer}.hint{color:var(--mist);font-size:12px;margin:10px 0 0}
+        .table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}th{font:11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mist);padding:12px;border-bottom:1px solid var(--rule)}td{padding:14px 12px;border-bottom:1px solid rgba(34,56,74,.75);color:#d7e2ea}tbody tr:hover{background:rgba(59,177,230,.035)}.table-link{color:var(--blue);font-weight:600}.empty{padding:24px;text-align:center;color:var(--mist);border:1px dashed var(--rule);border-radius:8px;font-size:14px}
+        footer{border-top:1px solid var(--rule);background:var(--deep);padding:24px 0;color:var(--mist);font-size:13px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer strong{color:var(--paper);letter-spacing:.08em}
+        @media(max-width:900px){.features{grid-template-columns:repeat(2,1fr)}.work-grid{grid-template-columns:1fr}.hero-inner{padding:72px 0}.hero:before{width:90%;opacity:.35}.hero:after{right:-130px;top:20%}.steps{grid-template-columns:1fr;gap:14px}.step-arrow{height:22px;transform:rotate(90deg)}}
+        @media(max-width:560px){.wrap{width:min(var(--max),calc(100% - 32px))}.nav{height:62px}.nav-note{display:none}.nav-links{gap:12px;font-size:11px}.nav-cta{display:none}.brand{font-size:17px}.hero-inner{padding:62px 0}.hero:before{inset:0 0 0 auto;width:100%;opacity:.19;background-position:65% center}.hero p{font-size:16px}.features{grid-template-columns:1fr 1fr;gap:10px}.feature{padding:16px}.feature h3{font-size:15px}.section-head{display:block}.section-head .btn{margin-top:14px}.panel{padding:19px}.hero:after{width:230px;height:230px;right:-120px}.table-wrap{margin:0 -5px}.proof-row{grid-template-columns:1fr}.proof-item,.proof-item:first-child{padding:14px 0;border-right:0;border-bottom:1px solid var(--rule)}.proof-item:last-child{border-bottom:0}.workflow{padding:23px 18px}}
+        @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
     </style>
 </head>
-
 <body>
-
-<header>
-    <h1>TRUSTVAULT</h1>
-    <p>Digital Evidence Integrity & Verification System</p>
+<header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+        <a class="brand" href="/"><span class="brand-mark">T</span>RUSTVAULT</a>
+        <span class="nav-note">DIGITAL EVIDENCE SYSTEM</span>
+        <div class="nav-links"><a href="#records">Evidence</a><a href="#workflow">How it works</a><a href="{{ url_for('analyze_media') }}">Media screening</a><a class="nav-cta" href="#register">Register evidence</a></div>
+    </nav>
 </header>
-
-<main>
-
-    <section class="card">
-        <h2>Registered Evidence</h2>
-        <p>View uploaded videos and verify their integrity.</p>
-
-        <a href="/evidence">
-        <button type="button">View Evidence Records</button>
-        </a>
-    </section>
-
-    <section class="card">
-        <h2>AI and Face Manipulation Screening</h2>
-        <p>Screen an image or video for signs of AI generation or face manipulation. Results are automated indicators, not proof that media is real or fake.</p>
-        <a href="/analyze-media"><button type="button">Analyze Media</button></a>
-    </section>
-
-    <section class="welcome">
-        <h2>Evidence Management Dashboard</h2>
-        <p>Securely register, verify and monitor digital video evidence.</p>
-    </section>
-
-    <section class="grid">
-
-        <div class="card">
-            <h3>Evidence Security</h3>
-            <p>SHA-256 based evidence integrity verification.</p>
+<section class="hero">
+    <div class="hero-inner wrap">
+        <div class="eyebrow">Evidence integrity · verification · audit</div>
+        <h1>Protect the chain<br>behind your <span>evidence.</span></h1>
+        <p>Register digital video evidence, check its integrity, and keep every action traceable from one workspace.</p>
+        <div class="actions"><a class="btn primary" href="#register">Register video evidence <span aria-hidden="true">→</span></a><a class="btn" href="#records">Browse evidence records</a></div>
+    </div>
+</section>
+<section class="proof" aria-label="TrustVault capabilities">
+    <div class="proof-row wrap">
+        <div class="proof-item"><strong>SHA-256 integrity</strong><span>Detect changes to registered files</span></div>
+        <div class="proof-item"><strong>ED25519 signatures</strong><span>Verify evidence record signatures</span></div>
+        <div class="proof-item"><strong>Traceable activity</strong><span>Keep evidence actions in an audit trail</span></div>
+    </div>
+</section>
+<main class="wrap">
+    <section aria-labelledby="capabilities-title">
+        <div class="section-head"><div><div class="eyebrow">Trust, made verifiable</div><h2 id="capabilities-title">Evidence management</h2><p>Core checks that support a reliable evidence workflow.</p></div></div>
+        <div class="features">
+            <article class="feature"><span class="number">01 / INTEGRITY</span><h3>Evidence security</h3><p>SHA-256 hashes identify changes to registered evidence.</p></article>
+            <article class="feature"><span class="number">02 / SIGNATURES</span><h3>Digital signatures</h3><p>ED25519 signatures support verification of evidence records.</p></article>
+            <article class="feature"><span class="number">03 / VERIFICATION</span><h3>Tampering checks</h3><p>Compare a submitted video against its registered original.</p></article>
+            <article class="feature"><span class="number">04 / AUDIT</span><h3>Audit trail</h3><p>Keep a record of evidence related activity.</p></article>
         </div>
-
-        <div class="card">
-            <h3>Digital Signatures</h3>
-            <p>ED25519 digital signature verification.</p>
+    </section>
+    <section class="workflow" id="workflow" aria-labelledby="workflow-title">
+        <div class="workflow-heading"><div class="eyebrow">A clear evidence workflow</div><h2 id="workflow-title">From upload to verification</h2><p>Register a source file, preserve its integrity record, then compare a submitted copy when needed.</p></div>
+        <div class="steps">
+            <article class="step"><div class="step-visual" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none"><path d="M17 22h27l8 8v29H17z" stroke="currentColor" stroke-width="2"/><path d="M44 22v9h8M25 41h19M25 49h19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M56 43h8v20H39v-4" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="52" r="4" stroke="currentColor" stroke-width="2"/></svg></div><div class="step-number">01 / REGISTER</div><h3>Add the original video</h3><p>Upload evidence to create its record in TrustVault.</p></article>
+            <div class="step-arrow" aria-hidden="true">→</div>
+            <article class="step"><div class="step-visual" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none"><path d="M40 14 60 22v15c0 14-8 23-20 29-12-6-20-15-20-29V22z" stroke="currentColor" stroke-width="2"/><path d="m30 40 7 7 14-15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 25c8-6 18-6 26 0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4"/></svg></div><div class="step-number">02 / PRESERVE</div><h3>Maintain a verifiable record</h3><p>Integrity hashes and signatures help identify record changes.</p></article>
+            <div class="step-arrow" aria-hidden="true">→</div>
+            <article class="step"><div class="step-visual" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none"><circle cx="34" cy="34" r="18" stroke="currentColor" stroke-width="2"/><path d="m47 47 15 15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M25 34h18M34 25v18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 61h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><div class="step-number">03 / VERIFY</div><h3>Check a submitted copy</h3><p>Compare it with the registered evidence record.</p></article>
         </div>
-
-        <div class="card">
-            <h3>Tampering Detection</h3>
-            <p>Detect modifications in registered evidence.</p>
+    </section>
+    <div class="work-grid">
+        <section class="panel" id="records" aria-labelledby="records-title">
+            <div class="panel-header"><div><h2 id="records-title">Registered evidence</h2><p>Review registered videos and open a verification check.</p></div><span class="badge">EVIDENCE LOG</span></div>
+            {% if records %}
+            <div class="table-wrap"><table><thead><tr><th>ID</th><th>Filename</th><th>Registered at</th><th>Action</th></tr></thead><tbody>
+            {% for record in records %}<tr><td>{{ record[0] }}</td><td>{{ record[1] }}</td><td>{{ record[3] }}</td><td><a class="table-link" href="{{ url_for('verify_video', evidence_id=record[0]) }}">Verify →</a></td></tr>{% endfor %}
+            </tbody></table></div>
+            {% else %}<div class="empty">No evidence has been registered yet.</div>{% endif %}
+        </section>
+        <div>
+            <section class="panel" id="register" aria-labelledby="register-title">
+                <div class="panel-header"><div><h2 id="register-title">Register video evidence</h2><p>Add a video to the evidence record.</p></div><span class="badge">UPLOAD</span></div>
+                <form action="/upload" method="POST" enctype="multipart/form-data" class="upload">
+                    <label for="upload-video">Choose a video file</label><input id="upload-video" type="file" name="video" accept="video/*" required>
+                    <button class="btn primary submit" type="submit">Upload evidence</button>
+                    <p class="hint">Video formats supported by the evidence system.</p>
+                </form>
+            </section>
+            <section class="panel" id="verify" aria-labelledby="verify-title">
+                <div class="panel-header"><div><h2 id="verify-title">Verify a video</h2><p>Check whether a submitted video matches its registered version.</p></div><span class="badge">INTEGRITY CHECK</span></div>
+                <form action="/verify" method="POST" enctype="multipart/form-data">
+                    <div class="field"><label for="evidence-id">Evidence ID</label><input id="evidence-id" type="number" name="evidence_id" placeholder="Enter evidence ID" min="1" required></div>
+                    <div class="field"><label for="verify-video">Video to verify</label><input id="verify-video" type="file" name="video" accept="video/mp4,video/avi,video/quicktime,video/x-matroska,video/webm" required></div>
+                    <button class="btn submit" type="submit">Verify evidence</button>
+                </form>
+            </section>
+            <section class="panel">
+                <div class="panel-header"><div><h2>AI and face manipulation screening</h2><p>Automated indicators can help prioritize a human review; they do not prove whether media is authentic.</p></div></div>
+                <a class="btn" href="{{ url_for('analyze_media') }}">Analyze media <span aria-hidden="true">→</span></a>
+            </section>
         </div>
-
-        <div class="card">
-            <h3>Audit Trail</h3>
-            <p>Maintain records of evidence-related activities.</p>
-        </div>
-
-    </section>
-
-    <section class="card">
-        <h2>Upload Video Evidence</h2>
-
-        <form action="/upload" method="POST"
-              enctype="multipart/form-data">
-
-            <input type="file" name="video"
-                   accept="video/*" required>
-
-            <br>
-
-            <button type="submit">
-                Upload Evidence
-            </button>
-
-        </form>
-    </section>
-
-
-    <section class="card">
-        <h2>Registered Evidence Records</h2>
-
-        {% if records %}
-        <div style="overflow-x:auto;">
-            <table style="width:100%; border-collapse:collapse;">
-                <tr style="color:#42c8e8;">
-                    <th>ID</th>
-                    <th>Filename</th>
-                    <th>Registered At</th>
-                    <th>Action</th>
-                </tr>
-
-                {% for record in records %}
-                <tr style="border-top:1px solid #344a65;">
-                    <td>{{ record[0] }}</td>
-                    <td>{{ record[1] }}</td>
-                    <td>{{ record[3] }}</td>
-                    <td>
-                        <a href="{{ url_for('verify_video',
-                            evidence_id=record[0]) }}"
-                           style="color:#42c8e8;">
-                            Verify
-                        </a>
-                    </td>
-                </tr>
-                {% endfor %}
-            </table>
-        </div>
-
-        {% else %}
-            <p>No evidence has been registered yet.</p>
-        {% endif %}
-    </section>
-
-    
-    <section class="card">
-        <h2>Verify Video Evidence</h2>
-
-        <p>
-            Verify whether a submitted video matches
-            its originally registered version.
-        </p>
-
-        <form action="/verify" method="POST"
-              enctype="multipart/form-data">
-
-            <label>Evidence ID:</label>
-            <br>
-
-            <input type="number"
-                   name="evidence_id"
-                   placeholder="Enter Evidence ID"
-                   min="1"
-                   required>
-
-            <br><br>
-
-            <label>Select Video:</label>
-            <br>
-
-            <input type="file"
-                   name="video"
-                   accept="video/mp4,video/avi,video/quicktime,video/x-matroska,video/webm"
-                   required>
-
-            <br>
-
-            <button type="submit">
-                Verify Evidence
-            </button>
-
-        </form>
-    </section>
-
-
-    <section class="card">
-        <h2>Verify Video Evidence</h2>
-        <p>Check whether a submitted video matches its registered original.</p>
-
-        <form action="/verify" method="POST"
-              enctype="multipart/form-data">
-
-            <label>Evidence ID:</label>
-            <input type="number" name="evidence_id"
-                   placeholder="Enter Evidence ID" required>
-
-            <br>
-
-            <label>Select Video:</label>
-            <input type="file" name="video"
-                   accept="video/*" required>
-
-            <br>
-
-            <button type="submit">Verify Evidence</button>
-        </form>
-    </section>
-
-
+    </div>
 </main>
-
-<footer>
-    TRUSTVAULT | Digital Evidence Verification System
-</footer>
-
+<footer><div class="wrap"><strong>TRUSTVAULT</strong><span>Digital Evidence Integrity &amp; Verification System</span></div></footer>
 </body>
 </html>
