@@ -1,0 +1,42 @@
+venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+.env
+*.log
+
+# Large evidence videos - stored separately
+/privacy_data/Original_Evidence/TV-PRIVACY-47FBADE2_original.mp4
+/privacy_data/Original_Evidence/TV-PRIVACY-6A515C31_original.mp4
+/privacy_data/Original_Evidence/TV-PRIVACY-A0FB966F_original.mp4
+/privacy_data/Original_Evidence/TV-PRIVACY-B98CA61F_original.mp4
+/privacy_data/Original_Evidence/TV-PRIVACY-C2DE5A70_original.mp4
+/privacy_data/Privacy_Protected/TV-PRIVACY-47FBADE2_redacted.mp4
+/privacy_data/Privacy_Protected/TV-PRIVACY-A0FB966F_redacted.mp4
+
+# Exclude video evidence and test videos from GitHub
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+
+# Exclude Python virtual environments and caches
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Python environment and cache
+venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+
+# Large video evidence and test videos
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+

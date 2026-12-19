@@ -1,0 +1,47 @@
+{
+  "processing_id": "TV-PRIVACY-B98CA61F",
+  "file_type": "video",
+  "original_filename": "abc_2.mp4",
+  "original_stored_as": "TV-PRIVACY-B98CA61F_original.mp4",
+  "redacted_filename": "TV-PRIVACY-B98CA61F_redacted.mp4",
+  "original_sha256": "81377e648757cd5bb2a47731ae481e7ab568c89d0af04c41ea9f8f3c537296cc",
+  "redacted_sha256": "c3667e2818ccb59c523e79fdbd3731bf0e8c61889e6f4a77f73c0d62103ba7fb",
+  "original_integrity_verified": true,
+  "media_metadata": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.022,
+    "frames": 1444,
+    "duration_seconds": 48.1
+  },
+  "redaction_settings": {
+    "faces_enabled": true,
+    "number_plates_enabled": true,
+    "method": "gaussian",
+    "intensity": "high",
+    "confidence_threshold": 0.9,
+    "fallback_detectors_allowed": true,
+    "video_detection_every_n_frames": 3
+  },
+  "detection_summary": {
+    "faces_redacted": 8,
+    "number_plates_redacted": 0,
+    "detections_total": 49,
+    "frames_processed": 1444
+  },
+  "detection_models": {
+    "face": "OpenCV YuNet 2023mar (sha256 8f2383e4dd3cfbb4)",
+    "plate": "YOLO license_plate.pt (sha256 d06657407970f80f)"
+  },
+  "manual_corrections": [],
+  "removed_detection_indexes": [],
+  "warnings": [
+    "Face seen in only one detection (frame 1143): possible false alarm or missed footage, review manually.",
+    "Between detections regions are held in place (no motion tracking): fast movement may expose edges. Review before release."
+  ],
+  "processing_started": "2026-12-18T18:27:52+0530",
+  "processing_completed": "2026-12-18T18:31:17+0530",
+  "processing_seconds": 204.52,
+  "processing_status": "Completed with warnings",
+  "coverage_statement": "Automated detection can miss faces or plates. This report does not certify complete anonymisation; review the output before release."
+}
