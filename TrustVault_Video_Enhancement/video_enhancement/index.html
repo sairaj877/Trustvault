@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1722">
+  <title>TrustVault | Video Forensic Enhancement</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --base: #f4f7fb;
+      --panel: #ffffff;
+      --panel-raised: #f8fafc;
+      --line: #dfe6ee;
+      --text: #17212b;
+      --muted: #667789;
+      --blue: #47a8f5;
+      --cyan: #45d5cf;
+      --green: #64d5a5;
+      --amber: #f0bf69;
+      --red: #f18383;
+      --radius: 14px;
+      font: 14px/1.5 Inter, "Segoe UI", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--base); color: var(--text); }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible, label:focus-within {
+      outline: 2px solid var(--cyan); outline-offset: 3px;
+    }
+    .shell { min-height: 100vh; }
+    .sidebar { display: none; }
+    .brand, .brand-mark, .brand-name, .brand-sub, .nav-label, nav, .nav-glyph, .side-note { display: none; }
+    .main { margin-left: 0; max-width: 1680px; padding: 24px clamp(20px, 3.5vw, 56px) 60px; }
+    .topbar { align-items: center; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; margin-bottom: 28px; padding-bottom: 17px; }
+    .crumb { color: var(--muted); font-size: 12px; }
+    .investigator { align-items: center; display: flex; gap: 10px; }
+    .avatar { align-items: center; background: #20394c; border-radius: 50%; color: #9dd5f3; display: flex; font-size: 11px; font-weight: 700; height: 32px; justify-content: center; width: 32px; }
+    .investigator small { color: var(--muted); display: block; font-size: 10px; }
+    .investigator strong { font-size: 12px; font-weight: 600; }
+    .hero { align-items: end; display: flex; gap: 24px; justify-content: space-between; margin-bottom: 24px; }
+    .eyebrow { color: var(--cyan); font-size: 10px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -.035em; line-height: 1.2; margin: 7px 0 8px; }
+    .hero p { color: var(--muted); margin: 0; max-width: 640px; }
+    .status-pill { align-items: center; border: 1px solid var(--line); border-radius: 99px; color: #c8d8e3; display: inline-flex; flex: 0 0 auto; font-size: 11px; gap: 8px; padding: 8px 12px; }
+    .status-dot { background: #758b9b; border-radius: 50%; height: 7px; width: 7px; }
+    .status-pill.ready .status-dot { background: var(--green); box-shadow: 0 0 9px #64d5a566; }
+    .status-pill.busy .status-dot { background: var(--amber); }
+    .status-pill.error .status-dot { background: var(--red); }
+    .notice { border: 1px solid var(--line); border-radius: 10px; color: #c8d8e3; display: none; margin: 0 0 18px; padding: 11px 14px; }
+    .notice.show { display: block; }
+    .notice.error { background: #331e24; border-color: #723540; color: #ffd0d0; }
+    .notice.success { background: #112d2b; border-color: #28645b; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 10px 28px #00000014; }
+    .panel-pad { padding: 20px; }
+    .section { margin-top: 28px; scroll-margin-top: 20px; }
+    .section-head { align-items: end; display: flex; justify-content: space-between; margin: 0 0 13px; }
+    .section-head h2 { font-size: 17px; letter-spacing: -.01em; margin: 0; }
+    .section-head p { color: var(--muted); font-size: 12px; margin: 4px 0 0; }
+    .section-index { color: #6f8798; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+    .upload-panel { padding: 22px; }
+    .dropzone {
+      align-items: center; background: #0d1b28; border: 1px dashed #3d647c;
+      border-radius: 12px; display: flex; flex-direction: column; min-height: 184px;
+      justify-content: center; padding: 22px; text-align: center; transition: .16s ease;
+    }
+    .dropzone.dragging { background: #112d3a; border-color: var(--cyan); }
+    .upload-symbol { align-items: center; background: #153247; border-radius: 12px; color: var(--cyan); display: flex; font-size: 22px; height: 44px; justify-content: center; margin-bottom: 11px; width: 44px; }
+    .dropzone strong { font-size: 14px; }
+    .dropzone p { color: var(--muted); font-size: 12px; margin: 5px 0 14px; }
+    .file-meta { color: var(--muted); display: none; font-size: 11px; margin-top: 13px; }
+    .form-row { align-items: end; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+    .field { display: grid; flex: 1 1 230px; gap: 6px; }
+    .field label { color: #c5d4de; font-size: 11px; font-weight: 600; }
+    .field input, .param-input {
+      background: #0a1721; border: 1px solid #304658; border-radius: 8px;
+      color: var(--text); padding: 9px 11px;
+    }
+    .button {
+      align-items: center; background: #1d79ad; border: 1px solid #318fc3;
+      border-radius: 8px; color: white; cursor: pointer; display: inline-flex;
+      font-size: 12px; font-weight: 650; gap: 7px; justify-content: center;
+      min-height: 38px; padding: 9px 15px; text-decoration: none; transition: .15s ease;
+    }
+    .button:hover { background: #258abd; }
+    .button.secondary { background: #172b3b; border-color: #344c5e; color: #d7e5ee; }
+    .button.secondary:hover { background: #203a4e; }
+    .button:disabled { cursor: not-allowed; filter: grayscale(.5); opacity: .58; }
+    .button.small { font-size: 11px; min-height: 32px; padding: 6px 10px; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .progress-wrap { display: none; margin-top: 16px; }
+    .progress-wrap.show { display: block; }
+    .progress-label { color: #c5d4de; display: flex; font-size: 11px; justify-content: space-between; margin-bottom: 7px; }
+    .progress-track { background: #09141e; border-radius: 99px; height: 6px; overflow: hidden; }
+    .progress-bar { background: linear-gradient(90deg, var(--blue), var(--cyan)); height: 100%; transition: width .25s ease; width: 0; }
+    .metrics-grid { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .metric-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; min-height: 122px; padding: 15px; }
+    .metric-top { align-items: center; display: flex; justify-content: space-between; }
+    .metric-title { color: #c1d0da; font-size: 11px; font-weight: 650; }
+    .metric-mark { background: #18374a; border-radius: 6px; color: #83c9e7; font-size: 10px; padding: 3px 6px; }
+    .metric-value { font-size: 22px; font-weight: 700; letter-spacing: -.03em; margin-top: 10px; }
+    .metric-note { color: var(--muted); font-size: 10px; margin-top: 3px; }
+    .metric-status { color: var(--cyan); float: right; font-size: 10px; margin-top: 11px; }
+    .analysis-grid { display: grid; gap: 12px; grid-template-columns: minmax(0, 1.5fr) minmax(260px, .8fr); margin-top: 12px; }
+    .subpanel { background: #0d1b27; border: 1px solid var(--line); border-radius: 11px; padding: 16px; }
+    .subpanel h3 { font-size: 12px; margin: 0 0 11px; }
+    .subpanel p, .small-copy { color: var(--muted); font-size: 11px; margin: 7px 0 0; }
+    canvas#histogram { display: block; height: 126px; width: 100%; }
+    .analysis-facts { color: #b7c8d3; display: grid; font-size: 11px; gap: 8px; grid-template-columns: 1fr auto; }
+    .analysis-facts span:nth-child(odd) { color: var(--muted); }
+    .issue-list { color: #f1c97e; font-size: 11px; margin: 11px 0 0; padding-left: 16px; }
+    .ops-grid { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .op-card { background: #0d1b27; border: 1px solid var(--line); border-radius: 11px; padding: 13px; }
+    .op-head { align-items: center; display: flex; gap: 9px; }
+    .op-head input { accent-color: var(--cyan); height: 15px; width: 15px; }
+    .op-title { font-size: 12px; font-weight: 650; }
+    .op-card p { color: var(--muted); font-size: 10px; line-height: 1.45; margin: 7px 0 0; min-height: 30px; }
+    .op-parameter { align-items: center; color: #b4c6d2; display: flex; font-size: 10px; gap: 7px; justify-content: space-between; margin-top: 10px; }
+    .op-parameter input[type="range"] { accent-color: var(--blue); max-width: 115px; width: 46%; }
+    .op-parameter output { color: var(--cyan); min-width: 28px; text-align: right; }
+    .unavailable { background: #111d27; border: 1px dashed #344554; border-radius: 10px; color: #8295a3; font-size: 10px; line-height: 1.5; padding: 10px 12px; }
+    .ops-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 9px; justify-content: space-between; margin-top: 14px; }
+    .ops-actions .small-copy { margin: 0; max-width: 480px; }
+    .video-grid { display: grid; gap: 13px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .video-panel { overflow: hidden; }
+    .video-label { align-items: center; display: flex; justify-content: space-between; padding: 13px 15px; }
+    .video-label strong { font-size: 12px; }
+    .tag { border: 1px solid #3a5265; border-radius: 99px; color: #9fb3c1; font-size: 9px; letter-spacing: .06em; padding: 3px 7px; text-transform: uppercase; }
+    .tag.original { border-color: #5f5137; color: #ebc987; }
+    .tag.derivative { border-color: #28625e; color: #8be1d2; }
+    video { aspect-ratio: 16 / 9; background: #03070a; display: block; width: 100%; }
+    video:focus-visible { outline-offset: -3px; }
+    .video-meta { color: var(--muted); font-size: 10px; padding: 9px 14px 12px; }
+    .comparison-toolbar { align-items: center; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-bottom: 12px; }
+    .comparison-toolbar p { color: var(--muted); font-size: 11px; margin: 0; }
+    .compare-table { border-collapse: collapse; font-size: 11px; margin-top: 15px; width: 100%; }
+    .compare-table th, .compare-table td { border-bottom: 1px solid var(--line); padding: 9px 10px; text-align: left; }
+    .compare-table th { color: #9bb0bf; font-size: 10px; font-weight: 600; }
+    .compare-table td:not(:first-child) { font-variant-numeric: tabular-nums; }
+    .frame-capture { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 13px; }
+    .frame-capture canvas { background: #050a0f; border: 1px solid var(--line); border-radius: 8px; display: block; margin-top: 10px; max-width: 100%; }
+    .hash { color: #b1c6d4; font-family: Consolas, monospace; font-size: 10px; overflow-wrap: anywhere; }
+    .history-list { display: grid; gap: 9px; }
+    .history-row { align-items: center; background: #0d1b27; border: 1px solid var(--line); border-radius: 10px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; padding: 12px 14px; }
+    .history-row strong { display: block; font-size: 11px; }
+    .history-row small { color: var(--muted); font-size: 10px; }
+    .history-links { display: flex; flex-wrap: wrap; gap: 7px; }
+    .empty { color: var(--muted); font-size: 12px; padding: 16px 3px; }
+    .footnote { border-top: 1px solid var(--line); color: #8195a4; font-size: 10px; line-height: 1.65; margin-top: 26px; padding-top: 14px; }
+    [hidden] { display: none !important; }
+
+    /* Light workspace theme */
+    .panel, .metric-card, .subpanel, .op-card, .history-row,
+    .comparison-toolbar, .video-panel { background: #ffffff; }
+    .dropzone { background: #f8fbfe; border-color: #bdcbd8; }
+    .dropzone.dragging { background: #edf7ff; border-color: #1683ba; }
+    .upload-symbol { background: #e5f3fb; color: #147ba9; }
+    .field input, .param-input { background: #ffffff; border-color: #ccd7e2; color: var(--text); }
+    .button.secondary { background: #ffffff; border-color: #ccd7e2; color: #34495a; }
+    .button.secondary:hover { background: #f1f5f8; }
+    .topbar { border-bottom-color: #dfe6ee; }
+    .crumb, .section-head p, .small-copy, .metric-note,
+    .video-meta, .comparison-toolbar p, .empty, .footnote,
+    .dropzone p, .file-meta, .op-card p, .progress-label,
+    .subpanel p, .section-index { color: #667789; }
+    .status-pill { color: #445867; background: #ffffff; }
+    .metric-mark { background: #edf4f8; color: #36799a; }
+    .metric-title, .field label, .op-title { color: #34495a; }
+    .subpanel h3, .video-label strong, .history-row strong { color: #263846; }
+    .analysis-facts { color: #4a5d6d; }
+    .analysis-facts span:nth-child(odd) { color: #667789; }
+    .unavailable { background: #f7f9fb; border-color: #d7e0e8; color: #718194; }
+    .tag { border-color: #d3dde7; color: #667789; }
+    .tag.original { background: #fff8e8; border-color: #ead8ac; color: #9a7427; }
+    .tag.derivative { background: #edfafa; border-color: #b8ded8; color: #287b70; }
+    .progress-track { background: #edf1f5; }
+    .panel { box-shadow: 0 8px 24px rgba(27, 52, 75, .08); }
+    .image-result img { background: #edf1f5; border: 1px solid var(--line); border-radius: 9px; display: block; margin-top: 7px; max-height: 440px; object-fit: contain; width: 100%; }
+
+    @media (max-width: 1050px) {
+      .sidebar { width: 205px; }
+      .main { margin-left: 205px; padding-left: 22px; padding-right: 22px; }
+      .metrics-grid, .ops-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .sidebar { bottom: auto; height: auto; padding: 10px 12px; position: sticky; top: 0; width: 100%; }
+      .brand { padding: 0 5px 10px; }
+      .brand-mark { height: 32px; width: 32px; }
+      .nav-label, .side-note { display: none; }
+      nav { display: flex; gap: 4px; overflow-x: auto; }
+      nav a { flex: 0 0 auto; font-size: 11px; padding: 8px 9px; }
+      .nav-glyph { display: none; }
+      .main { margin-left: 0; padding: 18px 14px 40px; }
+      .topbar { margin-bottom: 20px; }
+      .hero { align-items: start; flex-direction: column; gap: 12px; }
+      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .analysis-grid, .video-grid { grid-template-columns: 1fr; }
+      .section-head { align-items: start; gap: 10px; }
+      .ops-grid { grid-template-columns: 1fr; }
+      .history-links { width: 100%; }
+    }
+    @media (max-width: 420px) {
+      .metrics-grid { grid-template-columns: 1fr; }
+      .investigator small { display: none; }
+      .panel-pad, .upload-panel { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb">Workspace <span aria-hidden="true">/</span> Video analysis</div>
+        <div class="investigator">
+          <div class="avatar" id="avatar">TV</div>
+          <div><small>Investigator</small><strong id="investigator-label">Not specified</strong></div>
+        </div>
+      </header>
+
+      <section id="dashboard" class="hero">
+        <div>
+          <div class="eyebrow">Digital evidence · Local processing</div>
+          <h1>Video Forensic Enhancement</h1>
+          <p>Assess a source recording, select transparent image-processing operations, and preserve a separate, verifiable derivative.</p>
+        </div>
+        <div class="status-pill" id="status-pill"><span class="status-dot"></span><span id="status-label">Awaiting video</span></div>
+      </section>
+
+      <div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+      <section class="section" aria-labelledby="upload-title">
+        <div class="section-head">
+          <div><h2 id="upload-title">Media intake</h2><p>Choose a photo or video. The app detects the media type automatically.</p></div>
+          <span class="section-index">01 / INTAKE</span>
+        </div>
+        <div class="panel upload-panel">
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose or drop a photo or video">
+            <div class="upload-symbol" aria-hidden="true">↑</div>
+            <strong>Drop a video or photo here</strong>
+            <p>Videos supported by FFmpeg; still photos supported by Pillow · Maximum file size 2 GB</p>
+            <button type="button" class="button secondary" id="browse">Browse media</button>
+            <input id="video-input" type="file" accept="video/*,image/*,.mpeg,.mpg,.ts,.mts,.m2ts,.flv,.wmv,.webm,.3gp,.m4v,.ogv,.vob,.asf,.dv" hidden>
+          </div>
+          <div class="file-meta" id="file-meta"></div>
+          <div class="form-row">
+            <div class="field">
+              <label for="investigator-input">Investigator ID (optional)</label>
+              <input id="investigator-input" maxlength="120" placeholder="Enter an identifier for the processing record">
+            </div>
+            <button type="button" class="button" id="analyze-button" disabled>Process selected media</button>
+          </div>
+          <div id="image-options" hidden>
+            <h3>Photo enhancement options</h3>
+            <div class="ops-grid" id="image-operation-list" style="margin-top:12px">
+              <div class="op-card"><div class="op-head"><input type="checkbox" value="denoise"><label class="op-title">Noise reduction</label></div><p>Reduces spatial noise; may smooth fine texture.</p></div>
+              <div class="op-card"><div class="op-head"><input type="checkbox" value="gamma"><label class="op-title">Gamma correction</label></div><p>Brightens darker tones using a fixed curve.</p></div>
+              <div class="op-card"><div class="op-head"><input type="checkbox" value="clahe"><label class="op-title">Local contrast</label></div><p>Adjusts local luminance contrast.</p></div>
+              <div class="op-card"><div class="op-head"><input type="checkbox" value="sharpen"><label class="op-title">Sharpening</label></div><p>Applies an unsharp mask; does not recover detail.</p></div>
+              <div class="op-card"><div class="op-head"><input type="checkbox" value="upscale"><label class="op-title">2× upscale</label></div><p>Interpolates pixels; this is not AI super-resolution.</p></div>
+            </div>
+          </div>
+          <div class="image-result" id="image-result" hidden>
+            <div class="video-grid" style="margin-top:14px">
+              <div><strong>Original</strong><img id="image-original-preview" alt="Uploaded original image"></div>
+              <div><strong>Enhanced derivative</strong><img id="image-enhanced-preview" alt="Enhanced PNG derivative"></div>
+            </div>
+            <p class="small-copy" id="image-integrity"></p>
+            <a class="button secondary small" id="image-download" download>Download enhanced PNG</a>
+          </div>
+          <div class="progress-wrap" id="upload-progress">
+            <div class="progress-label"><span id="upload-label">Uploading video…</span><span id="upload-percent">0%</span></div>
+            <div class="progress-track"><div class="progress-bar" id="upload-bar"></div></div>
+          </div>
+          <div class="progress-wrap" id="process-progress">
+            <div class="progress-label"><span id="process-label">Processing derivative…</span><span id="process-percent">0%</span></div>
+            <div class="progress-track"><div class="progress-bar" id="process-bar"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="analysis" hidden>
+        <div class="section-head">
+          <div><h2>Quality analysis</h2><p>Measured from sampled frames. Values are descriptive screening measurements, not calibrated evidence-quality scores.</p></div>
+          <span class="section-index">02 / ASSESS</span>
+        </div>
+        <div id="metric-cards" class="metrics-grid"></div>
+        <div class="analysis-grid">
+          <div class="subpanel">
+            <h3>Sampled luminance distribution</h3>
+            <canvas id="histogram" width="720" height="180" aria-label="Brightness histogram"></canvas>
+            <p>Normalized grayscale pixel distribution across sampled frames; this is not a calibrated exposure judgment.</p>
+          </div>
+          <div class="subpanel">
+            <h3>Source recording</h3>
+            <div class="analysis-facts" id="source-facts"></div>
+            <ul class="issue-list" id="issue-list"></ul>
+          </div>
+        </div>
+        <div class="subpanel" style="margin-top:12px">
+          <h3>Source preservation record</h3>
+          <div class="small-copy">SHA-256 · original evidence upload</div>
+          <div class="hash" id="original-hash"></div>
+        </div>
+      </section>
+
+      <section class="section" id="enhancement" hidden>
+        <div class="section-head">
+          <div><h2>Enhancement controls</h2><p>Choose each operation deliberately. The saved manifest records the applied order and parameters.</p></div>
+          <span class="section-index">03 / PROCESS</span>
+        </div>
+        <div class="panel panel-pad">
+          <div class="ops-grid" id="operation-list">
+            <div class="op-card">
+              <div class="op-head"><input type="checkbox" id="op-denoise" value="denoise"><label class="op-title" for="op-denoise">Noise reduction</label></div>
+              <p>Fast edge-aware bilateral denoising. Can smooth fine image texture.</p>
+            </div>
+            <div class="op-card">
+              <div class="op-head"><input type="checkbox" id="op-gamma" value="gamma"><label class="op-title" for="op-gamma">Gamma correction</label></div>
+              <p>Brightens darker tones using a fixed nonlinear curve; may amplify noise.</p>
+              <label class="op-parameter" for="gamma-value">Gamma <input type="range" id="gamma-value" min="1" max="2.6" step=".1" value="1.8"><output id="gamma-output">1.8</output></label>
+            </div>
+            <div class="op-card">
+              <div class="op-head"><input type="checkbox" id="op-clahe" value="clahe"><label class="op-title" for="op-clahe">CLAHE</label></div>
+              <p>Local contrast adjustment on luminance. Results depend on scene content.</p>
+              <label class="op-parameter" for="clahe-value">Clip limit <input type="range" id="clahe-value" min="1" max="4" step=".1" value="2"><output id="clahe-output">2.0</output></label>
+            </div>
+            <div class="op-card">
+              <div class="op-head"><input type="checkbox" id="op-retinex" value="retinex"><label class="op-title" for="op-retinex">Retinex</label></div>
+              <p>Single-scale luminance processing to adjust local illumination.</p>
+            </div>
+            <div class="op-card">
+              <div class="op-head"><input type="checkbox" id="op-sharpen" value="sharpen"><label class="op-title" for="op-sharpen">Sharpening</label></div>
+              <p>Moderate unsharp mask. Higher edge energy is not proof of recovered detail.</p>
+              <label class="op-parameter" for="sharpen-value">Amount <input type="range" id="sharpen-value" min=".1" max="1" step=".1" value=".5"><output id="sharpen-output">0.5</output></label>
+            </div>
+            <div class="op-card">
+              <div class="op-head"><input type="checkbox" id="op-upscale" value="upscale"><label class="op-title" for="op-upscale">2× Lanczos upscale</label></div>
+              <p>Interpolates pixels to a larger frame; it is not AI super-resolution.</p>
+            </div>
+          </div>
+          <div class="unavailable" style="margin-top:11px"><strong>Not available in this build:</strong> pretrained AI super-resolution, temporal denoising, deblurring, stabilization, preview rendering, and AI model options. No such processing is simulated or silently applied.</div>
+          <div class="ops-actions">
+            <p class="small-copy">Output uses H.264 in MP4 and copies source audio when present. Processing normalizes variable frame-rate timing.</p>
+            <div class="button-row">
+              <button type="button" class="button secondary" id="reset-ops">Reset settings</button>
+              <button type="button" class="button" id="enhance-button" disabled>Start enhancement</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="comparison" hidden>
+        <div class="section-head">
+          <div><h2>Original vs. enhanced derivative</h2><p>Two separate files. Use the original as the timing reference for synchronized playback.</p></div>
+          <span class="section-index">04 / COMPARE</span>
+        </div>
+        <div class="comparison-toolbar">
+          <p id="sync-state">Players are synchronized from the original player.</p>
+          <div class="button-row">
+            <a class="button secondary small" id="download-enhanced" href="#" download>Download enhanced MP4</a>
+            <a class="button secondary small" id="download-manifest" href="#" download>Download JSON manifest</a>
+            <a class="button secondary small" id="download-report" href="#" download>Download PDF report</a>
+          </div>
+        </div>
+        <div class="video-grid">
+          <div class="panel video-panel">
+            <div class="video-label"><strong>Original evidence video</strong><span class="tag original">Original · preserved</span></div>
+            <video id="original-player" controls playsinline preload="metadata"></video>
+            <div class="video-meta" id="original-video-meta">Source video</div>
+          </div>
+          <div class="panel video-panel">
+            <div class="video-label"><strong>Enhanced video</strong><span class="tag derivative">Derivative · H.264</span></div>
+            <video id="enhanced-player" controls playsinline preload="metadata"></video>
+            <div class="video-meta" id="enhanced-video-meta">Validated output</div>
+          </div>
+        </div>
+        <div class="panel panel-pad" style="margin-top:13px">
+          <div class="section-head"><div><h2 style="font-size:14px">Paired frame measurements</h2><p>Same sampled timestamps; enhanced frames are resized to source dimensions for metric comparison.</p></div></div>
+          <table class="compare-table">
+            <thead><tr><th>Measurement</th><th>Original</th><th>Enhanced</th><th>Interpretation</th></tr></thead>
+            <tbody id="comparison-metrics"></tbody>
+          </table>
+          <div class="frame-capture">
+            <div class="comparison-toolbar">
+              <p>Capture the current corresponding frame from each player.</p>
+              <button type="button" class="button secondary small" id="capture-frame">Capture matched frames</button>
+            </div>
+            <canvas id="frame-canvas" width="960" height="300" hidden></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="history">
+        <div class="section-head">
+          <div><h2>Processing history</h2><p>Completed processing records available on this machine.</p></div>
+          <span class="section-index">05 / RECORDS</span>
+        </div>
+        <div class="panel panel-pad"><div class="history-list" id="history-list"><div class="empty">Loading history…</div></div></div>
+      </section>
+
+      <section class="section" id="reports">
+        <div class="section-head">
+          <div><h2>Forensic reports</h2><p>Downloadable reports and manifests are generated with each validated derivative.</p></div>
+          <span class="section-index">06 / REPORTS</span>
+        </div>
+        <div class="panel panel-pad"><div class="small-copy">Reports include input/output hashes, video metadata, selected operations, paired measurements, and processing warnings. The local append-only hash chain is tamper-evident but is not independent proof of authenticity.</div></div>
+      </section>
+
+      <footer class="footnote">TrustVault is a local demonstration tool. Preserve the source evidence, retain a separately protected copy of audit records, and independently validate any forensic conclusion. Enhancement may introduce artifacts; measurements are not calibrated accuracy scores.</footer>
+    </main>
+  </div>
+
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    let selectedFile = null;
+    let selectedImageFile = null;
+    let currentJob = null;
+    let currentAnalysis = null;
+
+    function showNotice(message, kind) {
+      const notice = $("notice");
+      notice.textContent = message;
+      notice.className = "notice show" + (kind ? " " + kind : "");
+    }
+
+    function clearNotice() {
+      $("notice").textContent = "";
+      $("notice").className = "notice";
+    }
+
+    function setStatus(label, kind) {
+      $("status-label").textContent = label;
+      $("status-pill").className = "status-pill" + (kind ? " " + kind : "");
+    }
+
+    function formatBytes(bytes) {
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + " KB";
+      return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+    function formatDuration(seconds) {
+      const whole = Math.max(0, Math.floor(seconds || 0));
+      return Math.floor(whole / 60) + ":" + String(whole % 60).padStart(2, "0");
+    }
+
+    function extensionOf(fileName) {
+      const dot = fileName.lastIndexOf(".");
+      return dot < 0 ? "" : fileName.slice(dot).toLowerCase();
+    }
+
+    function selectFile(file) {
+      clearNotice();
+      if (!file) return;
+      if (file.size > 2 * 1024 * 1024 * 1024) {
+        selectedFile = null;
+        selectedImageFile = null;
+        $("analyze-button").disabled = true;
+        showNotice("This file exceeds the 2 GB upload limit.", "error");
+        return;
+      }
+      const imageExtensions = new Set([
+        ".bmp", ".gif", ".heic", ".heif", ".jfif", ".jpeg", ".jpg",
+        ".png", ".tif", ".tiff", ".webp", ".avif", ".ico"
+      ]);
+      if (file.type.startsWith("image/") || imageExtensions.has(extensionOf(file.name))) {
+        selectedFile = null;
+        selectedImageFile = file;
+        $("analyze-button").disabled = false;
+        $("analyze-button").textContent = "Enhance photo";
+        $("image-options").hidden = false;
+        $("image-result").hidden = true;
+        $("file-meta").style.display = "block";
+        $("file-meta").textContent = file.name + " · " + formatBytes(file.size) + " · image";
+        showNotice("Photo detected. Select any photo operations, then choose Enhance photo.", "success");
+        return;
+      }
+      selectedImageFile = null;
+      $("image-options").hidden = true;
+      $("analyze-button").textContent = "Upload & analyze";
+      selectedFile = file;
+      $("file-meta").style.display = "block";
+      $("file-meta").textContent = file.name + " · " + formatBytes(file.size) + " · " + extensionOf(file.name).slice(1).toUpperCase();
+      $("analyze-button").disabled = false;
+    }
+
+    $("browse").addEventListener("click", () => $("video-input").click());
+    $("dropzone").addEventListener("click", (event) => {
+      if (event.target.id !== "browse") $("video-input").click();
+    });
+    $("dropzone").addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        $("video-input").click();
+      }
+    });
+    $("video-input").addEventListener("change", (event) => selectFile(event.target.files[0]));
+    async function enhanceImageFile(file) {
+      const operations = Array.from(document.querySelectorAll("#image-operation-list input:checked"))
+        .map((input) => input.value);
+      if (!operations.length) {
+        throw new Error("Select at least one photo operation.");
+      }
+      const form = new FormData();
+      form.append("image", file);
+      operations.forEach((operation) => form.append("ops", operation));
+      setStatus("Enhancing photo", "busy");
+      const result = await readJson(await fetch("/image/enhance", { method: "POST", body: form }));
+      const cacheKey = "?v=" + Date.now();
+      $("image-original-preview").src = result.original + cacheKey;
+      $("image-enhanced-preview").src = result.enhanced + cacheKey;
+      $("image-download").href = result.enhanced;
+      $("image-download").download = result.id + "_enhanced.png";
+      $("image-integrity").textContent = "Dimensions: " + result.width + " × " + result.height +
+        " · Original SHA-256: " + result.original_sha256 + " · Derivative SHA-256: " + result.enhanced_sha256;
+      $("image-result").hidden = false;
+      setStatus("Photo derivative ready", "ready");
+      showNotice("Photo enhancement completed. The original is preserved separately.", "success");
+    }
+    ["dragenter", "dragover"].forEach((name) => $("dropzone").addEventListener(name, (event) => {
+      event.preventDefault();
+      $("dropzone").classList.add("dragging");
+    }));
+    ["dragleave", "drop"].forEach((name) => $("dropzone").addEventListener(name, (event) => {
+      event.preventDefault();
+      $("dropzone").classList.remove("dragging");
+    }));
+    $("dropzone").addEventListener("drop", (event) => selectFile(event.dataTransfer.files[0]));
+
+    function setProgress(prefix, value, label) {
+      const progress = Math.max(0, Math.min(100, Number(value) || 0));
+      $(prefix + "-progress").classList.add("show");
+      $(prefix + "-bar").style.width = progress + "%";
+      $(prefix + "-percent").textContent = Math.floor(progress) + "%";
+      if (label) $(prefix + "-label").textContent = label;
+    }
+
+    function resetProgress(prefix) {
+      $(prefix + "-progress").classList.remove("show");
+      $(prefix + "-bar").style.width = "0";
+      $(prefix + "-percent").textContent = "0%";
+    }
+
+    function renderHistogram(values) {
+      const canvas = $("histogram");
+      const context = canvas.getContext("2d");
+      const ratio = window.devicePixelRatio || 1;
+      const width = Math.max(320, canvas.clientWidth);
+      const height = 150;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      context.scale(ratio, ratio);
+      context.clearRect(0, 0, width, height);
+      context.strokeStyle = "#2c4050";
+      context.lineWidth = 1;
+      context.beginPath();
+      context.moveTo(0, height - 19);
+      context.lineTo(width, height - 19);
+      context.stroke();
+      const max = Math.max(...values, 0.00001);
+      const gap = 3;
+      const barWidth = (width - gap * (values.length - 1)) / values.length;
+      values.forEach((value, index) => {
+        const barHeight = (value / max) * (height - 32);
+        const x = index * (barWidth + gap);
+        const gradient = context.createLinearGradient(0, height - 20 - barHeight, 0, height - 20);
+        gradient.addColorStop(0, "#45d5cf");
+        gradient.addColorStop(1, "#338ed0");
+        context.fillStyle = gradient;
+        context.fillRect(x, height - 20 - barHeight, barWidth, barHeight);
+      });
+      context.fillStyle = "#8195a4";
+      context.font = "10px Segoe UI";
+      context.fillText("0", 2, height - 4);
+      context.fillText("128", width / 2 - 10, height - 4);
+      context.fillText("255", width - 25, height - 4);
+    }
+
+    function statusFor(key, value, meta) {
+      if (key === "brightness") return value < 70 ? "Dim screen" : value > 190 ? "Bright screen" : "Mid-range";
+      if (key === "contrast") return value < 35 ? "Low spread" : "Wider spread";
+      if (key === "sharpness") return value < 100 ? "Lower edge energy" : "Edge energy measured";
+      if (key === "noise") return value > 5 ? "Elevated estimate" : "Below trigger";
+      if (key === "resolution") return meta.height < 480 ? "Low vertical detail" : "Dimensions measured";
+      return "Measured";
+    }
+
+    function renderAnalysis(data) {
+      currentAnalysis = data;
+      const cards = [
+        ["brightness", "Brightness", data.metrics.brightness.toFixed(2), "Grayscale mean · 0–255", "Average luminance of sampled frames."],
+        ["contrast", "Contrast", data.metrics.contrast.toFixed(2), "Grayscale standard deviation", "Global pixel-value spread; not scene visibility."],
+        ["sharpness", "Sharpness", data.metrics.sharpness.toFixed(2), "Laplacian variance", "Edge-energy measure; not proof of recovered detail."],
+        ["noise", "Noise estimate", data.metrics.noise.toFixed(2), "Estimator · grayscale", "Approximate spatial noise; content can affect this value."],
+        ["resolution", "Resolution", data.meta.width + " × " + data.meta.height, "Source frame dimensions", "Pixel dimensions; upscaling does not add evidence detail."],
+        ["frame-rate", "Frame rate", data.meta.fps.toFixed(2) + " fps", "Source-reported rate", "Timing is normalized during output encoding."]
+      ];
+      $("metric-cards").innerHTML = cards.map(([key, title, value, unit, note]) => {
+        const state = key === "frame-rate" ? "Measured" : statusFor(key, Number(key === "resolution" ? 0 : data.metrics[key]), data.meta);
+        return '<article class="metric-card"><div class="metric-top"><span class="metric-title">' + title + '</span><span class="metric-mark">' + (key === "frame-rate" ? "FPS" : key === "resolution" ? "PX" : "RAW") + '</span></div><div class="metric-value">' + value + '</div><div class="metric-note">' + unit + ' · ' + note + '</div><span class="metric-status">' + state + '</span></article>';
+      }).join("");
+      $("source-facts").innerHTML = [
+        ["Duration", formatDuration(data.meta.duration_s)],
+        ["Frames reported", data.meta.frames.toLocaleString()],
+        ["Frames sampled", data.samples_counted.toLocaleString()],
+        ["Dimensions", data.meta.width + " × " + data.meta.height],
+        ["Frame rate", data.meta.fps.toFixed(3) + " fps"]
+      ].map(([label, value]) => "<span>" + label + "</span><strong>" + value + "</strong>").join("");
+      $("issue-list").innerHTML = data.issues.length ? data.issues.map((issue) => "<li>" + issue + "</li>").join("") : "<li>No screening flags from these heuristics.</li>";
+      $("original-hash").textContent = data.sha256;
+      renderHistogram(data.brightness_histogram || []);
+      document.querySelectorAll("#operation-list input[type=checkbox]").forEach((checkbox) => {
+        checkbox.checked = data.recommended.includes(checkbox.value);
+      });
+      $("analysis").hidden = false;
+      $("enhancement").hidden = false;
+    }
+
+    function uploadFile(file) {
+      return new Promise((resolve, reject) => {
+        const request = new XMLHttpRequest();
+        request.open("POST", "/upload");
+        request.upload.addEventListener("progress", (event) => {
+          if (event.lengthComputable) setProgress("upload", 100 * event.loaded / event.total, "Uploading video…");
+        });
+        request.addEventListener("load", () => {
+          let data;
+          try { data = JSON.parse(request.responseText); }
+          catch (_error) { reject(new Error("The server returned an invalid response.")); return; }
+          if (request.status < 200 || request.status >= 300) {
+            reject(new Error(data.error || "Upload and analysis failed."));
+            return;
+          }
+          resolve(data);
+        });
+        request.addEventListener("error", () => reject(new Error("Network error while uploading the video.")));
+        request.addEventListener("abort", () => reject(new Error("Upload was cancelled.")));
+        const body = new FormData();
+        body.append("video", file);
+        request.send(body);
+      });
+    }
+
+    $("analyze-button").addEventListener("click", async () => {
+      if (selectedImageFile) {
+        $("analyze-button").disabled = true;
+        clearNotice();
+        try {
+          await enhanceImageFile(selectedImageFile);
+        } catch (error) {
+          setStatus("Photo processing failed", "error");
+          showNotice(error.message, "error");
+        } finally {
+          $("analyze-button").disabled = false;
+        }
+        return;
+      }
+      if (!selectedFile) return;
+      $("analyze-button").disabled = true;
+      clearNotice();
+      resetProgress("upload");
+      setProgress("upload", 0, "Uploading and analyzing…");
+      setStatus("Analyzing source", "busy");
+      try {
+        const data = await uploadFile(selectedFile);
+        currentJob = data;
+        setProgress("upload", 100, "Analysis complete");
+        $("investigator-label").textContent = $("investigator-input").value.trim() || "Not specified";
+        $("avatar").textContent = ($("investigator-input").value.trim().slice(0, 2) || "TV").toUpperCase();
+        renderAnalysis(data);
+        $("original-player").src = data.file;
+        $("original-player").load();
+        $("original-video-meta").textContent = data.meta.width + " × " + data.meta.height + " · " + data.meta.fps.toFixed(2) + " fps · " + formatDuration(data.meta.duration_s);
+        $("enhance-button").disabled = false;
+        setStatus("Source analyzed", "ready");
+        showNotice("Analysis complete. The uploaded original is stored separately from any derivative.", "success");
+        refreshHistory();
+      } catch (error) {
+        setStatus("Upload failed", "error");
+        showNotice(error.message, "error");
+        $("analyze-button").disabled = false;
+      }
+    });
+
+    function selectedOperations() {
+      const ops = Array.from(document.querySelectorAll("#operation-list input[type=checkbox]:checked")).map((input) => input.value);
+      return {
+        ops,
+        parameters: {
+          gamma: { gamma: Number($("gamma-value").value) },
+          clahe: { clip_limit: Number($("clahe-value").value) },
+          sharpen: { amount: Number($("sharpen-value").value) }
+        }
+      };
+    }
+
+    async function readJson(response) {
+      let data;
+      try { data = await response.json(); }
+      catch (_error) { throw new Error("The server returned an invalid response."); }
+      if (!response.ok) throw new Error(data.error || "Request failed (" + response.status + ").");
+      return data;
+    }
+
+    async function waitForJob() {
+      while (true) {
+        await new Promise((resolve) => window.setTimeout(resolve, 750));
+        const state = await readJson(await fetch("/status/" + currentJob.id, { cache: "no-store" }));
+        setProgress("process", state.progress || 0, state.status === "running" ? "Processing and validating H.264 output…" : "Processing " + state.status);
+        if (state.status === "running") continue;
+        if (state.status !== "done") throw new Error(state.error || "Enhancement failed.");
+        return state;
+      }
+    }
+
+    $("enhance-button").addEventListener("click", async () => {
+      if (!currentJob) return;
+      const selection = selectedOperations();
+      if (!selection.ops.length) {
+        showNotice("Select at least one enhancement operation.", "error");
+        return;
+      }
+      $("enhance-button").disabled = true;
+      clearNotice();
+      resetProgress("process");
+      setProgress("process", 0, "Starting processing…");
+      setStatus("Processing derivative", "busy");
+      try {
+        const request = await fetch("/enhance/" + currentJob.id, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ops: selection.ops, parameters: selection.parameters, user: $("investigator-input").value.trim() })
+        });
+        await readJson(request);
+        const state = await waitForJob();
+        renderResult(state);
+        setStatus("Derivative validated", "ready");
+        showNotice("Processing completed. Output passed video validation; original hash is unchanged.", "success");
+        refreshHistory();
+      } catch (error) {
+        setStatus("Processing failed", "error");
+        showNotice(error.message, "error");
+      } finally {
+        $("enhance-button").disabled = false;
+      }
+    });
+
+    function renderResult(state) {
+      const manifest = state.manifest;
+      const files = state.files;
+      $("enhanced-player").src = files.enhanced;
+      $("enhanced-player").load();
+      $("download-enhanced").href = files.enhanced;
+      $("download-manifest").href = files.manifest;
+      $("download-report").href = files.report;
+      $("download-enhanced").download = manifest.enhanced_file;
+      $("original-video-meta").textContent = manifest.source.width + " × " + manifest.source.height + " · " + manifest.source.fps.toFixed(2) + " fps · " + formatDuration(manifest.source.duration_s);
+      $("enhanced-video-meta").textContent = manifest.output.width + " × " + manifest.output.height + " · " + manifest.output.fps.toFixed(2) + " fps · " + formatDuration(manifest.output.duration_s) + " · " + manifest.software.codec.toUpperCase();
+      const labels = {
+        brightness: "Mean luminance · descriptive only",
+        contrast: "Pixel-value spread · content-dependent",
+        sharpness: "Edge energy · not recovered detail",
+        noise: "Estimator · not a calibrated score"
+      };
+      $("comparison-metrics").innerHTML = Object.keys(labels).map((key) => "<tr><td>" + key[0].toUpperCase() + key.slice(1) + "</td><td>" + manifest.before[key] + "</td><td>" + manifest.after[key] + "</td><td>" + labels[key] + "</td></tr>").join("");
+      $("comparison").hidden = false;
+      $("comparison").scrollIntoView({ behavior: "smooth", block: "start" });
+      if ($("original-player").readyState > 0) $("original-player").currentTime = 0;
+      if ($("enhanced-player").readyState > 0) $("enhanced-player").currentTime = 0;
+    }
+
+    function syncFrom(master, secondary) {
+      if (secondary.currentSrc && Number.isFinite(master.currentTime) && Math.abs(master.currentTime - secondary.currentTime) > 0.45) {
+        secondary.currentTime = master.currentTime;
+      }
+    }
+    $("original-player").addEventListener("play", () => {
+      const other = $("enhanced-player");
+      if (!other.currentSrc) return;
+      syncFrom($("original-player"), other);
+      other.play().catch(() => { $("sync-state").textContent = "Use the enhanced player’s play control if browser playback is blocked."; });
+    });
+    $("original-player").addEventListener("pause", () => {
+      if (!$("enhanced-player").paused) $("enhanced-player").pause();
+    });
+    $("original-player").addEventListener("seeking", () => syncFrom($("original-player"), $("enhanced-player")));
+    $("original-player").addEventListener("timeupdate", () => {
+      const original = $("original-player");
+      const enhanced = $("enhanced-player");
+      if (original && enhanced.currentSrc && enhanced.readyState > 0 && !enhanced.seeking && Math.abs(original.currentTime - enhanced.currentTime) > 0.6) {
+        enhanced.currentTime = original.currentTime;
+      }
+    });
+    $("enhanced-player").addEventListener("play", () => {
+      const original = $("original-player");
+      if (!original.currentSrc) return;
+      syncFrom($("enhanced-player"), original);
+      original.play().catch(() => {});
+    });
+
+    $("capture-frame").addEventListener("click", () => {
+      const original = $("original-player");
+      const enhanced = $("enhanced-player");
+      if (!original.videoWidth || !enhanced.videoWidth) {
+        showNotice("Wait until both videos have loaded before capturing a matched frame.", "error");
+        return;
+      }
+      const canvas = $("frame-canvas");
+      const context = canvas.getContext("2d");
+      const half = canvas.width / 2;
+      const height = canvas.height - 28;
+      context.fillStyle = "#050a0f";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(original, 0, 0, half, height);
+      context.drawImage(enhanced, half, 0, half, height);
+      context.fillStyle = "#dce8f0";
+      context.font = "12px Segoe UI";
+      context.fillText("ORIGINAL", 10, canvas.height - 8);
+      context.fillText("ENHANCED · DERIVATIVE", half + 10, canvas.height - 8);
+      canvas.hidden = false;
+    });
+
+    function resetSettings() {
+      document.querySelectorAll("#operation-list input[type=checkbox]").forEach((input) => { input.checked = false; });
+      $("gamma-value").value = "1.8";
+      $("clahe-value").value = "2";
+      $("sharpen-value").value = ".5";
+      updateParameterLabels();
+    }
+    $("reset-ops").addEventListener("click", resetSettings);
+    function updateParameterLabels() {
+      $("gamma-output").value = Number($("gamma-value").value).toFixed(1);
+      $("clahe-output").value = Number($("clahe-value").value).toFixed(1);
+      $("sharpen-output").value = Number($("sharpen-value").value).toFixed(1);
+    }
+    ["gamma-value", "clahe-value", "sharpen-value"].forEach((id) => $(id).addEventListener("input", updateParameterLabels));
+
+    async function refreshHistory() {
+      const list = $("history-list");
+      try {
+        const items = await readJson(await fetch("/api/history", { cache: "no-store" }));
+        if (!items.length) {
+          list.innerHTML = '<div class="empty">No completed processing records yet.</div>';
+          return;
+        }
+        list.innerHTML = items.map((item) => '<div class="history-row"><div><strong>' + escapeHtml(item.original_file) + '</strong><small>' + escapeHtml(item.completed || "") + ' · Investigator: ' + escapeHtml(item.user || "unknown") + '</small></div><div class="history-links"><a class="button secondary small" href="' + item.files.enhanced + '" download>MP4</a><a class="button secondary small" href="' + item.files.manifest + '" download>Manifest</a><a class="button secondary small" href="' + item.files.report + '" download>PDF</a></div></div>').join("");
+      } catch (_error) {
+        list.innerHTML = '<div class="empty">Processing history is currently unavailable.</div>';
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[character]);
+    }
+
+    document.querySelectorAll('nav a[href^="#"]').forEach((link) => link.addEventListener("click", () => {
+      document.querySelectorAll("nav a").forEach((item) => item.classList.remove("active"));
+      link.classList.add("active");
+    }));
+    window.addEventListener("resize", () => {
+      if (currentAnalysis) renderHistogram(currentAnalysis.brightness_histogram || []);
+    });
+    updateParameterLabels();
+    refreshHistory();
+  </script>
+</body>
+</html>
