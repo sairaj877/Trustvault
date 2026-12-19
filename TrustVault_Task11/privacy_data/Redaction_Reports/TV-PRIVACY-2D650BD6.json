@@ -1,0 +1,43 @@
+{
+  "processing_id": "TV-PRIVACY-2D650BD6",
+  "file_type": "image",
+  "original_filename": "no plate.jpg",
+  "original_stored_as": "TV-PRIVACY-2D650BD6_original.jpg",
+  "redacted_filename": "TV-PRIVACY-2D650BD6_redacted.jpg",
+  "original_sha256": "492857d41ccf244bfcf76c56c54f4e6c3f8de40f35b1ec5fae803d9832d0993a",
+  "redacted_sha256": "65abcd8a1eaf98194cf1dad11539010fab8cf154aacd485972ee75ff8ca81867",
+  "original_integrity_verified": true,
+  "media_metadata": {
+    "width": 1642,
+    "height": 1099
+  },
+  "redaction_settings": {
+    "faces_enabled": true,
+    "number_plates_enabled": true,
+    "method": "strong",
+    "intensity": "high",
+    "confidence_threshold": 0.9,
+    "fallback_detectors_allowed": false,
+    "video_detection_every_n_frames": null
+  },
+  "detection_summary": {
+    "faces_redacted": 0,
+    "number_plates_redacted": 0,
+    "detections_total": 0,
+    "frames_processed": 1
+  },
+  "detection_models": {
+    "face": "OpenCV YuNet 2023mar (sha256 8f2383e4dd3cfbb4)",
+    "plate": "YOLO license_plate.pt (sha256 d06657407970f80f)"
+  },
+  "manual_corrections": [],
+  "removed_detection_indexes": [],
+  "warnings": [
+    "No faces or number plates were detected. This does not prove the image contains none."
+  ],
+  "processing_started": "2026-12-18T20:26:22+0530",
+  "processing_completed": "2026-12-18T20:26:23+0530",
+  "processing_seconds": 0.42,
+  "processing_status": "Completed with warnings",
+  "coverage_statement": "Automated detection can miss faces or plates. This report does not certify complete anonymisation; review the output before release."
+}

@@ -1,0 +1,42 @@
+{
+  "processing_id": "TV-PRIVACY-40D0BFBB",
+  "file_type": "image",
+  "original_filename": "no plate.jpg",
+  "original_stored_as": "TV-PRIVACY-40D0BFBB_original.jpg",
+  "redacted_filename": "TV-PRIVACY-40D0BFBB_redacted.jpg",
+  "original_sha256": "492857d41ccf244bfcf76c56c54f4e6c3f8de40f35b1ec5fae803d9832d0993a",
+  "redacted_sha256": "6577f92d20219e14496bf9d846052e2ffc435d2bc68cbd9162ff1d7464497a79",
+  "original_integrity_verified": true,
+  "media_metadata": {
+    "width": 1642,
+    "height": 1099
+  },
+  "redaction_settings": {
+    "faces_enabled": true,
+    "number_plates_enabled": true,
+    "method": "strong",
+    "intensity": "high",
+    "confidence_threshold": 0.5,
+    "fallback_detectors_allowed": false,
+    "plate_confidence_threshold": 0.15,
+    "video_detection_every_n_frames": null
+  },
+  "detection_summary": {
+    "faces_redacted": 0,
+    "number_plates_redacted": 3,
+    "detections_total": 3,
+    "frames_processed": 1
+  },
+  "detection_models": {
+    "face": "OpenCV YuNet 2023mar (sha256 8f2383e4dd3cfbb4)",
+    "plate": "YOLO license_plate.pt (sha256 d06657407970f80f)"
+  },
+  "manual_corrections": [],
+  "removed_detection_indexes": [],
+  "warnings": [],
+  "processing_started": "2026-12-19T08:05:00+0530",
+  "processing_completed": "2026-12-19T08:05:02+0530",
+  "processing_seconds": 1.99,
+  "processing_status": "Completed",
+  "coverage_statement": "Automated detection can miss faces or plates. This report does not certify complete anonymisation; review the output before release."
+}

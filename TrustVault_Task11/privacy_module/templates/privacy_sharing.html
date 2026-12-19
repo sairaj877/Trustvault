@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Privacy Protection | TrustVault</title>
+  <link rel="stylesheet" href="{{ url_for('privacy.static', filename='privacy_sharing.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <div class="workspace">
+    <main>
+      <div class="page-heading">
+        <div>
+          <h1>Privacy Protection</h1>
+          <p>Redact sensitive faces and number plates from images and videos.</p>
+        </div>
+      </div>
+
+      <section class="card upload-card">
+        <div class="card-heading">
+          <div class="step-number">1</div>
+          <div><h2>Upload evidence</h2><p>Add an image or video to begin redaction.</p></div>
+        </div>
+        <div class="two">
+          <label class="drop" id="dropImg">
+            <input type="file" id="fileImg" accept=".jpg,.jpeg,.png,.bmp,.webp" hidden>
+            <span class="upload-icon">&#8593;</span>
+            <strong>Upload image</strong>
+            <small>JPG, PNG, BMP or WEBP</small>
+          </label>
+          <label class="drop" id="dropVid">
+            <input type="file" id="fileVid" accept=".mp4,.avi,.mov,.mkv" hidden>
+            <span class="upload-icon">&#9654;</span>
+            <strong>Upload video</strong>
+            <small>MP4, AVI, MOV or MKV</small>
+          </label>
+        </div>
+        <div class="bar hidden" id="upbar"><i></i></div>
+        <div id="upMsg" class="msg"></div>
+      </section>
+
+      <section class="stats hidden" id="stats" aria-label="Current evidence summary"></section>
+
+      <section class="card hidden" id="info">
+        <div class="card-heading"><div class="step-number">2</div><div><h2>Evidence details</h2><p>Original file information and integrity hash.</p></div></div>
+        <table id="infoT"></table>
+      </section>
+
+      <section class="card hidden" id="settings">
+        <div class="card-heading"><div class="step-number">3</div><div><h2>Redaction settings</h2><p>Choose what to protect and how it should be processed.</p></div></div>
+<div class="row"><label><input type="checkbox" id="oFaces" checked> Faces</label><label><input type="checkbox" id="oPlates" checked> Number plates</label>
+<label><input type="checkbox" id="oFallback"> Allow low-accuracy fallback detectors</label></div>
+<div class="row"><label>Method <select id="oMethod"><option value="strong" selected>Strong Privacy Blur</option><option value="gaussian">Gaussian Blur</option><option value="pixelate">Pixelation</option></select></label>
+<label>Intensity <select id="oInt"><option>low</option><option>medium</option><option selected>high</option></select></label>
+<label>Confidence <input type="range" id="oConf" min="0.1" max="0.9" step="0.05" value="0.5"> <span id="oConfV">0.50</span></label></div>
+<div id="editor" class="hidden"><p>Detected regions are outlined. Click one to remove or restore it. Drag on the image to mark a missed face or plate.</p>
+<button id="reDet" type="button">Re-run detection preview</button><div class="stage" style="margin-top:8px"><img id="eimg" alt="Original"><canvas id="cv"></canvas></div></div>
+<p><button id="start">Start redaction</button></p></section>
+<section class="card hidden" id="prog"><div class="card-heading"><div class="step-number">4</div><div><h2>Processing</h2><p id="pTxt"></p></div></div><div class="bar"><i id="pbar"></i></div></section>
+<section class="card hidden" id="cmp"><div class="card-heading"><div class="step-number">5</div><div><h2>Comparison</h2><p>Review the original and privacy-protected evidence.</p></div></div><div class="cmp"><div><b>Original evidence</b><div id="pOrig"></div></div><div><b>Privacy-protected</b><div id="pRed"></div></div></div>
+<p><a class="btn" id="dl">Download redacted file</a> <a class="btn" id="dlRep">Download JSON report</a></p></section>
+<section class="card hidden" id="rep"><h2>Forensic report</h2><table id="repT"></table><div id="warns"></div></section>
+<section class="card history-card"><div class="card-heading"><div class="history-icon">&#9638;</div><div><h2>Processing history</h2><p>Your recent privacy protection jobs.</p></div></div><table id="hist"></table></section></main>
+  </div>
+</div>
+<script src="{{ url_for('privacy.static', filename='privacy_sharing.js') }}"></script>
+</body>
+</html>
