@@ -66,8 +66,8 @@ def segment_analysis(path, score_fn, labels, interval=1.0, max_frames=90,
         if len(vals) >= 2 or max(vals) >= STRONG:
             valid.append({"start": timestamp(seg["pts"][0][0]), "end": timestamp(seg["pts"][-1][0]),
                           "start_s": seg["pts"][0][0], "end_s": seg["pts"][-1][0],
-                          "peak_score": round(max(vals), 4),
-                          "mean_score": round(sum(vals) / len(vals), 4), "frames": len(vals)})
+                          "peak_detector_score": round(max(vals), 4),
+                          "mean_detector_score": round(sum(vals) / len(vals), 4), "frames": len(vals)})
     fraction = sum(s >= common.HIGH for s in coarse) / len(coarse)
     mean = sum(coarse) / len(coarse)
     if valid and fraction >= 0.7:
@@ -85,8 +85,12 @@ def segment_analysis(path, score_fn, labels, interval=1.0, max_frames=90,
             for t, img in flagged_imgs.items():
                 if seg["start_s"] <= t <= seg["end_s"]:
                     img.save(Path(save_dir) / f"{tag}_{t:08.2f}s.jpg", quality=92)
-    return {"classification": label, "scope": scope, "mean_score": round(mean, 4),
-            "max_score": round(max(scores.values()), 4), "flagged_fraction": round(fraction, 4),
+    return {"classification": label, "scope": scope,
+            "mean_detector_score": round(mean, 4),
+            "max_detector_score": round(max(scores.values()), 4), "flagged_fraction": round(fraction, 4),
+            "score_note": "Sampled-frame model scores; not verified probabilities.",
+            "screening_thresholds": {"lower": common.LOW, "upper": common.HIGH,
+                                     "status": "initial, not locally validated"},
             "frames_sampled": sampled, "frames_judged": len(coarse),
             "suspicious_segments": valid,
             "note": f"Segment times are approximate (about +/- {interval:.1f}s)."}

@@ -293,10 +293,9 @@ def dashboard():
 
 @lru_cache(maxsize=1)
 def get_media_analyzer():
-    # The package is nested under trustvault_media/trustvault_media.
-    package_root = os.path.join(BASE_DIR, "trustvault_media", "trustvault_media")
-    if package_root not in sys.path:
-        sys.path.insert(0, package_root)
+    # The package lives directly under the repository root.
+    if BASE_DIR not in sys.path:
+        sys.path.insert(0, BASE_DIR)
     from trustvault_media.pipeline import MediaAnalyzer
     return MediaAnalyzer()
 

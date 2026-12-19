@@ -1,0 +1,3 @@
+[submodule "trustvault_media/third_party/GenD"]
+	path = trustvault_media/third_party/GenD
+	url = https://github.com/yermandy/GenD

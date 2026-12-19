@@ -5,7 +5,7 @@ import numpy as np
 import torch
 from .common import load_image, verdict
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent
 GEND_REPO = ROOT / "third_party" / "GenD"
 YUNET = ROOT / "weights" / "face_detection_yunet_2023mar.onnx"
 FAKE, REAL = "likely_deepfake", "no_manipulation_detected"

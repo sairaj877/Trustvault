@@ -5,7 +5,9 @@ from PIL import Image, ImageOps
 
 IMAGE_EXT = {".jpg", ".jpeg", ".png"}
 VIDEO_EXT = {".mp4", ".avi", ".mov"}
-LOW, HIGH = 0.35, 0.65  # uncalibrated starting thresholds: tune on your own samples
+# Initial screening cutoffs only. They have not been validated for this app's
+# users or media distribution; see calibrate.py before using for decisions.
+LOW, HIGH = 0.35, 0.65
 
 def load_image(path):
     if Path(path).suffix.lower() not in IMAGE_EXT:
@@ -15,13 +17,15 @@ def load_image(path):
 
 def verdict(score, fake_label, real_label):
     if score >= HIGH:
-        label, conf = fake_label, score
+        label = fake_label
     elif score <= LOW:
-        label, conf = real_label, 1 - score
+        label = real_label
     else:
-        label, conf = "inconclusive", None
-    return {"classification": label, "fake_score": round(score, 4),
-            "confidence": None if conf is None else round(conf, 4)}
+        label = "inconclusive"
+    return {"classification": label, "detector_score": round(float(score), 4),
+            "score_note": "Model score; not a verified probability of authenticity or manipulation.",
+            "screening_thresholds": {"lower": LOW, "upper": HIGH,
+                                     "status": "initial, not locally validated"}}
 
 def sample_frames(path, interval=1.0, max_frames=60):
     """Yield (seconds, PIL image), spread over the whole video."""
@@ -51,7 +55,7 @@ def timestamp(seconds):
     return f"{int(m):02d}:{s:05.2f}"
 
 def summarise(scores, fake_label, real_label, min_fraction=0.2):
-    """scores: list of (seconds, fake_score)."""
+    """scores: list of (seconds, detector_score)."""
     if not scores:
         return {"classification": "inconclusive", "reason": "No frames could be analysed"}
     values = np.array([s for _, s in scores])
@@ -63,9 +67,9 @@ def summarise(scores, fake_label, real_label, min_fraction=0.2):
     else:
         label = "inconclusive"
     return {"classification": label,
-            "mean_fake_score": round(float(values.mean()), 4),
-            "max_fake_score": round(float(values.max()), 4),
+            "mean_detector_score": round(float(values.mean()), 4),
+            "max_detector_score": round(float(values.max()), 4),
             "suspicious_fraction": round(fraction, 4),
             "frames_analysed": len(values),
-            "suspicious_frames": [{"time": timestamp(t), "fake_score": round(s, 4)}
+            "suspicious_frames": [{"time": timestamp(t), "detector_score": round(s, 4)}
                                   for t, s in scores if s >= HIGH]}

@@ -41,7 +41,7 @@ class AIImageDetector:
         self.input_name = self.session.get_inputs()[0].name
 
     def score(self, image):
-        """Calibrated score (0-1) that the image is AI-generated. 0.65 = model's decision point."""
+        """Return the model's 0-1 output score; it is not a verified probability."""
         w, h = image.size
         scale = 440 / min(w, h)
         im = image.resize((max(440, round(w * scale)), max(440, round(h * scale))),

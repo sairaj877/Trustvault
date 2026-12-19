@@ -1,3 +1,4 @@
+import logging
 from pathlib import Path
 from .common import IMAGE_EXT, VIDEO_EXT
 
@@ -32,19 +33,39 @@ class MediaAnalyzer:
         report = {"file": str(path), "media_type": "video" if video else "image"}
 
         if "ai" in checks:
-            det = self._ai_detector()
-            if video:
-                from .video_detector import AIVideoDetector
-                report["ai_generated"] = AIVideoDetector(det).analyse(path, interval, max_frames, save_dir)
-            else:
-                report["ai_generated"] = det.analyse(path)
+            try:
+                det = self._ai_detector()
+                if video:
+                    from .video_detector import AIVideoDetector
+                    report["ai_generated"] = AIVideoDetector(det).analyse(
+                        path, interval, max_frames, save_dir)
+                else:
+                    report["ai_generated"] = det.analyse(path)
+            except Exception as e:
+                logging.exception("AI-generation screening failed")
+                missing_module = getattr(e, "name", None)
+                reason = (f"Missing Python module '{missing_module}'. Install project requirements."
+                          if missing_module else
+                          f"AI-generation model could not run ({type(e).__name__}). Check server logs.")
+                report["ai_generated"] = {
+                    "classification": "unavailable",
+                    "reason": reason
+                }
         if "deepfake" in checks:
             try:
                 det = self._df_detector()
                 report["deepfake"] = (det.analyse_video(path, interval, max_frames, save_dir)
                                       if video else det.analyse_image(path))
-            except FileNotFoundError as e:
-                report["deepfake"] = {"classification": "unavailable", "reason": str(e)}
+            except Exception as e:
+                logging.exception("Face-manipulation screening failed")
+                missing_module = getattr(e, "name", None)
+                reason = (f"Missing Python module '{missing_module}'. Install project requirements."
+                          if missing_module else
+                          f"Face-manipulation model could not run ({type(e).__name__}). Check server logs.")
+                report["deepfake"] = {
+                    "classification": "unavailable",
+                    "reason": reason
+                }
         if batfd_csv and video:
             from .external import load_batfd_csv
             report["temporal_model_batfd"] = load_batfd_csv(batfd_csv, fps)
@@ -60,13 +81,13 @@ class MediaAnalyzer:
             r = report.get(key)
             if not r:
                 continue
-            c = r["classification"]
+            c = r.get("classification", "unavailable")
             labels.append(c)
             segs = r.get("suspicious_segments") or []
             if c in FAKE:
                 where = ("; suspicious at " + ", ".join(f"{s['start']}-{s['end']}" for s in segs)) if segs else ""
                 scope = " (most of the video)" if r.get("scope") == "whole_video" else ""
-                findings.append(f"{name}: {c}{scope}{where}")
+                findings.append(f"{name}: {c.replace('_', ' ')}{scope}{where}")
             elif c == "inconclusive":
                 findings.append(f"{name}: inconclusive, needs human review")
             elif c in REAL:
@@ -74,10 +95,16 @@ class MediaAnalyzer:
             else:
                 findings.append(f"{name}: {c} ({r.get('reason', '')})".strip())
         if any(c in FAKE for c in labels):
-            risk = "high"
-        elif labels and all(c in REAL or c in ("not_applicable", "unavailable") for c in labels):
-            risk = "low"
+            status = "review_recommended"
+        elif labels and all(c == "unavailable" for c in labels):
+            status = "unavailable"
+        elif any(c in ("inconclusive", "not_applicable", "unavailable") for c in labels):
+            status = "inconclusive"
+        elif labels and all(c in REAL for c in labels):
+            status = "no_signals_detected"
         else:
-            risk = "medium"
-        return {"risk": risk, "findings": findings,
-                "caveat": "Automated screening, not proof. Low risk does not verify authenticity."}
+            status = "unavailable"
+        return {"status": status, "findings": findings,
+                "caveat": ("Automated screening only. A flagged result may be a false positive, "
+                           "and no detected signal does not prove that media is authentic. "
+                           "Use human review and independent provenance evidence for important decisions.")}

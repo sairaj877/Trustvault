@@ -1,0 +1,44 @@
+{
+  "file": ".\\real1.mp4",
+  "media_type": "video",
+  "ai_generated": {
+    "classification": "likely_real",
+    "scope": null,
+    "mean_score": 0.0049,
+    "max_score": 0.008,
+    "flagged_fraction": 0.0,
+    "frames_sampled": 8,
+    "frames_judged": 8,
+    "suspicious_segments": [],
+    "note": "Segment times are approximate (about +/- 1.0s)."
+  },
+  "deepfake": {
+    "classification": "partial_manipulation_suspected",
+    "scope": "segments",
+    "mean_score": 0.3117,
+    "max_score": 0.8381,
+    "flagged_fraction": 0.25,
+    "frames_sampled": 8,
+    "frames_judged": 4,
+    "suspicious_segments": [
+      {
+        "start": "00:00.75",
+        "end": "00:01.50",
+        "start_s": 0.75,
+        "end_s": 1.5,
+        "peak_score": 0.8381,
+        "mean_score": 0.7805,
+        "frames": 4
+      }
+    ],
+    "note": "Segment times are approximate (about +/- 1.0s)."
+  },
+  "summary": {
+    "risk": "high",
+    "findings": [
+      "AI generation: nothing detected",
+      "Face manipulation: partial_manipulation_suspected; suspicious at 00:00.75-00:01.50"
+    ],
+    "caveat": "Automated screening, not proof. Low risk does not verify authenticity."
+  }
+}
