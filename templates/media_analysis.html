@@ -84,7 +84,7 @@
             {% endif %}
         {% endfor %}
         {% if report.ai_generated.classification == 'unavailable' or report.deepfake.classification == 'unavailable' %}
-        <p class="notice"><strong>Setup help:</strong> From the project folder, install the main requirements with <code>python -m pip install -r requirements.txt</code> and the media detector requirements with <code>python -m pip install -r trustvault_media/requirements.txt</code>, then restart Flask. Initialize the GenD submodule with <code>git submodule update --init --recursive</code>. Use the same Python environment for installation and for starting the app. The first successful run may also need internet access to download detector model files.</p>
+        <p class="notice"><strong>Setup help:</strong> From the project folder, install the main requirements with <code>python -m pip install -r requirements.txt</code> and the media detector requirements with <code>python -m pip install -r trustvault_media/requirements.txt</code>, then restart Flask. GenD source is included in the repository. Use the same Python environment for installation and for starting the app. The first successful run may also need internet access to download detector model files.</p>
         {% endif %}
         <p class="notice">This is an automated screening result. “No signals detected” does not establish that media is real. Have a person review important or disputed media.</p>
     </section>
