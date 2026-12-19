@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustVault scene match</title>
+<style>
+  :root { --bg:#eef1f4; --ink:#17232f; --panel:#fff; --a:#0b6e99; --b:#a2461a; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; background:var(--bg); color:var(--ink);
+         max-width:1100px; margin:auto; padding:24px; }
+  form, section { background:var(--panel); padding:16px; border-radius:6px; }
+  label { display:block; margin-bottom:12px; }
+  button { background:var(--ink); color:#fff; border:0; padding:10px 18px; border-radius:4px; cursor:pointer; }
+  .pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; margin:16px 0; }
+  .a { border-top:4px solid var(--a); } .b { border-top:4px solid var(--b); }
+  video { width:100%; }
+  table { width:100%; border-collapse:collapse; }
+  td, th { text-align:left; padding:4px; border-bottom:1px solid #dde3e8; }
+</style>
+</head>
+<body>
+<h1>Compare two camera views</h1>
+<form method="post" enctype="multipart/form-data"
+      onsubmit="this.querySelector('button').textContent='Analysing, please wait…'">
+  <label>Media A <input type="file" name="video_a" accept="image/*,video/*" required></label>
+  <label>Media B <input type="file" name="video_b" accept="image/*,video/*" required></label>
+  <button>Compare media</button>
+  {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+</form>
+
+{% if results %}
+<section>
+  {% set alignment = report.alignment|default({}) %}
+  {% set environment = report.environment|default({}) %}
+  <h2>{{ report.verdict }}: {{ report.score }}% similarity{% if report.schema_version|default(1) < 2 %} (legacy score){% endif %}</h2>
+  <p>{{ report.reason }} Confidence:
+    {% if report.confidence is defined and report.confidence is not none %}{{ report.confidence }}%{% else %}N/A{% endif %}.</p>
+  {% if report.media_types.a == "image" or report.media_types.b == "image" %}
+  <p>Temporal alignment: Not available when comparing an image with media.</p>
+  {% else %}
+  <p>Estimated alignment: Video A time maps to Video B time + {{ report.offset }} s
+     ({{ alignment.get('method', report.sync|default('legacy matcher')) }},
+     {% if alignment.get('confidence') is not none %}{{ alignment.get('confidence') }}%{% else %}N/A{% endif %}
+     alignment confidence).</p>
+  {% endif %}
+  <table>
+    <tr><th>Feature</th><th>Match</th></tr>
+    {% for name, value in report.parts.items() %}
+    <tr><td>{{ name }}</td><td>{% if value is none %}N/A{% else %}{{ value }}%{% endif %}</td></tr>
+    {% endfor %}
+  </table>
+  <h3>Cross-view object matches</h3>
+  <table>
+    <tr><th>Objects</th><th>Categories</th><th>Activity match</th><th>Movement match</th><th>Moving in A/B</th><th>Overlap</th></tr>
+    {% for p in report.pairs %}
+    <tr>
+      <td>A{{ p.a }} = B{{ p.b }}</td>
+      <td>{{ p.label_a|default(p.label|default('unknown')) }} / {{ p.label_b|default(p.label|default('unknown')) }}</td>
+      <td>{% if p.score is defined and p.score is not none %}{{ (p.score * 100)|round|int }}%{% else %}N/A{% endif %}</td>
+      <td>{% if p.movement_similarity is defined and p.movement_similarity is not none %}{{ (p.movement_similarity * 100)|round|int }}%{% else %}N/A{% endif %}</td>
+      <td>
+        {% if p.activity_a_percent is defined and p.activity_b_percent is defined %}
+          {{ p.activity_a_percent }}% / {{ p.activity_b_percent }}%
+        {% else %}N/A{% endif %}
+      </td>
+      <td>{% if p.overlap_seconds is defined %}{{ p.overlap_seconds }} s{% else %}N/A{% endif %}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">No corresponding object activity found.</td></tr>
+    {% endfor %}
+  </table>
+  <h3>Movement events</h3>
+  <table>
+    <tr><th>Event</th><th>Video A</th><th>Time A</th><th>Video B</th><th>Time B</th><th>Evidence</th></tr>
+    {% for event in report.events|default([]) %}
+    <tr>
+      <td>{{ event.type|replace("_", " ") }}</td><td>{{ event.a or "N/A" }}</td>
+      <td>{% if event.time_a is none %}N/A{% else %}{{ event.time_a }} s{% endif %}</td>
+      <td>{{ event.b or "N/A" }}</td>
+      <td>{% if event.time_b is none %}N/A{% else %}{{ event.time_b }} s{% endif %}</td>
+      <td>{{ event.status }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">No clear starts/stops were detected in matched tracks.</td></tr>
+    {% endfor %}
+  </table>
+  <h3>Shared scene context</h3>
+  <p>Common detected categories:
+    {% for label in environment.get('common_categories', []) %}{{ label }}{% if not loop.last %}, {% endif %}
+    {% else %}none{% endfor %}.
+    {{ environment.get('note', 'Environmental landmark matching was not included in this report.') }}</p>
+  <p>Only in A: {% for label in environment.get('only_in_a', []) %}{{ label }}{% if not loop.last %}, {% endif %}
+    {% else %}none{% endfor %}. Only in B:
+    {% for label in environment.get('only_in_b', []) %}{{ label }}{% if not loop.last %}, {% endif %}
+    {% else %}none{% endfor %}.</p>
+  <h3>Evidence and limitations</h3>
+  <ul>
+    {% for explanation in report.explanations|default(['This report was generated by the previous matcher. Rerun the comparison with the updated app for cross-view activity analysis.']) %}
+    <li>{{ explanation }}</li>
+    {% endfor %}
+  </ul>
+  <a href="/runs/{{ run_id }}/report.json" download>Download report</a>
+</section>
+<p><button onclick="document.querySelectorAll('video').forEach(v => { v.currentTime = 0; v.play(); })">Play both from start</button></p>
+<div class="pair">
+  {% for r in results %}
+  <section class="{{ r.name }}">
+    <h2>{{ "Video" if r.is_video else "Image" }} {{ r.name|upper }}</h2>
+    {% if r.is_video %}
+    <video src="/runs/{{ run_id }}/{{ r.output }}" controls muted></video>
+    {% else %}
+    <img src="/runs/{{ run_id }}/{{ r.output }}" alt="Analysed image {{ r.name|upper }}" style="width:100%">
+    {% endif %}
+    <p>{{ r.data.tracks|length }} detected objects{% if r.is_video %} in {{ r.data.duration }} s{% endif %}.
+       <a href="/runs/{{ run_id }}/{{ r.name }}_tracks.json" download>Download trajectories</a></p>
+    <table>
+      <tr><th>ID</th><th>Object</th><th>Seen from</th><th>Until</th></tr>
+      {% for t in r.data.tracks %}
+      <tr><td>{{ t.id }}</td><td>{{ t.label }}</td><td>{{ t.points[0].t }} s</td><td>{{ t.points[-1].t }} s</td></tr>
+      {% endfor %}
+    </table>
+  </section>
+  {% endfor %}
+</div>
+{% endif %}
+</body>
+</html>
