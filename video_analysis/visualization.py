@@ -2,6 +2,9 @@
 
 Legacy algorithm symbols are prefixed by their source module name.
 """
+import matplotlib
+matplotlib.use("Agg")
+
 try:
     from .cross_camera_analysis import (
         cross_camera_temporal_activity__extract_activity as extract_activity,

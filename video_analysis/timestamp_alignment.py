@@ -2,7 +2,10 @@
 import os
 import cv2
 import math
+import json
+import csv
 import numpy as np
+from video_analysis.metadata_analyzer import analyze_video_metadata
 
 
 # ==========================================
@@ -896,6 +899,51 @@ def print_combined_interpretation(sift_result, motion_result):
         "They do not prove synchronization or authenticity."
     )
 
+    if sift_result is not None and motion_result is not None:
+        if sift_result["offset_seconds"] != motion_result["offset_seconds"]:
+            return "INCONCLUSIVE"
+        if sift_result["longest_sequence"] < MINIMUM_CONSECUTIVE_PAIRS:
+            return "ISOLATED MATCH"
+        if (sift_result["longest_sequence"] >= MINIMUM_CONSECUTIVE_PAIRS
+                and motion_result["longest_sequence"] >= MINIMUM_MOTION_PAIRS
+                and motion_result["correlation"] >= MINIMUM_MOTION_CORRELATION):
+            return "STABLE ALIGNMENT"
+        return "MODERATE ALIGNMENT"
+    if sift_result is not None:
+        return "WEAK ALIGNMENT" if sift_result["longest_sequence"] >= MINIMUM_CONSECUTIVE_PAIRS else "ISOLATED MATCH"
+    if motion_result is not None:
+        return "WEAK ALIGNMENT"
+    return "INSUFFICIENT DATA"
+
+
+def _write_alignment_visualization(report, path):
+    """Render candidate offsets on a shared axis without implying certainty."""
+    image = np.full((300, 1200, 3), 250, dtype=np.uint8)
+    cv2.putText(image, "Relative offset candidates (video2 = video1 + offset)",
+                (35, 35), cv2.FONT_HERSHEY_SIMPLEX, 0.75, (30, 30, 30), 2)
+    low, high = report["tested_offset_range_seconds"]
+    left, right = 180, 1120
+    axis_y = 170
+    cv2.line(image, (left, axis_y), (right, axis_y), (80, 80, 80), 2)
+    for value in range(int(low), int(high) + 1, 10):
+        x = left + int((value - low) / (high - low or 1) * (right - left))
+        cv2.line(image, (x, axis_y - 7), (x, axis_y + 7), (80, 80, 80), 1)
+        cv2.putText(image, str(value), (x - 12, axis_y + 30), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (50, 50, 50), 1)
+    for label, key, color, y in (("SIFT", "sift", (30, 90, 190), 100), ("Motion", "motion", (50, 140, 60), 235)):
+        cv2.putText(image, label, (35, y + 6), cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
+        result = report.get(key)
+        if result is None:
+            cv2.putText(image, "No candidate", (left, y + 6), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (100, 100, 100), 1)
+        else:
+            offset = result["offset_seconds"]
+            x = left + int((offset - low) / (high - low or 1) * (right - left))
+            cv2.circle(image, (x, y), 9, color, -1)
+            cv2.putText(image, "{} s".format(offset), (min(x + 12, 1000), y + 7), cv2.FONT_HERSHEY_SIMPLEX, 0.55, color, 2)
+    cv2.putText(image, "Candidates are estimates; method disagreement means inconclusive.",
+                (35, 285), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (55, 55, 55), 1)
+    if not cv2.imwrite(path, image):
+        raise OSError("Could not write alignment visualization: " + path)
+
 
 # ==========================================
 # MAIN ALIGNMENT FUNCTION
@@ -905,8 +953,15 @@ def find_timestamp_alignment(
     video1,
     video2,
     interval=DEFAULT_INTERVAL,
-    max_offset_seconds=DEFAULT_MAX_OFFSET_SECONDS
+    max_offset_seconds=DEFAULT_MAX_OFFSET_SECONDS,
+    output_dir=None,
+    ffprobe_path=None
 ):
+
+    names = [os.path.basename(video1), os.path.basename(video2)]
+    labels = ["ABC" if "ABC" in name.upper() else "XYZ" if "XYZ" in name.upper() else None for name in names]
+    if all(labels) and labels[0] != labels[1]:
+        raise ValueError("Refusing to compare ABC recordings against XYZ recordings.")
 
     if not os.path.exists(video1):
         print("ERROR: First video not found.")
@@ -950,7 +1005,7 @@ def find_timestamp_alignment(
         if len(frames1) < 2 or len(frames2) < 2:
 
             print("INSUFFICIENT VIDEO FRAMES")
-            return
+            return {"assessment": "INSUFFICIENT DATA", "reason": "Fewer than two sampled frames."}
 
         sift_result = run_sift_alignment(
             frames1,
@@ -966,7 +1021,7 @@ def find_timestamp_alignment(
             max_offset_seconds
         )
 
-        print_combined_interpretation(
+        assessment = print_combined_interpretation(
             sift_result,
             motion_result
         )
@@ -984,9 +1039,53 @@ def find_timestamp_alignment(
             "and scene changes can affect both methods."
         )
 
+        report = {
+            "inputs": [os.path.abspath(video1), os.path.abspath(video2)],
+            "filenames": names,
+            "camera_pair": labels[0] if labels[0] == labels[1] and labels[0] else "UNSPECIFIED",
+            "sampling_interval_seconds": interval,
+            "tested_offset_range_seconds": [-max_offset_seconds, max_offset_seconds],
+            "offset_sign_convention": "video2_time = video1_time + offset_seconds",
+            "durations_seconds": [duration1, duration2],
+            "sample_counts": [len(frames1), len(frames2)],
+            "metadata": [analyze_video_metadata(video1, ffprobe_path), analyze_video_metadata(video2, ffprobe_path)],
+            "sift": sift_result,
+            "motion": motion_result,
+            "assessment": assessment,
+            "timestamp_interpretation": "Visual offset is relative, not a verified absolute recording start time.",
+            "limitations": ["Embedded and filesystem timestamps are not verified recording times.", "Visual similarity does not prove authenticity or that cameras captured the same event."],
+        }
+        if output_dir:
+            os.makedirs(output_dir, exist_ok=False)
+            with open(os.path.join(output_dir, "alignment_report.json"), "w", encoding="utf-8") as stream:
+                json.dump(report, stream, indent=2, default=str)
+            with open(os.path.join(output_dir, "metadata_report.json"), "w", encoding="utf-8") as stream:
+                json.dump({"inputs": report["inputs"], "camera_pair": report["camera_pair"],
+                           "metadata": report["metadata"]}, stream, indent=2, default=str)
+            timestamp_sources = []
+            for filename, metadata in zip(names, report["metadata"]):
+                timestamp_sources.append({
+                    "filename": filename,
+                    "embedded": metadata.get("creation_time_candidates", []),
+                    "filesystem": metadata.get("filesystem_timestamps", {}),
+                    "recording_start": {"value": None, "reliability": "UNKNOWN"},
+                })
+            with open(os.path.join(output_dir, "timestamp_sources.json"), "w", encoding="utf-8") as stream:
+                json.dump(timestamp_sources, stream, indent=2, default=str)
+            _write_alignment_visualization(report, os.path.join(output_dir, "alignment_offsets.png"))
+            with open(os.path.join(output_dir, "offset_candidates.csv"), "w", newline="", encoding="utf-8") as stream:
+                fields = ["method", "offset_seconds", "supporting_pairs", "longest_sequence", "correlation"]
+                writer = csv.DictWriter(stream, fieldnames=fields)
+                writer.writeheader()
+                for method, result in (("SIFT", sift_result), ("motion", motion_result)):
+                    if result:
+                        writer.writerow({"method": method, **{key: result.get(key) for key in fields[1:]}})
+        return report
+
     except Exception as error:
 
         print("ERROR:", error)
+        return {"assessment": "INCONCLUSIVE", "error": str(error)}
 
 
 # ==========================================

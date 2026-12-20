@@ -2,6 +2,9 @@
 import os
 import sys
 import uuid
+import hmac
+import secrets
+from datetime import timedelta
 from functools import lru_cache
 from pathlib import Path
 
@@ -10,10 +13,14 @@ from flask import (
     render_template,
     request,
     render_template_string,
-    send_from_directory
+    send_from_directory,
+    redirect,
+    url_for,
+    session,
 )
 
 from werkzeug.utils import secure_filename
+from werkzeug.security import check_password_hash
 
 from security.audit_checkpoint import verify_audit_checkpoint
 
@@ -36,6 +43,8 @@ from database.audit import (
 )
 
 from reports.report_generator import generate_verification_report
+from database import analysis_jobs
+from video_analysis.flask_routes import analysis_blueprint
 
 
 # =====================================
@@ -43,6 +52,94 @@ from reports.report_generator import generate_verification_report
 # =====================================
 
 app = Flask(__name__)
+
+app.config.update(
+    SECRET_KEY=os.environ.get("TRUSTVAULT_SECRET_KEY"),
+    ADMIN_USERNAME=os.environ.get("TRUSTVAULT_ADMIN_USERNAME"),
+    ADMIN_PASSWORD_HASH=os.environ.get("TRUSTVAULT_ADMIN_PASSWORD_HASH"),
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=os.environ.get("TRUSTVAULT_COOKIE_SECURE", "true").strip().lower() not in {"0", "false", "no"},
+    PERMANENT_SESSION_LIFETIME=timedelta(minutes=30),
+    SESSION_REFRESH_EACH_REQUEST=True,
+    ANALYSIS_DB_PATH=os.environ.get("TRUSTVAULT_ANALYSIS_DB", str(analysis_jobs.DEFAULT_DB_PATH)),
+    ANALYSIS_EVIDENCE_ROOT=os.environ.get("TRUSTVAULT_EVIDENCE_ROOT", str(analysis_jobs.DEFAULT_EVIDENCE_ROOT)),
+    ANALYSIS_OUTPUT_ROOT=os.environ.get("TRUSTVAULT_ANALYSIS_OUTPUT_ROOT", str(analysis_jobs.DEFAULT_OUTPUT_ROOT)),
+)
+
+
+def _auth_configuration_ready():
+    secret = app.config.get("SECRET_KEY")
+    username = app.config.get("ADMIN_USERNAME")
+    password_hash = app.config.get("ADMIN_PASSWORD_HASH")
+    return (isinstance(secret, str) and len(secret.encode("utf-8")) >= 32
+            and isinstance(username, str) and bool(username.strip())
+            and isinstance(password_hash, str) and password_hash.startswith(("scrypt:", "pbkdf2:")))
+
+
+@app.before_request
+def enforce_admin_authentication_and_csrf():
+    if request.endpoint == "static":
+        return None
+    if not _auth_configuration_ready():
+        return "TRUSTVAULT authentication is unavailable. Configure the required administrator environment variables.", 503
+
+    token = session.get("_csrf_token")
+    if not token:
+        token = secrets.token_urlsafe(32)
+        session["_csrf_token"] = token
+    if request.method not in {"GET", "HEAD", "OPTIONS", "TRACE"}:
+        supplied = request.form.get("csrf_token") or request.headers.get("X-CSRF-Token", "")
+        if not isinstance(supplied, str) or not hmac.compare_digest(token, supplied):
+            return "Invalid or missing CSRF token.", 400
+
+    if request.endpoint == "admin_login":
+        return None
+    if not session.get("admin_authenticated"):
+        next_path = request.full_path if request.query_string else request.path
+        return redirect(url_for("admin_login", next=next_path))
+    return None
+
+
+@app.context_processor
+def inject_csrf_token():
+    if _auth_configuration_ready():
+        token = session.get("_csrf_token") or secrets.token_urlsafe(32)
+        session["_csrf_token"] = token
+        return {"csrf_token": token}
+    return {"csrf_token": ""}
+
+
+@app.route("/login", methods=["GET", "POST"])
+def admin_login():
+    if request.method == "GET":
+        if session.get("admin_authenticated"):
+            return redirect(url_for("dashboard"))
+        return render_template("admin_login.html", error=None)
+    submitted_user = request.form.get("username", "")
+    submitted_password = request.form.get("password", "")
+    configured_user = app.config["ADMIN_USERNAME"]
+    user_matches = hmac.compare_digest(submitted_user.encode("utf-8"), configured_user.encode("utf-8"))
+    try:
+        password_matches = check_password_hash(app.config["ADMIN_PASSWORD_HASH"], submitted_password)
+    except (TypeError, ValueError):
+        password_matches = False
+    if not (user_matches and password_matches):
+        return render_template("admin_login.html", error="Sign-in failed. Check the credentials and try again."), 401
+    session.clear()
+    session.permanent = True
+    session["admin_authenticated"] = True
+    session["_csrf_token"] = secrets.token_urlsafe(32)
+    target = request.args.get("next", "")
+    if not target.startswith("/") or target.startswith("//") or "\\" in target:
+        target = url_for("dashboard")
+    return redirect(target, code=303)
+
+
+@app.route("/logout", methods=["POST"])
+def admin_logout():
+    session.clear()
+    return redirect(url_for("admin_login"), code=303)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -383,48 +480,42 @@ def upload_video():
     )
 
     try:
-
         video.save(file_path)
-
         evidence_id = register_evidence(file_path)
-
         if evidence_id is None:
-
-            os.remove(file_path)
-
             return show_result(
                 "REGISTRATION FAILED",
-                "Evidence could not be registered."
-            )
-
+                "Evidence could not be registered. The uploaded file was retained for safe review.",
+            ), 503
         file_hash = calculate_sha256(file_path)
-
-        log_activity(
-            "EVIDENCE REGISTERED",
-            evidence_id,
-            original_filename
-        )
-
-        return show_result(
-            "EVIDENCE REGISTERED SUCCESSFULLY",
-            "Video registered and SHA-256 fingerprint stored.",
-            success=True,
-            evidence_id=evidence_id,
-            filename=original_filename,
-            file_hash=file_hash
-        )
-
     except Exception:
-
-        app.logger.exception("Upload error")
-
-        if os.path.exists(file_path):
-            os.remove(file_path)
-
+        # Registration may have committed before an I/O or connection error was
+        # reported. Keep the uploaded original to avoid a DB-to-file mismatch.
+        app.logger.exception("Evidence registration failed; uploaded bytes retained")
         return show_result(
             "UPLOAD ERROR",
-            "Check the Flask terminal for details."
-        )
+            "Registration could not be confirmed. The uploaded file was retained; check the evidence list before retrying.",
+        ), 503
+
+    try:
+        log_activity("EVIDENCE REGISTERED", evidence_id, original_filename)
+    except Exception:
+        app.logger.exception("Evidence registered but its audit event could not be recorded")
+        return show_result(
+            "EVIDENCE REGISTERED — AUDIT ISSUE",
+            "Evidence was registered and retained, but its audit event could not be recorded. Contact the administrator.",
+            success=False, evidence_id=evidence_id, filename=original_filename,
+            file_hash=file_hash,
+        ), 503
+
+    return show_result(
+        "EVIDENCE REGISTERED SUCCESSFULLY",
+        "Video registered and SHA-256 fingerprint stored.",
+        success=True,
+        evidence_id=evidence_id,
+        filename=original_filename,
+        file_hash=file_hash,
+    )
 
 
 # =====================================
@@ -474,6 +565,8 @@ def verify_video(evidence_id):
             <h3>Evidence ID: {{ evidence_id }}</h3>
 
             <form method="POST" enctype="multipart/form-data">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
                 <input type="file" name="video"
                        accept="video/*" required>
@@ -624,7 +717,7 @@ def verify_video(evidence_id):
 def download_report(filename):
 
     return send_from_directory(
-        REPORT_FOLDER,
+        app.config.get("REPORT_FOLDER", REPORT_FOLDER),
         filename,
         as_attachment=True
     )
@@ -843,6 +936,8 @@ def audit_trail():
 
             <form method="POST">
 
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
                 <button type="submit">
                     VERIFY AUDIT INTEGRITY
                 </button>
@@ -987,6 +1082,10 @@ def audit_trail():
     )
 
 
+# Register analysis routes only after the application and its route helpers exist.
+app.register_blueprint(analysis_blueprint)
+
+
 # =====================================
 # ERROR HANDLING
 # =====================================
@@ -1006,7 +1105,14 @@ def file_too_large(error):
 
 if __name__ == "__main__":
 
+    if not _auth_configuration_ready():
+        raise SystemExit(
+            "TRUSTVAULT will not start without TRUSTVAULT_SECRET_KEY, "
+            "TRUSTVAULT_ADMIN_USERNAME and TRUSTVAULT_ADMIN_PASSWORD_HASH."
+        )
+
     initialize_database()
+    analysis_jobs.initialize_analysis_jobs()
 
     print("================================")
     print("       TRUSTVAULT SERVER")
@@ -1019,5 +1125,5 @@ if __name__ == "__main__":
     app.run(
         host="127.0.0.1",
         port=5000,
-        debug=True
+        debug=False
     )

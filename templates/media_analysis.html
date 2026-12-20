@@ -29,6 +29,7 @@
 
     <section class="card">
         <form action="{{ url_for('analyze_media') }}" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
             <label for="media">Choose an image or video (JPG, JPEG, PNG, MP4, AVI, MOV)</label><br>
             <input id="media" type="file" name="media" accept=".jpg,.jpeg,.png,.mp4,.avi,.mov" required>
             <br><button type="submit">Run Screening</button>

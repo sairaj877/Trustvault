@@ -2,6 +2,10 @@
 import json
 import hashlib
 import os
+import errno
+import tempfile
+import time
+from contextlib import contextmanager
 from datetime import datetime, timezone
 
 
@@ -55,6 +59,65 @@ def load_audit_logs():
         raise ValueError("Invalid audit log format")
 
     return logs
+
+
+@contextmanager
+def _audit_file_lock():
+    """Serialize audit updates across processes on Windows and POSIX hosts."""
+    lock_path = os.path.join(DATABASE_DIR, "audit_log.json.lock")
+    with open(lock_path, "a+b") as lock_file:
+        lock_file.seek(0, os.SEEK_END)
+        if lock_file.tell() == 0:
+            lock_file.write(b"\0")
+            lock_file.flush()
+        lock_file.seek(0)
+        if os.name == "nt":
+            import msvcrt
+            while True:
+                lock_file.seek(0)
+                try:
+                    msvcrt.locking(lock_file.fileno(), msvcrt.LK_NBLCK, 1)
+                    break
+                except OSError as error:
+                    if error.errno not in {errno.EACCES, errno.EAGAIN, errno.EDEADLK, 13}:
+                        raise
+                    time.sleep(0.05)
+            try:
+                yield
+            finally:
+                lock_file.seek(0)
+                msvcrt.locking(lock_file.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+
+
+def _atomic_write_audit_logs(logs):
+    """Replace the JSON file atomically; a failed write preserves old history."""
+    os.makedirs(DATABASE_DIR, exist_ok=True)
+    descriptor, temporary_path = tempfile.mkstemp(
+        prefix=".audit_log_", suffix=".tmp", dir=DATABASE_DIR
+    )
+    try:
+        with os.fdopen(descriptor, "w", encoding="utf-8", newline="\n") as file:
+            json.dump(logs, file, indent=4)
+            file.flush()
+            os.fsync(file.fileno())
+        os.replace(temporary_path, LOG_FILE)
+        temporary_path = None
+        if os.name != "nt":
+            directory_fd = os.open(DATABASE_DIR, os.O_RDONLY)
+            try:
+                os.fsync(directory_fd)
+            finally:
+                os.close(directory_fd)
+    finally:
+        if temporary_path and os.path.exists(temporary_path):
+            os.unlink(temporary_path)
 
 
 # =====================================
@@ -121,6 +184,13 @@ def add_audit_event(event, evidence_id=None, details=""):
 
     os.makedirs(DATABASE_DIR, exist_ok=True)
 
+    # Keep the read, sequence assignment, hash calculation and replacement in
+    # one critical section across all Flask and worker processes.
+    with _audit_file_lock():
+        return _append_audit_event_locked(event, evidence_id, details)
+
+
+def _append_audit_event_locked(event, evidence_id=None, details=""):
     logs = load_audit_logs()
 
     # Never append to an already corrupted chain
@@ -159,15 +229,7 @@ def add_audit_event(event, evidence_id=None, details=""):
 
     logs.append(record)
 
-    # Save updated audit log
-
-    with open(LOG_FILE, "w", encoding="utf-8") as file:
-
-        json.dump(
-            logs,
-            file,
-            indent=4
-        )
+    _atomic_write_audit_logs(logs)
 
     print("AUDIT EVENT RECORDED")
     print("Event ID:", record["event_id"])

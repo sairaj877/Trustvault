@@ -4,8 +4,11 @@ Legacy algorithm symbols are prefixed by their source module name.
 """
 
 # --- Consolidated from motion_feature_tracking.py; symbols keep a source prefix. ---
-import cv2
+import csv
 import os
+from datetime import datetime
+
+import cv2
 import numpy as np
 
 def motion_feature_tracking__extract_frames(video_path, timestamp):
@@ -74,9 +77,6 @@ def motion_feature_tracking__main():
     print('======================================')
 
 # --- Consolidated from forward_backward_tracking_validation.py; symbols keep a source prefix. ---
-import cv2
-import numpy as np
-import os
 forward_backward_tracking_validation__FB_ERROR_THRESHOLD = 1.5
 
 def forward_backward_tracking_validation__main():
@@ -245,11 +245,6 @@ def forward_backward_tracking_validation__main():
     print('==========================================')
 
 # --- Consolidated from camera_motion_compensation.py; symbols keep a source prefix. ---
-import os
-import csv
-import cv2
-import numpy as np
-from datetime import datetime
 camera_motion_compensation__MINIMUM_TRACKED_POINTS = 8
 camera_motion_compensation__MINIMUM_INLIERS = 6
 camera_motion_compensation__MAXIMUM_FEATURES = 500
@@ -475,9 +470,6 @@ def camera_motion_compensation__main():
     print('\n========================================================')
 
 # --- Consolidated from temporal_motion_consistency.py; symbols keep a source prefix. ---
-import cv2
-import numpy as np
-import os
 
 def temporal_motion_consistency__analyze_frame_pair(frame1, frame2):
     gray1 = cv2.cvtColor(frame1, cv2.COLOR_BGR2GRAY)

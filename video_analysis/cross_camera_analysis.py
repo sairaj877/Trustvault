@@ -7,6 +7,14 @@ Legacy algorithm symbols are prefixed by their source module name.
 import cv2
 import numpy as np
 import os
+import csv
+import json
+from pathlib import Path
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from video_analysis.comparison_safety import create_pair_run_dir, validate_camera_pair
+from video_analysis.feature_matching import _estimate_homography, _ratio_test_matches
 overlapping_scene_region_analysis__FEATURE_LIMIT = 2500
 overlapping_scene_region_analysis__RATIO_THRESHOLD = 0.72
 overlapping_scene_region_analysis__RANSAC_THRESHOLD = 5.0
@@ -44,14 +52,7 @@ def overlapping_scene_region_analysis__match_features(descriptors1, descriptors2
         return []
     matcher = cv2.BFMatcher(cv2.NORM_L2)
     pairs = matcher.knnMatch(descriptors1, descriptors2, k=2)
-    good_matches = []
-    for pair in pairs:
-        if len(pair) < 2:
-            continue
-        first, second = pair
-        if first.distance < overlapping_scene_region_analysis__RATIO_THRESHOLD * second.distance:
-            good_matches.append(first)
-    return good_matches
+    return _ratio_test_matches(pairs, overlapping_scene_region_analysis__RATIO_THRESHOLD)
 
 def overlapping_scene_region_analysis__calculate_spatial_coverage(points, width, height):
     points = np.asarray(points, dtype=np.float32)
@@ -80,7 +81,10 @@ def overlapping_scene_region_analysis__calculate_overlap(frame1, frame2, keypoin
         return (None, 'Invalid Camera 1 feature coordinates')
     if not np.all(np.isfinite(points2)):
         return (None, 'Invalid Camera 2 feature coordinates')
-    homography, mask = cv2.findHomography(points1, points2, cv2.RANSAC, overlapping_scene_region_analysis__RANSAC_THRESHOLD)
+    homography, mask = _estimate_homography(
+        keypoints1, keypoints2, good_matches,
+        ransac_threshold=overlapping_scene_region_analysis__RANSAC_THRESHOLD,
+    )
     if homography is None or mask is None:
         return (None, 'Homography estimation failed')
     if not np.all(np.isfinite(homography)):
@@ -175,6 +179,11 @@ def overlapping_scene_region_analysis__main():
     video1_path = input('Enter first video path: ').strip().strip('"')
     video2_path = input('Enter second video path: ').strip().strip('"')
     try:
+        pair_name = validate_camera_pair(video1_path, video2_path)
+    except ValueError as error:
+        print('ERROR:', error)
+        return
+    try:
         start1 = float(input('Enter first video starting timestamp: '))
         start2 = float(input('Enter second video starting timestamp: '))
     except ValueError:
@@ -186,6 +195,7 @@ def overlapping_scene_region_analysis__main():
     if start1 < 0 or start2 < 0:
         print('Timestamps cannot be negative.')
         return
+    print('Start values select video-local sample positions; they are not verified recording timestamps.')
     if not os.path.isfile(video1_path):
         print('ERROR: First video file does not exist.')
         return
@@ -199,7 +209,8 @@ def overlapping_scene_region_analysis__main():
         video1.release()
         video2.release()
         return
-    output_folder = os.path.dirname(os.path.abspath(__file__))
+    output_folder = create_pair_run_dir(Path(__file__).resolve().parent / 'results' / 'scene_overlap', video1_path, video2_path)
+    print('Camera pair:', pair_name)
     successful = 0
     total_matches = 0
     total_inliers = 0
@@ -209,9 +220,13 @@ def overlapping_scene_region_analysis__main():
     best_frames = None
     best_timestamps = None
     best_inliers = -1
+    attempted = 0
+    rejected_frames = 0
+    observations = []
     print('\nAnalyzing five frame pairs...')
     try:
         for index in range(overlapping_scene_region_analysis__FRAME_PAIRS):
+            attempted += 1
             timestamp1 = start1 + index * overlapping_scene_region_analysis__TIME_INTERVAL
             timestamp2 = start2 + index * overlapping_scene_region_analysis__TIME_INTERVAL
             print(f'\n---------- FRAME PAIR {index + 1} ----------')
@@ -219,6 +234,7 @@ def overlapping_scene_region_analysis__main():
             frame2 = overlapping_scene_region_analysis__read_frame(video2, timestamp2)
             if frame1 is None or frame2 is None:
                 print('Could not read frame. Skipping.')
+                rejected_frames += 1
                 continue
             keypoints1, descriptors1 = overlapping_scene_region_analysis__get_features(frame1)
             keypoints2, descriptors2 = overlapping_scene_region_analysis__get_features(frame2)
@@ -243,6 +259,15 @@ def overlapping_scene_region_analysis__main():
             print('Camera 2 spatial coverage:', f"{result['coverage2'] * 100:.2f}%")
             print('Estimated projected-boundary intersection / projected Camera 1 area:', f"{result['overlap_first']:.2f}%")
             print('Estimated projected-boundary intersection / Camera 2 frame area:', f"{result['overlap_second']:.2f}%")
+            observations.append({
+                'frame_pair_index': index + 1,
+                'sample_times_seconds': [timestamp1, timestamp2],
+                'good_matches': result['good_matches'],
+                'ransac_inliers': result['inliers'],
+                'inlier_ratio': result['inlier_ratio'],
+                'spatial_coverage': [result['coverage1'], result['coverage2']],
+                'estimated_overlap_percent': [result['overlap_first'], result['overlap_second']],
+            })
             if result['inliers'] > best_inliers:
                 best_inliers = result['inliers']
                 best_result = result
@@ -263,13 +288,36 @@ def overlapping_scene_region_analysis__main():
     else:
         print('No comparisons passed geometric validation.')
     if best_result is not None:
-        output_path = os.path.join(output_folder, 'overlapping_scene_region_analysis.jpg')
+        output_path = str(output_folder / 'overlapping_scene_region_analysis.jpg')
         try:
             overlapping_scene_region_analysis__create_visualization(best_frames[0], best_frames[1], best_result, best_timestamps[0], best_timestamps[1], output_path)
             print('\nBest validated visualization saved:')
             print(output_path)
         except (cv2.error, OSError) as error:
             print('\nVisualization could not be saved:', error)
+    scene_report = {
+        'camera_pair': pair_name,
+        'inputs': [os.path.abspath(video1_path), os.path.abspath(video2_path)],
+        'video_local_sample_starts_seconds': [start1, start2],
+        'timestamp_reliability': 'User-entered video-local sample positions; not verified recording timestamps.',
+        'attempted_frame_pairs': attempted,
+        'unreadable_frame_pairs': rejected_frames,
+        'validated_frame_pairs': successful,
+        'observations': observations,
+        'total_good_matches': total_matches,
+        'total_ransac_inliers': total_inliers,
+        'best_observation': ({
+            'sample_times_seconds': list(best_timestamps),
+            'good_matches': best_result['good_matches'],
+            'inliers': best_result['inliers'],
+            'inlier_ratio': best_result['inlier_ratio'],
+            'spatial_coverage': [best_result['coverage1'], best_result['coverage2']],
+            'estimated_overlap_percent': [best_result['overlap_first'], best_result['overlap_second']],
+        } if best_result is not None else None),
+        'assessment': 'INCONCLUSIVE',
+        'limitation': 'Geometric overlap estimates do not establish a shared event, identity, or authenticity.',
+    }
+    (output_folder / 'scene_overlap_summary.json').write_text(json.dumps(scene_report, indent=2), encoding='utf-8')
     print('\nIMPORTANT:')
     print('Homography estimates a planar projective relationship.')
     print('Different camera angles can cause parallax.')
@@ -281,44 +329,57 @@ def overlapping_scene_region_analysis__main():
 import cv2
 import numpy as np
 cross_camera_temporal_activity__SAMPLE_INTERVAL = 0.5
-cross_camera_temporal_activity__MAX_LAG_SECONDS = 10
+# Wider search range follows Phase 3's configured horizon; no acceptance threshold changes.
+cross_camera_temporal_activity__MAX_LAG_SECONDS = 30
 cross_camera_temporal_activity__MIN_COMPARISON_SAMPLES = 20
 
-def cross_camera_temporal_activity__extract_activity(video_path, start_time):
+def cross_camera_temporal_activity__extract_activity(video_path, start_time=0.0, sample_interval=cross_camera_temporal_activity__SAMPLE_INTERVAL):
+    if not np.isfinite(start_time) or start_time < 0:
+        raise ValueError('Video-local sample start must be a finite non-negative number.')
+    if not np.isfinite(sample_interval) or sample_interval <= 0:
+        raise ValueError('Activity sample interval must be finite and positive.')
     cap = cv2.VideoCapture(video_path)
     if not cap.isOpened():
+        cap.release()
         print('ERROR: Could not open:', video_path)
         return None
-    fps = cap.get(cv2.CAP_PROP_FPS)
-    frame_count = cap.get(cv2.CAP_PROP_FRAME_COUNT)
-    if fps <= 0 or frame_count <= 0:
-        print('ERROR: Invalid video information.')
+    try:
+        fps = cap.get(cv2.CAP_PROP_FPS)
+        frame_count = cap.get(cv2.CAP_PROP_FRAME_COUNT)
+        if not np.isfinite(fps) or fps <= 0 or not np.isfinite(frame_count) or frame_count <= 0:
+            raise ValueError('Invalid video FPS or frame count.')
+        duration = frame_count / fps
+        if start_time >= duration:
+            raise ValueError('Video-local sample start is outside the video duration.')
+        timestamps = np.arange(start_time, duration, sample_interval)
+        activity_values, activity_times, activity_slots = [], [], []
+        previous_frame = None
+        previous_slot = None
+        for slot, timestamp in enumerate(timestamps):
+            cap.set(cv2.CAP_PROP_POS_MSEC, float(timestamp) * 1000)
+            success, frame = cap.read()
+            if not success or frame is None or frame.size == 0:
+                previous_frame = None
+                previous_slot = None
+                continue
+            frame = cv2.resize(frame, (320, 180))
+            gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+            if previous_frame is not None and slot == previous_slot + 1:
+                activity_values.append(float(np.mean(cv2.absdiff(previous_frame, gray))))
+                activity_times.append(float(timestamp))
+                activity_slots.append(slot)
+            previous_frame, previous_slot = gray, slot
+        return {
+            'activity': np.asarray(activity_values, dtype=np.float64),
+            'times': np.asarray(activity_times, dtype=np.float64),
+            'slots': np.asarray(activity_slots, dtype=np.int64),
+            'duration': float(duration),
+            'sample_interval': float(sample_interval),
+            'sample_start_seconds': float(start_time),
+            'timestamp_reliability': 'VIDEO_LOCAL_SAMPLE_POSITION; NOT A RECORDING TIMESTAMP',
+        }
+    finally:
         cap.release()
-        return None
-    duration = frame_count / fps
-    if start_time < 0 or start_time >= duration:
-        print('ERROR: Starting timestamp is outside the video.')
-        cap.release()
-        return None
-    timestamps = np.arange(start_time, duration, cross_camera_temporal_activity__SAMPLE_INTERVAL)
-    previous_frame = None
-    activity_values = []
-    activity_times = []
-    for timestamp in timestamps:
-        cap.set(cv2.CAP_PROP_POS_MSEC, timestamp * 1000)
-        success, frame = cap.read()
-        if not success:
-            continue
-        frame = cv2.resize(frame, (320, 180))
-        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-        if previous_frame is not None:
-            difference = cv2.absdiff(previous_frame, gray)
-            activity = float(np.mean(difference))
-            activity_values.append(activity)
-            activity_times.append(timestamp)
-        previous_frame = gray
-    cap.release()
-    return {'activity': np.array(activity_values), 'times': np.array(activity_times), 'duration': duration}
 
 def cross_camera_temporal_activity__calculate_correlation(first, second, lag):
     if lag > 0:
@@ -348,6 +409,72 @@ def cross_camera_temporal_activity__calculate_correlation(first, second, lag):
         return None
     return float(correlation)
 
+def cross_camera_temporal_activity__evaluate_offsets(result_a, result_b, max_lag_seconds, sample_interval=None):
+    """Compare only matching sample slots; missing samples are never compressed."""
+    interval = (result_a.get('sample_interval', cross_camera_temporal_activity__SAMPLE_INTERVAL)
+                if sample_interval is None else sample_interval)
+    if (not np.isfinite(interval) or interval <= 0 or not np.isfinite(max_lag_seconds)
+            or max_lag_seconds < 0):
+        raise ValueError('Offset search and sample interval must be non-negative/positive finite values.')
+    values_a = {int(slot): float(value) for slot, value in zip(result_a['slots'], result_a['activity'])}
+    values_b = {int(slot): float(value) for slot, value in zip(result_b['slots'], result_b['activity'])}
+    start_delta = float(result_b.get('sample_start_seconds', 0.0) - result_a.get('sample_start_seconds', 0.0))
+    steps = int(max_lag_seconds / interval)
+    rows = []
+    for lag_steps in range(-steps, steps + 1):
+        shared_slots = sorted(slot for slot in values_a if slot + lag_steps in values_b)
+        a = [values_a[slot] for slot in shared_slots]
+        b = [values_b[slot + lag_steps] for slot in shared_slots]
+        correlation = None
+        if len(a) >= cross_camera_temporal_activity__MIN_COMPARISON_SAMPLES:
+            correlation = cross_camera_temporal_activity__calculate_correlation(a, b, 0)
+        rows.append({
+            'offset_seconds': round(start_delta + lag_steps * interval, 6),
+            'lag_from_sample_windows_seconds': round(lag_steps * interval, 6),
+            'overlap_samples': len(shared_slots),
+            'overlap_seconds': round(len(shared_slots) * interval, 6),
+            'correlation': correlation,
+            'status': 'CANDIDATE' if correlation is not None else 'INSUFFICIENT DATA OR VARIATION',
+        })
+    return rows
+
+def cross_camera_temporal_activity__write_results(pair_name, result_a, result_b, rows, inputs=None):
+    output_folder = create_pair_run_dir(Path(__file__).resolve().parent / 'results' / 'activity', pair_name.split('_vs_')[0], pair_name.split('_vs_')[1])
+    csv_path = output_folder / 'activity_offset_scores.csv'
+    with csv_path.open('w', newline='', encoding='utf-8') as stream:
+        writer = csv.DictWriter(stream, fieldnames=['offset_seconds', 'lag_from_sample_windows_seconds', 'overlap_samples', 'overlap_seconds', 'correlation', 'status'])
+        writer.writeheader()
+        writer.writerows(rows)
+    usable = [row for row in rows if row['correlation'] is not None]
+    best = max(usable, key=lambda row: (row['correlation'], row['overlap_samples'])) if usable else None
+    report = {
+        'camera_pair': pair_name,
+        'inputs': inputs or [],
+        'video_local_sample_starts_seconds': [result_a['sample_start_seconds'], result_b['sample_start_seconds']],
+        'timestamp_reliability': 'Manual start inputs select video-local sample positions; they are not verified recording timestamps.',
+        'sample_interval_seconds': result_a['sample_interval'],
+        'tested_offset_range_seconds': [
+            result_b['sample_start_seconds'] - result_a['sample_start_seconds'] - cross_camera_temporal_activity__MAX_LAG_SECONDS,
+            result_b['sample_start_seconds'] - result_a['sample_start_seconds'] + cross_camera_temporal_activity__MAX_LAG_SECONDS,
+        ],
+        'best_candidate': best,
+        'assessment': 'INCONCLUSIVE',
+        'reason': 'Activity correlation alone is not sufficient evidence to classify a cross-camera event match.',
+        'offset_results': rows,
+    }
+    (output_folder / 'activity_comparison.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+    figure, axis = plt.subplots(figsize=(10, 5))
+    offsets = [row['offset_seconds'] for row in usable]
+    correlations = [row['correlation'] for row in usable]
+    if usable:
+        axis.plot(offsets, correlations, marker='o')
+    axis.set(title='Exploratory cross-camera activity correlation', xlabel='Relative offset (seconds)', ylabel='Pearson correlation', ylim=(-1.05, 1.05))
+    axis.grid(True)
+    figure.tight_layout()
+    figure.savefig(output_folder / 'activity_offset_correlations.png', dpi=140)
+    plt.close(figure)
+    return output_folder, report
+
 def cross_camera_temporal_activity__main():
     print('=' * 55)
     print('TRUSTVAULT CROSS-CAMERA TEMPORAL ACTIVITY')
@@ -355,17 +482,31 @@ def cross_camera_temporal_activity__main():
     video1_path = input('Enter first video path: ').strip().strip('"')
     video2_path = input('Enter second video path: ').strip().strip('"')
     try:
-        start1 = float(input('Enter first video starting timestamp: '))
-        start2 = float(input('Enter second video starting timestamp: '))
-    except ValueError:
-        print('ERROR: Enter valid timestamps.')
+        pair_name = validate_camera_pair(video1_path, video2_path)
+    except ValueError as error:
+        print('ERROR:', error)
         return
+    try:
+        start1 = float(input('Enter first video-local sample start in seconds (default 0): ') or 0)
+        start2 = float(input('Enter second video-local sample start in seconds (default 0): ') or 0)
+    except ValueError:
+        print('ERROR: Enter valid video-local sample positions.')
+        return
+    print('These inputs select sample positions only; they are not verified recording timestamps.')
     print('\nExtracting activity from Camera 1...')
-    result1 = cross_camera_temporal_activity__extract_activity(video1_path, start1)
+    try:
+        result1 = cross_camera_temporal_activity__extract_activity(video1_path, start1)
+    except (ValueError, cv2.error, OSError) as error:
+        print('ERROR extracting Camera 1 activity:', error)
+        return
     if result1 is None:
         return
     print('Extracting activity from Camera 2...')
-    result2 = cross_camera_temporal_activity__extract_activity(video2_path, start2)
+    try:
+        result2 = cross_camera_temporal_activity__extract_activity(video2_path, start2)
+    except (ValueError, cv2.error, OSError) as error:
+        print('ERROR extracting Camera 2 activity:', error)
+        return
     if result2 is None:
         return
     activity1 = result1['activity']
@@ -375,26 +516,28 @@ def cross_camera_temporal_activity__main():
     print('Camera 2 activity samples:', len(activity2))
     print('Sampling interval:', cross_camera_temporal_activity__SAMPLE_INTERVAL, 'seconds')
     if len(activity1) < cross_camera_temporal_activity__MIN_COMPARISON_SAMPLES or len(activity2) < cross_camera_temporal_activity__MIN_COMPARISON_SAMPLES:
-        print('ERROR: Videos are too short for comparison.')
-        return
-    max_lag = int(cross_camera_temporal_activity__MAX_LAG_SECONDS / cross_camera_temporal_activity__SAMPLE_INTERVAL)
-    results = []
-    for lag in range(-max_lag, max_lag + 1):
-        correlation = cross_camera_temporal_activity__calculate_correlation(activity1, activity2, lag)
-        if correlation is not None:
-            results.append((lag, correlation))
-    if not results:
+        print('Insufficient activity samples for the minimum overlap rule; writing an inconclusive result.')
+    results = cross_camera_temporal_activity__evaluate_offsets(
+        result1, result2, cross_camera_temporal_activity__MAX_LAG_SECONDS
+    )
+    usable = [row for row in results if row['correlation'] is not None]
+    if not usable:
         print('No reliable activity correlation could be calculated.')
+        output_folder, report = cross_camera_temporal_activity__write_results(pair_name, result1, result2, results, [os.path.abspath(video1_path), os.path.abspath(video2_path)])
+        print('INCONCLUSIVE: insufficient overlapping activity data. Results:', output_folder)
         return
-    results.sort(key=lambda item: item[1], reverse=True)
-    best_lag, best_correlation = results[0]
+    usable.sort(key=lambda row: (row['correlation'], row['overlap_samples']), reverse=True)
+    best = usable[0]
     print('\n========== CORRELATION RESULTS ==========')
-    for lag, correlation in results[:5]:
-        offset = lag * cross_camera_temporal_activity__SAMPLE_INTERVAL
-        print(f'Offset: {offset:+.2f} seconds | Correlation: {correlation:.4f}')
+    for row in usable[:5]:
+        print(f"Offset: {row['offset_seconds']:+.2f} seconds | Correlation: {row['correlation']:.4f} | Overlap: {row['overlap_samples']} samples / {row['overlap_seconds']:.1f}s")
     print('\n========== BEST RESULT ==========')
-    print('Best relative time offset:', f'{best_lag * cross_camera_temporal_activity__SAMPLE_INTERVAL:+.2f} seconds')
-    print('Activity correlation:', f'{best_correlation:.4f}')
+    print('Best relative video-local offset candidate:', f"{best['offset_seconds']:+.2f} seconds")
+    print('Activity correlation:', f"{best['correlation']:.4f}")
+    print('Overlap:', f"{best['overlap_samples']} samples / {best['overlap_seconds']:.1f} seconds")
+    output_folder, report = cross_camera_temporal_activity__write_results(pair_name, result1, result2, results, [os.path.abspath(video1_path), os.path.abspath(video2_path)])
+    print('Assessment: INCONCLUSIVE (activity alone is not sufficient evidence).')
+    print('Pair-specific results:', output_folder)
     print('\nNOTE:')
     print('This compares changes in visual activity over time.')
     print('It does not identify the same person or object.')

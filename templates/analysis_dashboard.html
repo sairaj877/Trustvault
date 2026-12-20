@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TRUSTVAULT | Exploratory Analysis</title>
+  <style>
+    :root{color-scheme:dark;font-family:Arial,system-ui,sans-serif;background:#0e1a24;color:#eaf1f6}body{margin:0}header,main{width:min(1120px,calc(100% - 36px));margin:auto}header{padding:20px 0;border-bottom:1px solid #263b4e;display:flex;gap:22px;align-items:center}a{color:#67c7ed}header a{margin-right:12px}main{padding:30px 0 60px}.card{background:#15283a;border:1px solid #29465b;border-radius:10px;padding:22px;margin:20px 0}.muted{color:#a9bdcc}.error{color:#ff9a9a}.success{color:#89e0a8}.warning{color:#ffd078}label{display:block;margin:14px 0 6px}select,input{padding:10px;background:#0a141c;color:#fff;border:1px solid #3b5264;border-radius:5px;width:min(100%,420px)}button{padding:11px 16px;background:#3bb1e6;border:0;border-radius:5px;color:#062130;font-weight:700;cursor:pointer}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid #29465b;vertical-align:top}code{overflow-wrap:anywhere}.notice{border-left:3px solid #d7a64b;padding-left:12px}
+  </style>
+</head>
+<body>
+  <header><strong>TRUSTVAULT</strong><a href="{{ url_for('dashboard') }}">Evidence</a><a href="{{ url_for('audit_trail') }}">Audit</a><a href="{{ url_for('analysis.dashboard') }}">Exploratory analysis</a><form method="post" action="{{ url_for('admin_logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit">Log out</button></form></header>
+  <main>
+    <h1>Exploratory video analysis</h1>
+    <p class="notice">Exploratory video analysis is separate from cryptographic integrity verification. Its results do not prove authenticity, identity, or that recordings show the same event.</p>
+    <p class="muted">AI media screening is a separate workflow. This page queues metadata or frame summaries from registered evidence only.</p>
+    {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<p class="{{ category }}" role="status">{{ message }}</p>{% endfor %}{% endwith %}
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <section class="card">
+      <h2>Submit an analysis job</h2>
+      <form method="post" action="{{ url_for('analysis.submit_job') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="submission_id" value="{{ submission_id }}">
+        <label for="evidence-id">Registered evidence</label>
+        <select id="evidence-id" name="evidence_id" required><option value="">Choose evidence</option>{% for row in evidence %}<option value="{{ row[0] }}">#{{ row[0] }} — {{ row[1] }}</option>{% endfor %}</select>
+        <label for="operation">Analysis operation</label>
+        <select id="operation" name="operation" required>
+          <option value="metadata">Metadata extraction</option>
+          <option value="frame_summary">Frame summary</option>
+          <option value="regional_sequence" disabled>Regional sequence — unavailable</option>
+        </select>
+        <label for="timeout">Metadata FFprobe timeout (seconds, optional)</label><input id="timeout" name="timeout_seconds" type="number" min="1" max="120" placeholder="Use default">
+        <label for="interval">Frame summary interval (seconds, optional)</label><input id="interval" name="interval_seconds" type="number" min="0.1" max="3600" step="0.1" placeholder="Use default">
+        <p><button type="submit">Queue analysis</button></p>
+      </form>
+    </section>
+    <section class="card"><h2>Recent jobs</h2>
+      {% if jobs %}<div style="overflow-x:auto"><table><thead><tr><th>Job</th><th>Evidence</th><th>Operation</th><th>Status</th><th>Created</th><th></th></tr></thead><tbody>
+      {% for job in jobs %}<tr><td><code>{{ job.job_id }}</code></td><td>#{{ job.evidence_id }}</td><td>{{ job.operation|replace('_',' ')|title }}</td><td>{{ job.status }}</td><td>{{ job.created_at }}</td><td><a href="{{ url_for('analysis.job_detail', job_id=job.job_id) }}">Details</a></td></tr>{% endfor %}
+      </tbody></table></div>{% else %}<p class="muted">No analysis jobs yet.</p>{% endif %}
+    </section>
+    <p><a href="{{ url_for('dashboard') }}">Return to evidence dashboard</a></p>
+  </main>
+</body>
+</html>

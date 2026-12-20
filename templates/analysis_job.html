@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TRUSTVAULT | Analysis Job</title>
+  <style>
+    :root{color-scheme:dark;font-family:Arial,system-ui,sans-serif;background:#0e1a24;color:#eaf1f6}body{margin:0}main{width:min(900px,calc(100% - 36px));margin:36px auto}.card{background:#15283a;border:1px solid #29465b;border-radius:10px;padding:22px;margin:20px 0}a{color:#67c7ed}code{overflow-wrap:anywhere}dt{color:#a9bdcc;margin-top:12px}dd{margin-left:0}button{padding:10px 16px;background:#3bb1e6;border:0;border-radius:5px;color:#062130;font-weight:700}.warning{border-left:3px solid #d7a64b;padding-left:12px}
+  </style>
+</head>
+<body><main>
+  <p><a href="{{ url_for('analysis.dashboard') }}">← Analysis dashboard</a> · <a href="{{ url_for('dashboard') }}">Evidence dashboard</a></p>
+  <h1>Analysis job</h1>
+  {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<p class="{{ category }}" role="status">{{ message }}</p>{% endfor %}{% endwith %}
+  <section class="card"><dl>
+    <dt>Job ID</dt><dd><code>{{ job.job_id }}</code></dd>
+    <dt>Evidence ID</dt><dd>{{ job.evidence_id }}</dd>
+    <dt>Registered filename</dt><dd>{{ job.registered_filename }}</dd>
+    <dt>Input SHA-256</dt><dd><code>{{ job.input_sha256 }}</code></dd>
+    <dt>Operation</dt><dd>{{ job.operation|replace('_',' ')|title }}</dd>
+    <dt>Status</dt><dd>{{ job.status }}</dd>
+    <dt>Created</dt><dd>{{ job.created_at }}</dd>
+    <dt>Started</dt><dd>{{ job.started_at or '—' }}</dd>
+    <dt>Completed</dt><dd>{{ job.completed_at or '—' }}</dd>
+    {% if job.error_code %}<dt>Error</dt><dd>{{ job.error_code }} — {{ job.error_message }}</dd>{% endif %}
+  </dl>
+  {% if job.status == 'QUEUED' %}<form method="post" action="{{ url_for('analysis.start_queued_job', job_id=job.job_id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit">Start queued job</button></form>{% endif %}
+  </section>
+  {% if artifacts %}<section class="card"><h2>Available output artifacts</h2><ul>{% for artifact in artifacts %}<li><a href="{{ url_for('analysis.download_artifact', job_id=job.job_id, artifact_name=artifact) }}">{{ artifact }}</a></li>{% endfor %}</ul></section>{% endif %}
+  <p class="warning">Exploratory analysis is not cryptographic integrity verification and does not prove authenticity.</p>
+</main></body>
+</html>

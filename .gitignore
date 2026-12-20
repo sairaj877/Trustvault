@@ -35,3 +35,16 @@ reports/*.pdf
 # Local analyzer test assets (keep the small example report)
 trustvault_media/test_assets/*
 !trustvault_media/test_assets/report.json
+
+# Phase backups
+backups/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Pytest cache
+.pytest_cache/
+
+/video_analysis/results/**

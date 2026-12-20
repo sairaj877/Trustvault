@@ -6,6 +6,27 @@ Legacy algorithm symbols are prefixed by their source module name.
 # --- Consolidated from feature_matcher.py; symbols keep a source prefix. ---
 import os
 import cv2
+import numpy as np
+
+
+def _ratio_test_matches(matches, ratio_threshold):
+    """Keep descriptor matches that pass Lowe's ratio test."""
+    good_matches = []
+    for pair in matches:
+        if len(pair) == 2:
+            first, second = pair
+            if first.distance < ratio_threshold * second.distance:
+                good_matches.append(first)
+    return good_matches
+
+
+def _estimate_homography(keypoints1, keypoints2, matches, ransac_threshold=5.0):
+    """Estimate a homography from matched keypoints using the supplied RANSAC threshold."""
+    if len(matches) < 4:
+        return None, None
+    points1 = np.float32([keypoints1[match.queryIdx].pt for match in matches]).reshape(-1, 1, 2)
+    points2 = np.float32([keypoints2[match.trainIdx].pt for match in matches]).reshape(-1, 1, 2)
+    return cv2.findHomography(points1, points2, cv2.RANSAC, ransac_threshold)
 
 def feature_matcher__match_video_features(video1_path, video2_path, timestamp_seconds=5):
     if not os.path.exists(video1_path):
@@ -38,12 +59,7 @@ def feature_matcher__match_video_features(video1_path, video2_path, timestamp_se
             return {'status': 'SUCCESS', 'message': 'Not enough visual features detected.', 'video1_keypoints': len(keypoints1), 'video2_keypoints': len(keypoints2), 'good_matches': 0}
         matcher = cv2.BFMatcher(cv2.NORM_HAMMING)
         matches = matcher.knnMatch(descriptors1, descriptors2, k=2)
-        good_matches = []
-        for pair in matches:
-            if len(pair) == 2:
-                first, second = pair
-                if first.distance < 0.75 * second.distance:
-                    good_matches.append(first)
+        good_matches = _ratio_test_matches(matches, 0.75)
         return {'status': 'SUCCESS', 'timestamp_seconds': timestamp_seconds, 'video1_keypoints': len(keypoints1), 'video2_keypoints': len(keypoints2), 'total_matches': len(matches), 'good_matches': len(good_matches), 'message': 'Feature matching completed. Match count alone does not prove authenticity.'}
     finally:
         video1.release()
@@ -81,18 +97,11 @@ def sift_matcher__match_videos_with_sift(video1_path, video2_path, timestamp_sec
             return {'status': 'SUCCESS', 'message': 'Not enough features detected.', 'keypoints_video1': len(keypoints1), 'keypoints_video2': len(keypoints2), 'good_matches': 0}
         matcher = cv2.BFMatcher(cv2.NORM_L2)
         matches = matcher.knnMatch(descriptors1, descriptors2, k=2)
-        good_matches = []
-        for pair in matches:
-            if len(pair) == 2:
-                first, second = pair
-                if first.distance < 0.7 * second.distance:
-                    good_matches.append(first)
+        good_matches = _ratio_test_matches(matches, 0.7)
         result = {'status': 'SUCCESS', 'timestamp_seconds': timestamp_seconds, 'keypoints_video1': len(keypoints1), 'keypoints_video2': len(keypoints2), 'good_matches': len(good_matches)}
         inlier_matches = []
         if len(good_matches) >= 4:
-            points1 = np.float32([keypoints1[m.queryIdx].pt for m in good_matches]).reshape(-1, 1, 2)
-            points2 = np.float32([keypoints2[m.trainIdx].pt for m in good_matches]).reshape(-1, 1, 2)
-            homography, mask = cv2.findHomography(points1, points2, cv2.RANSAC, 5.0)
+            homography, mask = _estimate_homography(keypoints1, keypoints2, good_matches)
             if homography is not None and mask is not None:
                 inlier_matches = [match for match, is_inlier in zip(good_matches, mask.ravel()) if is_inlier]
                 result['ransac_inliers'] = len(inlier_matches)
@@ -141,19 +150,12 @@ def sift_multi_timestamp__compare_at_timestamp(cap1, cap2, sift, timestamp):
         return {'timestamp': timestamp, 'keypoints1': len(kp1), 'keypoints2': len(kp2), 'good_matches': 0, 'inliers': 0, 'outliers': 0, 'message': 'Not enough features'}
     matcher = cv2.BFMatcher(cv2.NORM_L2)
     matches = matcher.knnMatch(des1, des2, k=2)
-    good_matches = []
-    for pair in matches:
-        if len(pair) == 2:
-            first, second = pair
-            if first.distance < 0.7 * second.distance:
-                good_matches.append(first)
+    good_matches = _ratio_test_matches(matches, 0.7)
     inliers = 0
     outliers = 0
     message = 'Comparison completed'
     if len(good_matches) >= 4:
-        points1 = np.float32([kp1[m.queryIdx].pt for m in good_matches]).reshape(-1, 1, 2)
-        points2 = np.float32([kp2[m.trainIdx].pt for m in good_matches]).reshape(-1, 1, 2)
-        homography, mask = cv2.findHomography(points1, points2, cv2.RANSAC, 5.0)
+        homography, mask = _estimate_homography(kp1, kp2, good_matches)
         if homography is not None and mask is not None:
             inliers = int(mask.ravel().sum())
             outliers = len(good_matches) - inliers
@@ -243,20 +245,10 @@ def ransac_matcher__match_video_with_ransac(video1_path, video2_path, timestamp_
             return {'status': 'SUCCESS', 'message': 'Not enough visual features.', 'keypoints_video1': len(keypoints1), 'keypoints_video2': len(keypoints2), 'good_matches': 0, 'ransac_inliers': 0, 'ransac_outliers': 0}
         matcher = cv2.BFMatcher(cv2.NORM_HAMMING)
         matches = matcher.knnMatch(descriptors1, descriptors2, k=2)
-        good_matches = []
-        for pair in matches:
-            if len(pair) == 2:
-                first, second = pair
-                if first.distance < 0.75 * second.distance:
-                    good_matches.append(first)
+        good_matches = _ratio_test_matches(matches, 0.75)
         if len(good_matches) < 4:
             return {'status': 'SUCCESS', 'message': 'Not enough good matches for RANSAC.', 'keypoints_video1': len(keypoints1), 'keypoints_video2': len(keypoints2), 'good_matches': len(good_matches), 'ransac_inliers': 0, 'ransac_outliers': 0}
-        points1 = [keypoints1[m.queryIdx].pt for m in good_matches]
-        points2 = [keypoints2[m.trainIdx].pt for m in good_matches]
-        import numpy as np
-        points1 = np.float32(points1).reshape(-1, 1, 2)
-        points2 = np.float32(points2).reshape(-1, 1, 2)
-        homography, mask = cv2.findHomography(points1, points2, cv2.RANSAC, 5.0)
+        homography, mask = _estimate_homography(keypoints1, keypoints2, good_matches)
         if homography is None or mask is None:
             return {'status': 'SUCCESS', 'message': 'RANSAC could not estimate a reliable transformation.', 'keypoints_video1': len(keypoints1), 'keypoints_video2': len(keypoints2), 'good_matches': len(good_matches), 'ransac_inliers': 0, 'ransac_outliers': len(good_matches)}
         inliers = int(mask.ravel().sum())
@@ -316,19 +308,12 @@ def spatial_match_verification__verify_spatial_matches(video1, video2, time1, ti
         return
     matcher = cv2.BFMatcher(cv2.NORM_L2)
     matches = matcher.knnMatch(des1, des2, k=2)
-    good_matches = []
-    for pair in matches:
-        if len(pair) == 2:
-            first, second = pair
-            if first.distance < 0.7 * second.distance:
-                good_matches.append(first)
+    good_matches = _ratio_test_matches(matches, 0.7)
     print('Good matches:', len(good_matches))
     if len(good_matches) < 4:
         print('Not enough matches for RANSAC.')
         return
-    points1 = np.float32([kp1[m.queryIdx].pt for m in good_matches]).reshape(-1, 1, 2)
-    points2 = np.float32([kp2[m.trainIdx].pt for m in good_matches]).reshape(-1, 1, 2)
-    homography, mask = cv2.findHomography(points1, points2, cv2.RANSAC, 5.0)
+    homography, mask = _estimate_homography(kp1, kp2, good_matches)
     if homography is None or mask is None:
         print('RANSAC could not estimate transformation.')
         return
@@ -471,23 +456,12 @@ def sequence_consistency__compare_frames(frame1, frame2):
         return (len(kp1), len(kp2), 0, 0)
     matcher = cv2.BFMatcher(cv2.NORM_L2)
     pairs = matcher.knnMatch(des1, des2, k=2)
-    good_matches = []
-    for pair in pairs:
-        if len(pair) == 2:
-            m, n = pair
-            if m.distance < sequence_consistency__RATIO_THRESHOLD * n.distance:
-                good_matches.append(m)
+    good_matches = _ratio_test_matches(pairs, sequence_consistency__RATIO_THRESHOLD)
     inliers = 0
     if len(good_matches) >= 4:
-        points1 = []
-        points2 = []
-        for match in good_matches:
-            points1.append(kp1[match.queryIdx].pt)
-            points2.append(kp2[match.trainIdx].pt)
-        import numpy as np
-        points1 = np.float32(points1).reshape(-1, 1, 2)
-        points2 = np.float32(points2).reshape(-1, 1, 2)
-        matrix, mask = cv2.findHomography(points1, points2, cv2.RANSAC, sequence_consistency__RANSAC_THRESHOLD)
+        matrix, mask = _estimate_homography(
+            kp1, kp2, good_matches, sequence_consistency__RANSAC_THRESHOLD
+        )
         if mask is not None:
             inliers = int(mask.sum())
     return (len(kp1), len(kp2), len(good_matches), inliers)

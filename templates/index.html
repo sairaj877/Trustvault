@@ -30,7 +30,8 @@
     <nav class="nav wrap" aria-label="Main navigation">
         <a class="brand" href="/"><span class="brand-mark">T</span>RUSTVAULT</a>
         <span class="nav-note">DIGITAL EVIDENCE SYSTEM</span>
-        <div class="nav-links"><a href="#records">Evidence</a><a href="#workflow">How it works</a><a href="{{ url_for('analyze_media') }}">Media screening</a><a class="nav-cta" href="#register">Register evidence</a></div>
+        <div class="nav-links"><a href="#records">Evidence</a><a href="{{ url_for('evidence_list') }}">Evidence list</a><a href="{{ url_for('audit_trail') }}">Audit</a><a href="{{ url_for('analysis.dashboard') }}">Exploratory analysis</a><a href="{{ url_for('analyze_media') }}">Media screening</a><a class="nav-cta" href="#register">Register evidence</a></div>
+        <form method="post" action="{{ url_for('admin_logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="nav-cta" type="submit">Log out</button></form>
     </nav>
 </header>
 <section class="hero">
@@ -81,6 +82,7 @@
             <section class="panel" id="register" aria-labelledby="register-title">
                 <div class="panel-header"><div><h2 id="register-title">Register video evidence</h2><p>Add a video to the evidence record.</p></div><span class="badge">UPLOAD</span></div>
                 <form action="/upload" method="POST" enctype="multipart/form-data" class="upload">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
                     <label for="upload-video">Choose a video file</label><input id="upload-video" type="file" name="video" accept="video/*" required>
                     <button class="btn primary submit" type="submit">Upload evidence</button>
                     <p class="hint">Video formats supported by the evidence system.</p>
@@ -89,6 +91,7 @@
             <section class="panel" id="verify" aria-labelledby="verify-title">
                 <div class="panel-header"><div><h2 id="verify-title">Verify a video</h2><p>Check whether a submitted video matches its registered version.</p></div><span class="badge">INTEGRITY CHECK</span></div>
                 <form action="/verify" method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
                     <div class="field"><label for="evidence-id">Evidence ID</label><input id="evidence-id" type="number" name="evidence_id" placeholder="Enter evidence ID" min="1" required></div>
                     <div class="field"><label for="verify-video">Video to verify</label><input id="verify-video" type="file" name="video" accept="video/mp4,video/avi,video/quicktime,video/x-matroska,video/webm" required></div>
                     <button class="btn submit" type="submit">Verify evidence</button>

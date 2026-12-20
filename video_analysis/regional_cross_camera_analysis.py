@@ -7,13 +7,16 @@ Legacy algorithm symbols are prefixed by their source module name.
 import csv
 import math
 from pathlib import Path
-from datetime import datetime
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from video_analysis.comparison_safety import create_pair_run_dir, validate_camera_pair
 cross_camera_regional_comparison__BASE_DIR = Path(__file__).resolve().parent
 cross_camera_regional_comparison__DATASETS = {'ABC_1': 'regional_sequence_results_20261216_185850_100439', 'ABC_2': 'regional_sequence_results_20261216_190122_680062', 'XYZ_1': 'regional_sequence_results_20261216_190205_969894', 'XYZ_2': 'regional_sequence_results_20261216_190346_639932'}
 cross_camera_regional_comparison__CAMERA_PAIRS = [('ABC_1', 'ABC_2'), ('XYZ_1', 'XYZ_2')]
 cross_camera_regional_comparison__EXPECTED_ROWS = 180
 cross_camera_regional_comparison__EXPECTED_REGIONS = 9
+cross_camera_regional_comparison__EXPECTED_REGION_NAMES = ('Upper Left', 'Upper Centre', 'Upper Right', 'Middle Left', 'Middle Centre', 'Middle Right', 'Lower Left', 'Lower Centre', 'Lower Right')
 cross_camera_regional_comparison__EXPECTED_TRANSITIONS = 20
 cross_camera_regional_comparison__OFFSET_LIMIT_SECONDS = 30
 cross_camera_regional_comparison__OFFSET_STEP_SECONDS = 2
@@ -29,6 +32,34 @@ cross_camera_regional_comparison__REQUIRED_COLUMNS = ['Transition', 'Start Time 
 cross_camera_regional_comparison__METRICS = ['Reliability Weighted Elevated Observations', 'Average Absolute Brightness Difference', 'Average Signed Brightness Difference', 'Average Residual Pixels', 'Average RANSAC Inlier Ratio']
 cross_camera_regional_comparison__METRIC_GROUPS = {'Activity': ['Reliability Weighted Elevated Observations'], 'Lighting': ['Average Absolute Brightness Difference', 'Average Signed Brightness Difference'], 'Tracking': ['Average Residual Pixels', 'Average RANSAC Inlier Ratio']}
 
+def normalize_region_label(label):
+    """Map the source spelling Centre to the canonical Middle Centre label."""
+    normalized = str(label).strip()
+    return 'Middle Centre' if normalized == 'Centre' else normalized
+
+def validate_region_labels(camera_name, labels):
+    normalized = {normalize_region_label(label) for label in labels}
+    unexpected = sorted(normalized - set(cross_camera_regional_comparison__EXPECTED_REGION_NAMES))
+    if unexpected:
+        raise ValueError(f'{camera_name}: unrecognized region labels: {unexpected}')
+    return normalized
+
+def select_camera_pair(selection=None):
+    """Select exactly one permitted pair; interactive/default selection is ABC."""
+    if selection is None:
+        selection = input('Select pair: 1) ABC_1 vs ABC_2 [default]  2) XYZ_1 vs XYZ_2: ').strip()
+    if isinstance(selection, (tuple, list)) and len(selection) == 2:
+        pair_name = validate_camera_pair(selection[0], selection[1])
+    else:
+        choice = str(selection).strip().upper()
+        if choice in ('', '1', 'ABC', 'ABC_1_VS_ABC_2'):
+            pair_name = validate_camera_pair('ABC_1', 'ABC_2')
+        elif choice in ('2', 'XYZ', 'XYZ_1_VS_XYZ_2'):
+            pair_name = validate_camera_pair('XYZ_1', 'XYZ_2')
+        else:
+            raise ValueError('Choose ABC_1 vs ABC_2 (default) or XYZ_1 vs XYZ_2.')
+    return tuple(pair_name.split('_vs_'))
+
 def cross_camera_regional_comparison__safe_float(value, column_name):
     try:
         number = float(value)
@@ -37,6 +68,11 @@ def cross_camera_regional_comparison__safe_float(value, column_name):
         return number
     except (TypeError, ValueError):
         raise ValueError(f"Invalid numeric value in column '{column_name}': {value}")
+
+def cross_camera_regional_comparison__optional_float(value, column_name):
+    if value is None or str(value).strip().lower() in ('', 'na', 'n/a', 'null', 'none'):
+        return None
+    return cross_camera_regional_comparison__safe_float(value, column_name)
 
 def cross_camera_regional_comparison__pearson_correlation(values_a, values_b):
     if len(values_a) != len(values_b):
@@ -72,19 +108,26 @@ def cross_camera_regional_comparison__load_dataset(camera_name, folder_name):
         reader = csv.DictReader(file)
         if reader.fieldnames is None:
             raise ValueError(f'CSV has no header: {csv_path}')
-        missing_columns = [column for column in cross_camera_regional_comparison__REQUIRED_COLUMNS if column not in reader.fieldnames]
+        structural_columns = ['Transition', 'Start Time Seconds', 'End Time Seconds', 'Region', 'Tracking Reliability']
+        missing_columns = [column for column in structural_columns if column not in reader.fieldnames]
         if missing_columns:
             raise ValueError(f'{camera_name} is missing columns: {missing_columns}')
+        absent_metrics = [column for column in cross_camera_regional_comparison__REQUIRED_COLUMNS if column not in structural_columns and column not in reader.fieldnames]
+        if absent_metrics:
+            print(f'{camera_name}: unavailable metric columns will be reported as missing: {", ".join(absent_metrics)}')
         rows = list(reader)
-    if len(rows) != cross_camera_regional_comparison__EXPECTED_ROWS:
-        raise ValueError(f'{camera_name}: expected {cross_camera_regional_comparison__EXPECTED_ROWS} rows, but found {len(rows)}.')
-    regions = {row['Region'] for row in rows}
+    for row in rows:
+        row['Region'] = normalize_region_label(row['Region'])
+    regions = validate_region_labels(camera_name, (row['Region'] for row in rows))
     transitions = {row['Transition'] for row in rows}
-    if len(regions) != cross_camera_regional_comparison__EXPECTED_REGIONS:
-        raise ValueError(f'{camera_name}: expected 9 regions, found {len(regions)}.')
-    if len(transitions) != cross_camera_regional_comparison__EXPECTED_TRANSITIONS:
-        raise ValueError(f'{camera_name}: expected 20 transitions, found {len(transitions)}.')
-    print(f'{camera_name}: CSV validated ({len(rows)} rows, {len(regions)} regions, {len(transitions)} transitions)')
+    missing_regions = sorted(set(cross_camera_regional_comparison__EXPECTED_REGION_NAMES) - regions)
+    if not rows:
+        raise ValueError(f'{camera_name}: CSV contains no regional observations.')
+    print(f'{camera_name}: CSV loaded ({len(rows)} rows, {len(regions)}/9 regions, {len(transitions)} transitions)')
+    if missing_regions:
+        print(f'{camera_name}: missing regions: {", ".join(missing_regions)}')
+    if len(rows) != cross_camera_regional_comparison__EXPECTED_ROWS or len(transitions) != cross_camera_regional_comparison__EXPECTED_TRANSITIONS:
+        print(f'{camera_name}: incomplete coverage (expected up to {cross_camera_regional_comparison__EXPECTED_ROWS} rows / {cross_camera_regional_comparison__EXPECTED_TRANSITIONS} transitions).')
     return rows
 
 def cross_camera_regional_comparison__aggregate_dataset(camera_name, rows):
@@ -95,8 +138,11 @@ def cross_camera_regional_comparison__aggregate_dataset(camera_name, rows):
     aggregated = []
     for transition in sorted(grouped):
         transition_rows = grouped[transition]
-        if len(transition_rows) != cross_camera_regional_comparison__EXPECTED_REGIONS:
-            raise ValueError(f'{camera_name}, transition {transition}: expected 9 region rows, found {len(transition_rows)}.')
+        region_names = [normalize_region_label(row['Region']) for row in transition_rows]
+        validate_region_labels(f'{camera_name}, transition {transition}', region_names)
+        if len(region_names) != len(set(region_names)):
+            raise ValueError(f'{camera_name}, transition {transition}: duplicate region rows found.')
+        missing_regions = sorted(set(cross_camera_regional_comparison__EXPECTED_REGION_NAMES) - set(region_names))
         raw_elevated_total = 0
         qualified_elevated_total = 0
         weighted_elevated_total = 0.0
@@ -113,8 +159,9 @@ def cross_camera_regional_comparison__aggregate_dataset(camera_name, rows):
             reliability = row['Tracking Reliability'].strip().upper()
             if reliability not in cross_camera_regional_comparison__RELIABILITY_WEIGHTS:
                 raise ValueError(f'{camera_name}, transition {transition}, unknown reliability value: {reliability}')
-            elevated = cross_camera_regional_comparison__safe_float(row['Elevated Residual Observations'], 'Elevated Residual Observations')
-            raw_elevated_total += elevated
+            elevated = cross_camera_regional_comparison__optional_float(row.get('Elevated Residual Observations'), 'Elevated Residual Observations')
+            if elevated is not None:
+                raw_elevated_total += elevated
             start_times.append(cross_camera_regional_comparison__safe_float(row['Start Time Seconds'], 'Start Time Seconds'))
             end_times.append(cross_camera_regional_comparison__safe_float(row['End Time Seconds'], 'End Time Seconds'))
             if reliability == 'HIGH':
@@ -125,33 +172,33 @@ def cross_camera_regional_comparison__aggregate_dataset(camera_name, rows):
                 low_regions += 1
             weight = cross_camera_regional_comparison__RELIABILITY_WEIGHTS[reliability]
             if weight > 0:
-                qualified_elevated_total += elevated
-                weighted_elevated_total += elevated * weight
-                qualified_brightness_abs.append(cross_camera_regional_comparison__safe_float(row['Absolute Brightness Difference'], 'Absolute Brightness Difference'))
-                qualified_brightness_signed.append(cross_camera_regional_comparison__safe_float(row['Signed Brightness Difference'], 'Signed Brightness Difference'))
-                qualified_residuals.append(cross_camera_regional_comparison__safe_float(row['Average Residual Pixels'], 'Average Residual Pixels'))
-                qualified_inlier_ratios.append(cross_camera_regional_comparison__safe_float(row['RANSAC Inlier Ratio'], 'RANSAC Inlier Ratio'))
+                if elevated is not None:
+                    qualified_elevated_total += elevated
+                    weighted_elevated_total += elevated * weight
+                for column, target in (
+                    ('Absolute Brightness Difference', qualified_brightness_abs),
+                    ('Signed Brightness Difference', qualified_brightness_signed),
+                    ('Average Residual Pixels', qualified_residuals),
+                    ('RANSAC Inlier Ratio', qualified_inlier_ratios),
+                ):
+                    value = cross_camera_regional_comparison__optional_float(row.get(column), column)
+                    if value is not None:
+                        target.append(value)
         reliable_regions = high_regions + moderate_regions
         if len(set((round(v, 3) for v in start_times))) != 1:
             raise ValueError(f'{camera_name}, transition {transition}: inconsistent start times across regions.')
         if len(set((round(v, 3) for v in end_times))) != 1:
             raise ValueError(f'{camera_name}, transition {transition}: inconsistent end times across regions.')
-        if reliable_regions > 0:
-            average_brightness_abs = sum(qualified_brightness_abs) / len(qualified_brightness_abs)
-            average_brightness_signed = sum(qualified_brightness_signed) / len(qualified_brightness_signed)
-            average_residual = sum(qualified_residuals) / len(qualified_residuals)
-            average_inlier_ratio = sum(qualified_inlier_ratios) / len(qualified_inlier_ratios)
-        else:
-            average_brightness_abs = None
-            average_brightness_signed = None
-            average_residual = None
-            average_inlier_ratio = None
-        aggregated.append({'Camera': camera_name, 'Transition': transition, 'Start Time Seconds': start_times[0], 'End Time Seconds': end_times[0], 'Raw Elevated Observations': raw_elevated_total, 'Qualified Elevated Observations': qualified_elevated_total, 'Reliability Weighted Elevated Observations': weighted_elevated_total, 'Average Absolute Brightness Difference': average_brightness_abs, 'Average Signed Brightness Difference': average_brightness_signed, 'Average Residual Pixels': average_residual, 'Average RANSAC Inlier Ratio': average_inlier_ratio, 'HIGH Regions': high_regions, 'MODERATE Regions': moderate_regions, 'LOW Regions': low_regions, 'Reliable Regions': reliable_regions, 'Tracking Support Ratio': reliable_regions / cross_camera_regional_comparison__EXPECTED_REGIONS})
+        average_brightness_abs = sum(qualified_brightness_abs) / len(qualified_brightness_abs) if qualified_brightness_abs else None
+        average_brightness_signed = sum(qualified_brightness_signed) / len(qualified_brightness_signed) if qualified_brightness_signed else None
+        average_residual = sum(qualified_residuals) / len(qualified_residuals) if qualified_residuals else None
+        average_inlier_ratio = sum(qualified_inlier_ratios) / len(qualified_inlier_ratios) if qualified_inlier_ratios else None
+        aggregated.append({'Camera': camera_name, 'Transition': transition, 'Start Time Seconds': start_times[0], 'End Time Seconds': end_times[0], 'Raw Elevated Observations': raw_elevated_total, 'Qualified Elevated Observations': qualified_elevated_total, 'Reliability Weighted Elevated Observations': weighted_elevated_total, 'Average Absolute Brightness Difference': average_brightness_abs, 'Average Signed Brightness Difference': average_brightness_signed, 'Average Residual Pixels': average_residual, 'Average RANSAC Inlier Ratio': average_inlier_ratio, 'HIGH Regions': high_regions, 'MODERATE Regions': moderate_regions, 'LOW Regions': low_regions, 'Reliable Regions': reliable_regions, 'Available Regions': len(region_names), 'Missing Regions': '; '.join(missing_regions), 'Tracking Support Ratio': reliable_regions / cross_camera_regional_comparison__EXPECTED_REGIONS})
     return aggregated
 
 def cross_camera_regional_comparison__save_time_series(output_folder, camera_name, data):
     output_path = output_folder / f'{camera_name}_aggregated.csv'
-    columns = list(data[0].keys())
+    columns = list(data[0].keys()) if data else ['Camera', 'Transition', 'Start Time Seconds', 'End Time Seconds', 'Raw Elevated Observations', 'Qualified Elevated Observations', 'Reliability Weighted Elevated Observations', 'Average Absolute Brightness Difference', 'Average Signed Brightness Difference', 'Average Residual Pixels', 'Average RANSAC Inlier Ratio', 'HIGH Regions', 'MODERATE Regions', 'LOW Regions', 'Reliable Regions', 'Available Regions', 'Missing Regions', 'Tracking Support Ratio']
     with open(output_path, 'w', newline='', encoding='utf-8') as file:
         writer = csv.DictWriter(file, fieldnames=columns)
         writer.writeheader()
@@ -382,6 +429,11 @@ def cross_camera_regional_comparison__write_summary(output_folder, pair_summarie
             file.write(f'PAIR: {pair_name}\n')
             file.write('=' * 60 + '\n')
             file.write(f'\nOverall indicator assessment: {pair_status}\n')
+            for camera_name, coverage_rows in summary.get('Coverage', {}).items():
+                missing = sorted({region for row in coverage_rows for region in row.get('Missing Regions', '').split('; ') if region})
+                file.write(f'{camera_name}: {len(missing)} distinct missing regions across available transitions; transitions present: {len(coverage_rows)}.\n')
+                if missing:
+                    file.write('Missing regions: ' + ', '.join(missing) + '\n')
             for metric in cross_camera_regional_comparison__METRICS:
                 metric_rows = [row for row in metric_results if row['Metric'] == metric]
                 best = cross_camera_regional_comparison__find_best_positive_candidate(metric_rows)
@@ -409,27 +461,32 @@ def cross_camera_regional_comparison__write_summary(output_folder, pair_summarie
             file.write('\nInterpretation: These are temporal statistical indicators only. Independent validation is required.\n')
     print(f'Saved: {output_path.name}')
 
-def cross_camera_regional_comparison__main():
+def cross_camera_regional_comparison__main(camera_pair=None):
     print('\n========== TRUSTVAULT CROSS-CAMERA COMPARISON ==========\n')
-    print('Independent comparison pairs:')
-    print('1. ABC_1 vs ABC_2')
-    print('2. XYZ_1 vs XYZ_2')
-    print('ABC and XYZ will never be compared with each other.\n')
+    try:
+        selected_pair = select_camera_pair(camera_pair)
+    except ValueError as error:
+        print('ERROR:', error)
+        return
+    print(f'Selected pair only: {selected_pair[0]} vs {selected_pair[1]}\n')
     print(f'Minimum overlapping intervals: {cross_camera_regional_comparison__MINIMUM_OVERLAPPING_INTERVALS}')
     print(f'Offset search: -{cross_camera_regional_comparison__OFFSET_LIMIT_SECONDS} to +{cross_camera_regional_comparison__OFFSET_LIMIT_SECONDS} seconds')
     print(f'Offset step: {cross_camera_regional_comparison__OFFSET_STEP_SECONDS} seconds\n')
-    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-    output_folder = cross_camera_regional_comparison__BASE_DIR / f'cross_camera_comparison_{timestamp}'
-    output_folder.mkdir(parents=True, exist_ok=True)
-    print('Loading and validating the four source datasets...\n')
+    print('Loading regional input datasets (read-only)...\n')
     aggregated_data = {}
-    for camera_name, folder_name in cross_camera_regional_comparison__DATASETS.items():
+    for camera_name in selected_pair:
+        folder_name = cross_camera_regional_comparison__DATASETS[camera_name]
         rows = cross_camera_regional_comparison__load_dataset(camera_name, folder_name)
         aggregated = cross_camera_regional_comparison__aggregate_dataset(camera_name, rows)
         aggregated_data[camera_name] = aggregated
-        cross_camera_regional_comparison__save_time_series(output_folder, camera_name, aggregated)
+    output_folders = {}
     pair_summaries = {}
-    for camera_a, camera_b in cross_camera_regional_comparison__CAMERA_PAIRS:
+    for camera_a, camera_b in (selected_pair,):
+        pair_name = validate_camera_pair(camera_a, camera_b)
+        output_folder = create_pair_run_dir(cross_camera_regional_comparison__BASE_DIR / 'results' / 'aggregate_regional', camera_a, camera_b)
+        output_folders[pair_name] = output_folder
+        cross_camera_regional_comparison__save_time_series(output_folder, camera_a, aggregated_data[camera_a])
+        cross_camera_regional_comparison__save_time_series(output_folder, camera_b, aggregated_data[camera_b])
         pair_name = f'{camera_a}_vs_{camera_b}'
         print(f'\n========== COMPARING {pair_name} ==========\n')
         data_a = aggregated_data[camera_a]
@@ -453,13 +510,21 @@ def cross_camera_regional_comparison__main():
                 print(f"{group_name}: {result['Status']}")
             else:
                 print(f"{group_name}: {result['Status']} | offset {result['Offset']} sec")
-        pair_summaries[pair_name] = {'Metric Results': all_results, 'Group Results': group_results, 'Pair Status': pair_status, 'Convergence': convergence}
+        pair_summaries[pair_name] = {
+            'Metric Results': all_results,
+            'Group Results': group_results,
+            'Pair Status': pair_status,
+            'Convergence': convergence,
+            'Coverage': {camera_a: data_a, camera_b: data_b},
+        }
         cross_camera_regional_comparison__save_offset_results(output_folder, pair_name, all_results)
         cross_camera_regional_comparison__create_pair_chart(output_folder, pair_name, data_a, data_b)
         cross_camera_regional_comparison__create_offset_chart(output_folder, pair_name, all_results)
-    cross_camera_regional_comparison__write_summary(output_folder, pair_summaries)
+        cross_camera_regional_comparison__write_summary(output_folder, {pair_name: pair_summaries[pair_name]})
     print('\n========== COMPARISON COMPLETED ==========')
-    print(f'\nOutput folder:\n{output_folder}')
+    print('\nPair-specific output folders:')
+    for pair_name, folder in output_folders.items():
+        print(f'{pair_name}: {folder}')
     print('\nGenerated files:')
     print('- Four aggregated camera time-series CSV files')
     print('- ABC and XYZ offset-score CSV files')
@@ -472,7 +537,6 @@ def cross_camera_regional_comparison__main():
 import csv
 import math
 from pathlib import Path
-from datetime import datetime
 from collections import defaultdict
 regional_cross_camera_comparison__BASE_DIR = Path(__file__).resolve().parent
 regional_cross_camera_comparison__CAMERA_DATA = {'ABC_1': regional_cross_camera_comparison__BASE_DIR / 'regional_sequence_results_20261216_185850_100439', 'ABC_2': regional_cross_camera_comparison__BASE_DIR / 'regional_sequence_results_20261216_190122_680062', 'XYZ_1': regional_cross_camera_comparison__BASE_DIR / 'regional_sequence_results_20261216_190205_969894', 'XYZ_2': regional_cross_camera_comparison__BASE_DIR / 'regional_sequence_results_20261216_190346_639932'}
@@ -539,15 +603,19 @@ def regional_cross_camera_comparison__load_camera_data(camera_name, folder):
         for metric_name, metric_info in regional_cross_camera_comparison__METRICS.items():
             possible_names = [metric_info['column'], metric_name]
             columns[metric_info['column']] = regional_cross_camera_comparison__find_column(reader.fieldnames, possible_names)
-        missing = [key for key, value in columns.items() if value is None]
+        required = ['start', 'region', 'reliability']
+        missing = [key for key in required if columns[key] is None]
         if missing:
             raise ValueError(f'Missing required CSV columns in {file_path}: {missing}')
+        absent_metrics = [metric for metric, info in regional_cross_camera_comparison__METRICS.items() if columns[info['column']] is None]
+        if absent_metrics:
+            print(f'{camera_name}: missing metric columns will be treated as unavailable: {", ".join(absent_metrics)}')
         row_count = 0
         for row in reader:
             row_count += 1
             start_time = regional_cross_camera_comparison__parse_number(row[columns['start']], 'Start Time Seconds', file_path)
             start_time = round(start_time, 3)
-            region = row[columns['region']].strip()
+            region = normalize_region_label(row[columns['region']])
             if not region:
                 raise ValueError(f'Empty region name in {file_path}')
             reliability = row[columns['reliability']].strip().upper()
@@ -556,15 +624,21 @@ def regional_cross_camera_comparison__load_camera_data(camera_name, folder):
             record = {'reliability': reliability, 'weight': regional_cross_camera_comparison__RELIABILITY_WEIGHTS[reliability]}
             for metric_name, metric_info in regional_cross_camera_comparison__METRICS.items():
                 column_name = metric_info['column']
-                record[column_name] = regional_cross_camera_comparison__parse_number(row[columns[column_name]], metric_name, file_path)
+                value = row.get(columns[column_name]) if columns[column_name] else None
+                record[column_name] = (cross_camera_regional_comparison__optional_float(value, metric_name)
+                                       if value is not None else None)
             if start_time in regional_data[region]:
                 raise ValueError(f'Duplicate region/time row: {region}, {start_time} in {file_path}')
             regional_data[region][start_time] = record
     regions = sorted(regional_data.keys())
-    if len(regions) != regional_cross_camera_comparison__EXPECTED_REGIONS:
-        raise ValueError(f'{camera_name} has {len(regions)} regions; expected {regional_cross_camera_comparison__EXPECTED_REGIONS}.')
+    if not regions:
+        raise ValueError(f'{camera_name} contains no regional data rows.')
+    regions = sorted(validate_region_labels(camera_name, regions))
+    missing_regions = sorted(set(cross_camera_regional_comparison__EXPECTED_REGION_NAMES) - set(regions))
     print(f'Rows loaded: {row_count}')
-    print(f'Regions loaded: {len(regions)}')
+    print(f'Regions loaded: {len(regions)}/9')
+    if missing_regions:
+        print(f'Missing regions: {", ".join(missing_regions)}')
     for region in regions:
         print(f'  {region}: {len(regional_data[region])} intervals')
     return regional_data
@@ -583,6 +657,8 @@ def regional_cross_camera_comparison__compare_region_pair(data_a, data_b, region
                 continue
             record_a = data_a[region_a][time_a]
             record_b = times_b[expected_time_b]
+            if record_a.get(metric_column) is None or record_b.get(metric_column) is None:
+                continue
             combined_weight = min(record_a['weight'], record_b['weight'])
             if combined_weight <= 0:
                 continue
@@ -633,6 +709,7 @@ def regional_cross_camera_comparison__format_correlation(value):
     return round(value, 4)
 
 def regional_cross_camera_comparison__run_camera_pair(camera_a, camera_b, data_a, data_b, output_folder):
+    validate_camera_pair(camera_a, camera_b)
     print('\n' + '=' * 65)
     print(f'REGIONAL COMPARISON: {camera_a} vs {camera_b}')
     print('=' * 65)
@@ -686,12 +763,24 @@ def regional_cross_camera_comparison__write_summary_report(output_folder, all_be
         for label, weight in regional_cross_camera_comparison__RELIABILITY_WEIGHTS.items():
             report.write(f'- {label}: {weight}\n')
         report.write('\nLOW reliability observations are excluded. MODERATE observations receive half weight.\n\n')
+        active_pairs = {(row['camera_a'], row['camera_b']) for row in all_best_results}
         for camera_a, camera_b in regional_cross_camera_comparison__CAMERA_PAIRS:
+            if active_pairs and (camera_a, camera_b) not in active_pairs:
+                continue
             pair_rows = [row for row in all_best_results if row['camera_a'] == camera_a and row['camera_b'] == camera_b]
             report.write('\n')
             report.write('=' * 65 + '\n')
             report.write(f'{camera_a} vs {camera_b}\n')
             report.write('=' * 65 + '\n')
+            represented_pairs = {(row['camera_a_region'], row['camera_b_region']) for row in pair_rows}
+            report.write(f'Region pairs evaluated: {len(represented_pairs)} of up to {regional_cross_camera_comparison__EXPECTED_REGIONS ** 2}.\n')
+            regions_a = {row['camera_a_region'] for row in pair_rows}
+            regions_b = {row['camera_b_region'] for row in pair_rows}
+            missing_a = sorted(set(cross_camera_regional_comparison__EXPECTED_REGION_NAMES) - regions_a)
+            missing_b = sorted(set(cross_camera_regional_comparison__EXPECTED_REGION_NAMES) - regions_b)
+            report.write(f'{camera_a} missing regions: {", ".join(missing_a) if missing_a else "none"}.\n')
+            report.write(f'{camera_b} missing regions: {", ".join(missing_b) if missing_b else "none"}.\n')
+            report.write('Absent region pairs have no correlation result.\n')
             for metric_name in regional_cross_camera_comparison__METRICS:
                 metric_rows = [row for row in pair_rows if row['metric'] == metric_name]
                 stable = [row for row in metric_rows if row['classification'] == 'STRONG STABLE PATTERN']
@@ -717,24 +806,33 @@ def regional_cross_camera_comparison__write_summary_report(output_folder, all_be
         report.write('8. Visual comparison does not replace cryptographic integrity verification.\n')
     print(f'\nSummary report saved: {report_path}')
 
-def regional_cross_camera_comparison__main():
+def regional_cross_camera_comparison__main(camera_pair=None):
     print('\n========== TRUSTVAULT REGIONAL CROSS-CAMERA COMPARISON ==========')
-    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-    output_folder = regional_cross_camera_comparison__BASE_DIR / f'regional_cross_camera_results_{timestamp}'
-    output_folder.mkdir(parents=True, exist_ok=False)
-    print(f'\nOutput folder: {output_folder}')
+    try:
+        selected_pair = select_camera_pair(camera_pair)
+    except ValueError as error:
+        print('ERROR:', error)
+        return
+    print(f'Selected pair only: {selected_pair[0]} vs {selected_pair[1]}')
+    output_folders = {}
     loaded_data = {}
-    for camera_name, folder in regional_cross_camera_comparison__CAMERA_DATA.items():
+    for camera_name in selected_pair:
+        folder = regional_cross_camera_comparison__CAMERA_DATA[camera_name]
         loaded_data[camera_name] = regional_cross_camera_comparison__load_camera_data(camera_name, folder)
     all_best_results = []
-    for camera_a, camera_b in regional_cross_camera_comparison__CAMERA_PAIRS:
+    for camera_a, camera_b in (selected_pair,):
+        pair_name = validate_camera_pair(camera_a, camera_b)
+        output_folder = create_pair_run_dir(regional_cross_camera_comparison__BASE_DIR / 'results' / 'all_to_all_regional', camera_a, camera_b)
+        output_folders[pair_name] = output_folder
         pair_results = regional_cross_camera_comparison__run_camera_pair(camera_a, camera_b, loaded_data[camera_a], loaded_data[camera_b], output_folder)
         all_best_results.extend(pair_results)
-    regional_cross_camera_comparison__write_summary_report(output_folder, all_best_results)
+        regional_cross_camera_comparison__write_summary_report(output_folder, pair_results)
     print('\n' + '=' * 65)
     print('REGIONAL CROSS-CAMERA COMPARISON COMPLETED')
     print('=' * 65)
-    print(f'\nResults folder:\n{output_folder}')
+    print('\nPair-specific result folders:')
+    for pair_name, folder in output_folders.items():
+        print(f'{pair_name}: {folder}')
     print('\nGenerated files:')
     print('- Region-pair offset scores CSV')
     print('- Region-pair best results CSV')

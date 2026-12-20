@@ -140,9 +140,6 @@ def persistent_feature_tracking__main():
     print('==========================================')
 
 # --- Consolidated from persistent_residual_analysis.py; symbols keep a source prefix. ---
-import cv2
-import numpy as np
-import os
 persistent_residual_analysis__FB_ERROR_THRESHOLD = 1.5
 persistent_residual_analysis__RESIDUAL_THRESHOLD = 1.5
 persistent_residual_analysis__NUMBER_OF_TRANSITIONS = 5
