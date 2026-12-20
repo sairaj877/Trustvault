@@ -1,50 +1,101 @@
 
-# Private signing key - never upload
+# ==========================================
+# TRUSTVAULT - GIT IGNORE
+# ==========================================
+
+# Private signing keys - never upload
 keys/private_key.pem
-
-# Python virtual environment
-venv/
-__pycache__/
-*.pyc
-
-# Local database and audit records
-trustvault.db
-database/audit_log.json
-database/audit_checkpoint.json
-
-# Temporary uploaded videos
-uploads/
-video_A.mp4
-video_B.mp4
-
-# Local caches, databases, generated reports, and test media
-.cache/
-*.db
-/*.mp4
-/*.avi
-/*.mov
-/*.webm
-/*.pdf
-video_analysis/*.jpg
-video_analysis/*.png
-video_analysis_review.zip
-database/*_before_*.json
+keys/*private*
+keys/*secret*
 keys/recovery_*/
-reports/*.pdf
-
-# Local analyzer test assets (keep the small example report)
-trustvault_media/test_assets/*
-!trustvault_media/test_assets/report.json
-
-# Phase backups
-backups/
+*.key
 
 # Environment secrets
 .env
 .env.*
 !.env.example
 
-# Pytest cache
-.pytest_cache/
+# Python virtual environments
+venv/
+.venv/
+env/
 
+# Python cache
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Local databases and audit records
+trustvault.db
+*.db
+*.sqlite
+*.sqlite3
+database/audit_log.json
+database/audit_checkpoint.json
+database/*_before_*.json
+
+# Temporary uploads and videos
+uploads/
+video_A.mp4
+video_B.mp4
+/*.mp4
+/*.avi
+/*.mov
+/*.webm
+
+# Local caches and temporary files
+.cache/
+.pytest_cache/
+*.tmp
+*.log
+
+# Generated reports and documents
+/*.pdf
+reports/*.pdf
+
+# Generated video analysis frames
+video_analysis/*.jpg
+video_analysis/*.png
+video_analysis/frames/
+
+# Generated analysis results
 /video_analysis/results/**
+video_analysis/*_results_*/
+video_analysis/cross_camera_comparison_*/
+video_analysis/regional_cross_camera_results_*/
+video_analysis/regional_sequence_results_*/
+video_analysis/video_metadata.json
+video_analysis_review.zip
+
+# Privacy evidence and redaction data
+TrustVault_Task11/privacy_data/
+
+# Generated detection runs
+TrustVault_Task11/runs/
+
+# Test image collections
+TrustVault_Task11/plate_test_frames/
+TrustVault_Task11/samples/
+
+# Local analyzer test assets
+trustvault_media/test_assets/*
+!trustvault_media/test_assets/report.json
+
+# Phase backups
+backups/
+TRUSTVAULT_Phase5_BACKUP/
+
+# Root-level test images
+/fake.png
+/fake1.png
+/fake3.jpeg
+
+# IDE and operating system files
+.idea/
+.DS_Store
+Thumbs.db
+
+/report.json
+
+/trustvault_media/test_assets/report.json

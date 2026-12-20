@@ -4,7 +4,7 @@ import sys
 import uuid
 import hmac
 import secrets
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
 
@@ -98,6 +98,26 @@ def enforce_admin_authentication_and_csrf():
     if not session.get("admin_authenticated"):
         next_path = request.full_path if request.query_string else request.path
         return redirect(url_for("admin_login", next=next_path))
+    authenticated_at = session.get("admin_authenticated_at")
+    now = datetime.now(timezone.utc)
+    lifetime = app.config.get("PERMANENT_SESSION_LIFETIME")
+    if not isinstance(lifetime, timedelta) or lifetime.total_seconds() <= 0:
+        lifetime = timedelta(minutes=30)
+    try:
+        authenticated_at_value = datetime.fromisoformat(authenticated_at) if authenticated_at else None
+        if authenticated_at_value is not None and authenticated_at_value.tzinfo is None:
+            authenticated_at_value = authenticated_at_value.replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        authenticated_at_value = None
+    if authenticated_at_value is None:
+        authenticated_at_value = now
+        session["admin_authenticated_at"] = now.isoformat()
+    if now - authenticated_at_value > lifetime:
+        session.clear()
+        next_path = request.full_path if request.query_string else request.path
+        return redirect(url_for("admin_login", next=next_path))
+    if app.config.get("SESSION_REFRESH_EACH_REQUEST", True):
+        session["admin_authenticated_at"] = now.isoformat()
     return None
 
 
@@ -129,6 +149,7 @@ def admin_login():
     session.clear()
     session.permanent = True
     session["admin_authenticated"] = True
+    session["admin_authenticated_at"] = datetime.now(timezone.utc).isoformat()
     session["_csrf_token"] = secrets.token_urlsafe(32)
     target = request.args.get("next", "")
     if not target.startswith("/") or target.startswith("//") or "\\" in target:

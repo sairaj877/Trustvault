@@ -49,4 +49,5 @@ urllib3==2.8.0
 Werkzeug==3.1.9
 onnxruntime
 huggingface_hub
+pytest==9.2.0
 

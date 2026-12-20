@@ -71,12 +71,14 @@ def _hold_worker_lock(lock_path, marker_path, release_event):
         release_event.wait(timeout=20)
 
 
-def _mark_running_and_wait(db_path, job_id, output_root, marker_path, release_event):
+def _mark_running_and_wait(db_path, job_id, output_root, marker_path, stop_marker_path):
     from database import analysis_jobs as child_jobs
     with FileLock(str(Path(output_root) / ".worker.lock"), timeout=10):
         child_jobs.transition_analysis_job(job_id, "RUNNING", db_path=db_path)
         Path(marker_path).write_text("running", encoding="ascii")
-        release_event.wait(timeout=20)
+        deadline = time.monotonic() + 20
+        while time.monotonic() < deadline and not Path(stop_marker_path).exists():
+            time.sleep(0.05)
 
 
 def test_recovery_refuses_active_worker_then_fails_orphan_without_retry(isolated_evidence, tmp_path):
@@ -84,11 +86,11 @@ def test_recovery_refuses_active_worker_then_fails_orphan_without_retry(isolated
     service = AnalysisService(db_path=fixture["db"], evidence_root=fixture["root"], output_root=fixture["output"])
     row = service.prepare_job(1, "metadata", job_id="crashed_worker_001")["job"]
     marker = tmp_path / "running-marker"
+    stop_marker = tmp_path / "stop-running-marker"
     context = multiprocessing.get_context("spawn")
-    release = context.Event()
     process = context.Process(target=_mark_running_and_wait,
                               args=(str(fixture["db"]), row["job_id"], str(fixture["output"]),
-                                    str(marker), release))
+                                    str(marker), str(stop_marker)))
     process.start()
     try:
         deadline = time.monotonic() + 10
@@ -108,7 +110,7 @@ def test_recovery_refuses_active_worker_then_fails_orphan_without_retry(isolated
         assert worker.run_job(row["job_id"])["error"]["code"] == "INVALID_JOB_STATUS"
         assert fixture["file"].read_bytes() == b"synthetic test media bytes"
     finally:
-        release.set()
+        stop_marker.write_text("stop", encoding="ascii")
         if process.is_alive():
             process.terminate()
             process.join(timeout=5)
