@@ -23,6 +23,9 @@
         @media(max-width:900px){.features{grid-template-columns:repeat(2,1fr)}.work-grid{grid-template-columns:1fr}.hero-inner{padding:72px 0}.hero:before{width:90%;opacity:.35}.hero:after{right:-130px;top:20%}.steps{grid-template-columns:1fr;gap:14px}.step-arrow{height:22px;transform:rotate(90deg)}}
         @media(max-width:560px){.wrap{width:min(var(--max),calc(100% - 32px))}.nav{height:62px}.nav-note{display:none}.nav-links{gap:12px;font-size:11px}.nav-cta{display:none}.brand{font-size:17px}.hero-inner{padding:62px 0}.hero:before{inset:0 0 0 auto;width:100%;opacity:.19;background-position:65% center}.hero p{font-size:16px}.features{grid-template-columns:1fr 1fr;gap:10px}.feature{padding:16px}.feature h3{font-size:15px}.section-head{display:block}.section-head .btn{margin-top:14px}.panel{padding:19px}.hero:after{width:230px;height:230px;right:-120px}.table-wrap{margin:0 -5px}.proof-row{grid-template-columns:1fr}.proof-item,.proof-item:first-child{padding:14px 0;border-right:0;border-bottom:1px solid var(--rule)}.proof-item:last-child{border-bottom:0}.workflow{padding:23px 18px}}
         @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+        .project-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 54px}.project-card{display:flex;flex-direction:column;align-items:flex-start;min-height:190px;padding:22px;background:linear-gradient(160deg,#152a3d,#102130);border:1px solid #234158;border-radius:12px;transition:border-color .16s,transform .16s}.project-card:hover{border-color:var(--blue);transform:translateY(-2px)}.project-card .number{font:500 12px var(--mono);color:var(--blue)}.project-card h3{margin:15px 0 6px;font-size:17px}.project-card p{font-size:14px;color:var(--mist);margin:0 0 18px}.project-card .project-link{margin-top:auto;color:var(--blue);font-size:13px;font-weight:600}
+        @media(max-width:900px){.project-tools{grid-template-columns:repeat(2,1fr)}}
+        @media(max-width:560px){.project-tools{grid-template-columns:1fr;gap:10px}.project-card{min-height:0;padding:18px}}
     </style>
 </head>
 <body>
@@ -67,6 +70,20 @@
             <article class="step"><div class="step-visual" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none"><path d="M40 14 60 22v15c0 14-8 23-20 29-12-6-20-15-20-29V22z" stroke="currentColor" stroke-width="2"/><path d="m30 40 7 7 14-15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 25c8-6 18-6 26 0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4"/></svg></div><div class="step-number">02 / PRESERVE</div><h3>Maintain a verifiable record</h3><p>Integrity hashes and signatures help identify record changes.</p></article>
             <div class="step-arrow" aria-hidden="true">→</div>
             <article class="step"><div class="step-visual" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none"><circle cx="34" cy="34" r="18" stroke="currentColor" stroke-width="2"/><path d="m47 47 15 15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M25 34h18M34 25v18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 61h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><div class="step-number">03 / VERIFY</div><h3>Check a submitted copy</h3><p>Compare it with the registered evidence record.</p></article>
+        </div>
+    </section>
+    <section aria-labelledby="project-tools-title">
+        <div class="section-head"><div><div class="eyebrow">More TrustVault tools</div><h2 id="project-tools-title">Project modules</h2><p>Explore the privacy, scene matching, and video enhancement modules.</p></div></div>
+        <div class="project-tools">
+            <a class="project-card" href="https://github.com/sairaj877/Trustvault/tree/main/TrustVault_Task11" target="_blank" rel="noopener noreferrer" aria-label="Open TrustVault Task 11 privacy module on GitHub">
+                <span class="number">05 / PRIVACY</span><h3>Privacy protection</h3><p>Redact faces and number plates from evidence images and videos.</p><span class="project-link">View Task 11 module <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="project-card" href="https://github.com/sairaj877/Trustvault/tree/main/TrustVault_Scene_Match" target="_blank" rel="noopener noreferrer" aria-label="Open TrustVault Scene Match module on GitHub">
+                <span class="number">06 / SCENE MATCHING</span><h3>Scene matching</h3><p>Compare footage for shared objects, activity, and timing evidence.</p><span class="project-link">View scene matching module <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="project-card" href="https://github.com/sairaj877/Trustvault/tree/main/TrustVault_Video_Enhancement" target="_blank" rel="noopener noreferrer" aria-label="Open TrustVault Video Enhancement module on GitHub">
+                <span class="number">07 / VIDEO ENHANCEMENT</span><h3>Video enhancement</h3><p>Apply selected image processing to video and still image evidence.</p><span class="project-link">View video enhancement module <span aria-hidden="true">→</span></span>
+            </a>
         </div>
     </section>
     <div class="work-grid">
