@@ -232,22 +232,38 @@ RESULT_TEMPLATE = """
         body {
             background: #101827;
             color: white;
-            font-family: Arial;
-            padding: 40px;
+            font-family: Arial, sans-serif;
+            padding: 24px;
+            line-height: 1.5;
         }
 
         .card {
             background: #1c2b42;
             padding: 30px;
             border-radius: 12px;
-            max-width: 750px;
-            margin: 50px auto;
+            max-width: 900px;
+            margin: 0 auto;
         }
 
         h1 { color: #42c8e8; }
 
         .success { color: #55d68b; }
         .error { color: #ff7070; }
+
+        .error-note {
+            border-left: 4px solid #ff7070;
+            background: #26344a;
+            border-radius: 6px;
+            padding: 14px 16px;
+            margin: 22px 0;
+        }
+
+        .actions { margin-top: 28px; }
+
+        @media (max-width: 600px) {
+            body { padding: 12px; }
+            .card { padding: 22px; margin: 0 auto; }
+        }
 
         a { color: #42c8e8; }
 
@@ -282,6 +298,13 @@ RESULT_TEMPLATE = """
 
     <p>{{ message }}</p>
 
+    {% if heading == 'UPLOAD ERROR' %}
+        <div class="error-note" role="alert">
+            <strong>Your upload is still on this server.</strong>
+            <p>Check the Evidence list on the dashboard before uploading again. If the item is missing, contact your administrator and include the time of this upload.</p>
+        </div>
+    {% endif %}
+
     {% if evidence_id %}
         <p>Evidence ID: {{ evidence_id }}</p>
     {% endif %}
@@ -309,9 +332,7 @@ RESULT_TEMPLATE = """
         </a>
     {% endif %}
 
-    <br>
-
-    <a href="/">Back to Dashboard</a>
+    <div class="actions"><a href="/">Back to Dashboard</a></div>
 
 </div>
 
